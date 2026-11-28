@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ライフプランシミュレーター</title>
-    <link rel="stylesheet" href="style.af685d9878.css">
+    <link rel="stylesheet" href="style.cf39a0e12f.css">
     <!-- 待っている間の表示(回る輪+文字)の見た目は4アプリで共通(docs/shared/decisions/0017)。起動時の表示より先に読む -->
     <link rel="stylesheet" href="shared/busy-indicator.6fbf9e1ca8.css">
     <!-- uttate.comに埋め込まれているとき(iframeの外にページの見出しがある)は、中のタイトルを出さない(MEMO.md 2026/9/30コメント1-(12))。
@@ -70,6 +70,9 @@
                 </div>
                 <div id="compare_tab_slot"></div>
             </div>
+        </div>
+        <!-- タブが切り替える範囲(機能のボタンの行から下)を、選んでいるタブと地続きの枠で囲む(kakeiboと同じ見せ方、docs/shared/decisions/0023) -->
+        <div class="tab-panel" id="tab_panel">
             <div class="account-toolbar">
                 <button type="button" id="btn_toggle_pattern_properties" class="btn btn-link">🏷️ プラン名を変更</button>
                 <!-- プランをURLに書き出す(lifeplan ADR 0063「2026-10-24改訂」)。結果のカードの同じボタンまで下がらなくても、開いているプランを書き出せるように -->
@@ -88,7 +91,6 @@
                     <input type="text" id="pattern_name_input">
                 </div>
             </div>
-        </div>
 
         <div id="dashboard_workspace">
 
@@ -568,6 +570,7 @@
                 </div>
             </div>
         </div>
+        </div>
 
     </div>
 
@@ -996,7 +999,7 @@
     <script src="vendor/chart.a2eeee1e63.js"></script>
     <script src="shared/busy-indicator.04b69a90fa.js"></script>
     <script src="ui-helpers.10762a924b.js"></script>
-    <script src="ui-records.4389f4ed68.js"></script>
+    <script src="ui-records.0cd45e3e66.js"></script>
     <script src="ui-person-form.efd417935f.js"></script>
     <script src="ui-asset-expense-form.c6c2746c7c.js"></script>
     <script src="ui-results.61d293bac9.js"></script>

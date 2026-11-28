@@ -3416,3 +3416,20 @@ th .help-btn {
     color: #78350f;
     font-weight: 600;
 }
+
+/* タブが切り替える範囲の枠(.tab-panel)と、枠と地続きのタブ(kakeiboと同じ見せ方、docs/shared/decisions/0023)。
+   タブの行全体を1px下げて枠の上の線に重ね、選んでいないタブは自分の下に枠と同じ色の線を引き、選んでいるタブは
+   枠の地の色の線にして、選んでいるタブの直下だけ線を消す(タブの行は横スクロールでoverflowが切り取るため、
+   タブだけをはみ出させる方式は使えない) */
+.account-tabs-container { margin-bottom: 0; }
+.account-tabs-bar { margin-bottom: -1px; position: relative; z-index: 1; }
+#pattern_tabs_row .tab-btn, #compare_tab_slot .tab-btn-compare { border-bottom: 1px solid var(--primary); }
+#pattern_tabs_row .tab-btn.active, #compare_tab_slot .tab-btn-compare.active { background: var(--primary-wash); border-bottom-color: var(--primary-wash); }
+#pattern_tabs_row .tab-btn.active::before, #pattern_tabs_row .tab-btn.active::after, #compare_tab_slot .tab-btn-compare.active::before, #compare_tab_slot .tab-btn-compare.active::after { display: none; }
+.tab-panel { border: 1px solid var(--primary); border-radius: 0 8px 8px 8px; background: var(--primary-wash); padding: 10px 12px 2px; margin-bottom: 20px; }
+.tab-panel > .account-toolbar { margin-top: 0; padding-top: 0; border-top: 0; margin-bottom: 12px; }
+.account-tabs-container:has(#compare_tab_slot .active) + .tab-panel { border-radius: 8px 0 8px 8px; }
+
+/* 残高の履歴の「閉じる」は、記録が多くてスクロールしてもダイアログの下に見えるよう固定する(lifeplan ADR 0087) */
+#balance_history_modal .modal-actions { position: sticky; bottom: -20px; margin: 16px -20px -20px; padding: 10px 20px; background: var(--bg-card); border-top: 1px solid var(--border); }
+#balance_history_body > .balance-history-import { margin: 0 0 8px; }
