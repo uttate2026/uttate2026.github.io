@@ -10,6 +10,7 @@
     --primary: #155e75;
     --primary-dark: #164e63;
     --primary-wash: #eef6f8;
+    --success: #16a34a;
     --danger: #dc2626;
     --text-main: #0f172a;
     --text-secondary: #64748b;
@@ -239,3 +240,104 @@ table.grid { border-collapse: collapse; width: 100%; font-size: 14px; font-varia
 .scroll-shadow.is-visible { opacity: 1; }
 .scroll-shadow-left { left: 0; background: linear-gradient(to right, rgba(15, 23, 42, 0.18), rgba(15, 23, 42, 0)); }
 .scroll-shadow-right { right: 0; background: linear-gradient(to left, rgba(15, 23, 42, 0.18), rgba(15, 23, 42, 0)); }
+
+/* 補足のアイコンとポップアップは、ideco・lifeplanと同じ共通の部品(src/shared/help-popover.js)。見た目はidecoのstyle.cssから写す(kakeibo ADR 0010) */
+.help-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    margin: 0 0 0 4px;
+    padding: 0;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+    background: var(--bg-card);
+    font: bold 12px/1 Georgia, "Times New Roman", serif;
+    vertical-align: text-bottom;
+    cursor: pointer;
+    position: relative;
+}
+.help-btn::after {
+    content: "";
+    position: absolute;
+    inset: -8px;
+}
+.help-btn-info {
+    color: var(--primary);
+    font-style: italic;
+}
+.help-btn-hint {
+    color: var(--success);
+    font-family: inherit;
+}
+.help-btn-info::before {
+    content: "i";
+}
+.help-btn-hint::before {
+    content: "?";
+}
+.help-btn[aria-expanded="true"] {
+    color: var(--bg-card);
+    background: var(--primary);
+    border-color: var(--primary);
+}
+.help-btn-hint[aria-expanded="true"] {
+    background: var(--success);
+    border-color: var(--success);
+}
+.help-popover {
+    position: absolute;
+    /* ダイアログ(z-index 9998)の中のアイコンからも前面に出す */
+    z-index: 10000;
+    width: max-content;
+    max-width: min(380px, calc(100vw - 16px));
+    background: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    border-top: 3px solid var(--primary);
+    border-radius: 8px;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.18);
+    padding: 8px 12px 10px;
+    font-size: 13px;
+    font-weight: normal;
+    line-height: 1.6;
+    color: var(--text-main);
+    text-align: left;
+}
+.help-popover[data-kind="hint"] {
+    border-top-color: var(--success);
+}
+.help-popover-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+.help-popover-title {
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--primary);
+}
+.help-popover[data-kind="hint"] .help-popover-title {
+    color: var(--success);
+}
+.help-popover-close {
+    border: none;
+    background: none;
+    font-size: 18px;
+    line-height: 1;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 0 2px;
+}
+.help-popover-body p,
+.help-popover-body ul {
+    margin: 0 0 6px;
+}
+.help-popover-body ul {
+    padding-left: 18px;
+}
+.help-popover-body > :last-child {
+    margin-bottom: 0;
+}

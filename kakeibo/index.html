@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex">
     <title>家計簿(仮)</title>
-    <link rel="stylesheet" href="style.6cb130120a.css">
+    <link rel="stylesheet" href="style.286b0e2895.css">
     <script>
         try {
             if (localStorage.getItem('app_auth_hash')) document.documentElement.classList.add('auth-skip');
@@ -116,7 +116,7 @@
         <section class="card" id="section_monthly" data-section="monthly">
             <button type="button" class="section-toggle" data-section-toggle="monthly" aria-expanded="true" aria-controls="section_body_monthly"><span class="section-toggle-icon" aria-hidden="true"></span><span class="section-title">2. 月次集計(毎月の支出)</span><span class="section-summary" id="summary_monthly"></span></button>
             <div class="section-body" id="section_body_monthly">
-            <p class="note">単位: 万円。金額(グラフでは棒の色の部分)を押すと、その下に月・項目の補正(足す・除く・振り替える・立て替え)を開きます。右上の<span class="adj-legend" aria-label="三角の印"></span>は補正がある月・項目、<span class="high-legend">色の付いたマス</span>(グラフではオレンジの枠)はいつもより多い月です(補正が要るかもしれません)。</p>
+            <p class="note">単位: 万円。金額(グラフでは棒の色の部分)を押すと、その下に月・項目の補正(マネーフォワードに無い支出を足す・毎月以外の支出に回すなど)を開きます。右上の<span class="adj-legend" aria-label="三角の印"></span>は補正がある月・項目、<span class="high-legend">色の付いたマス</span>(グラフではオレンジの枠)はいつもより多い月です(補正が要るかもしれません)。</p>
             <!-- 表とグラフの切り替え(資産リバランスシミュレーターの分析の「履歴表/履歴グラフ」と同じ見た目、kakeibo ADR 0006) -->
             <div class="view-switch" role="group" aria-label="表示"><button type="button" class="subtab-btn" data-view-mode="table">表</button><button type="button" class="subtab-btn" data-view-mode="chart">グラフ</button></div>
             <div class="table-wrap" id="monthly_table"></div>
@@ -158,15 +158,16 @@
 
     </div>
 
-    <script src="storage.4535af7632.js"></script>
+    <script src="storage.9f6bbe5ee0.js"></script>
     <script src="auth.d0b92838b8.js"></script>
     <!-- 数値の入力欄の全選択・入りきらないタブのまとめ(scripts/sync-shared.jsがsrc/shared/からコピーする。このディレクトリはGit管理対象外) -->
-    <script src="shared/numeric-input-select.bb3e7a6d22.js"></script>
-    <script src="shared/tab-overflow.626a888297.js"></script>
-    <script src="shared/plan-share-link.d732bd6644.js"></script>
-    <script src="vendor/chart.54c4957fd4.js"></script>
+    <script src="shared/numeric-input-select.0316554e19.js"></script>
+    <script src="shared/tab-overflow.551d22de74.js"></script>
+    <script src="shared/plan-share-link.9345a8dae4.js"></script>
+    <script src="shared/help-popover.4693475934.js"></script>
+    <script src="vendor/chart.1d680796b6.js"></script>
     <script src="model.4f31f9cb0c.js"></script>
     <script src="chart-view.b0dde94272.js"></script>
-    <script src="ui.fe8bd976a2.js"></script>
+    <script src="ui.745ff1447b.js"></script>
 </body>
 </html>
