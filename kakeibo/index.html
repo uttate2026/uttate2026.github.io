@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex">
     <title>家計簿(仮)</title>
-    <link rel="stylesheet" href="style.a6b5a1de03.css">
+    <link rel="stylesheet" href="style.277bb333a2.css">
     <script>
         try {
             if (localStorage.getItem('app_auth_hash')) document.documentElement.classList.add('auth-skip');
@@ -118,7 +118,7 @@
         <section class="card" id="section_monthly" data-section="monthly">
             <button type="button" class="section-toggle" data-section-toggle="monthly" aria-expanded="true" aria-controls="section_body_monthly"><span class="section-toggle-icon" aria-hidden="true"></span><span class="section-title">2. 毎月の支出</span><span class="section-summary" id="summary_monthly"></span></button>
             <div class="section-body" id="section_body_monthly">
-            <p class="note">単位: 万円。金額(グラフでは棒の色の部分)を押すと、その下に月・項目の仕分け(マネーフォワードに無い支出を足す・毎月以外の支出に回すなど)を開きます。右上の<span class="adj-legend" aria-label="三角の印"></span>は仕分けがある月・項目、<span class="high-legend">色の付いたマス</span>(グラフではオレンジの枠)はいつもより多い月です(仕分けが要るかもしれません)。</p>
+            <p class="note">単位: 万円。金額(グラフでは棒の色の部分)を押すと、その下に月・項目の仕分け(マネーフォワードに無い支出を足す・毎月以外の支出に分けるなど)を開きます。右上の<span class="adj-legend" aria-label="三角の印"></span>は仕分けがある月・項目、<span class="high-legend">色の付いたマス</span>(グラフではオレンジの枠)はいつもより多い月です(仕分けが要るかもしれません)。</p>
             <!-- 表とグラフの切り替え(資産リバランスシミュレーターの分析の「履歴表/履歴グラフ」と同じ見た目、kakeibo ADR 0006) -->
             <div class="view-switch" role="group" aria-label="表示"><button type="button" class="subtab-btn" data-view-mode="table">表</button><button type="button" class="subtab-btn" data-view-mode="chart">グラフ</button></div>
             <div class="table-wrap" id="monthly_table"></div>
@@ -143,16 +143,20 @@
         <section class="card" id="section_other" data-section="other">
             <button type="button" class="section-toggle" data-section-toggle="other" aria-expanded="true" aria-controls="section_body_other"><span class="section-toggle-icon" aria-hidden="true"></span><span class="section-title">3. 毎月以外の支出</span><span class="section-summary" id="summary_other"></span></button>
             <div class="section-body" id="section_body_other">
-            <p class="note">この年の「2. 毎月の支出」の仕分けで回した支出と、マネーフォワードに無い年払いなどの支出です。「この年だけ」はその年の贅沢枠など来年は別のものに使う支出、「毎年」は年払いの保険など来年も同じようにある支出です。</p>
-            <div class="table-wrap" id="other_table"></div>
-            <p class="estimate" id="other_total"></p>
-            <!-- 手入力の支出は、名前でまとめた表では直せないため、ここでまとめて直す(kakeibo ADR 0005) -->
+            <p class="note">この年の「2. 毎月の支出」から分けた支出と、マネーフォワードに無い年払いなどの支出です。「この年だけ」はその年の贅沢枠など来年は別のものに使う支出、「毎年」は年払いの保険など来年も同じようにある支出です。</p>
+            <!-- 毎月の支出から分けた支出と、マネーフォワードに無い支出を、それぞれ畳める欄にする(kakeibo ADR 0014) -->
+            <details id="split_details" open>
+                <summary id="split_summary">毎月の支出から分けた支出</summary>
+                <div class="table-wrap" id="other_table"></div>
+            </details>
+            <!-- マネーフォワードに無い支出は、ここで直す(kakeibo ADR 0005) -->
             <details id="manual_details">
-                <summary id="manual_summary">手入力</summary>
+                <summary id="manual_summary">マネーフォワードに無い支出</summary>
                 <div class="table-wrap" id="manual_list"></div>
-                <button type="button" class="btn btn-small" id="btn_add_manual">➕ 手入力で足す</button>
+                <button type="button" class="btn btn-small" id="btn_add_manual">➕ 足す</button>
                 <button type="button" class="btn btn-small" id="btn_copy_manual" hidden></button>
             </details>
+            <p class="estimate" id="other_total"></p>
             </div>
         </section>
         </div>
@@ -168,8 +172,8 @@
     <script src="shared/plan-share-link.9345a8dae4.js"></script>
     <script src="shared/help-popover.4693475934.js"></script>
     <script src="vendor/chart.1d680796b6.js"></script>
-    <script src="model.96ba644115.js"></script>
+    <script src="model.231460f9b6.js"></script>
     <script src="chart-view.eee0f364cf.js"></script>
-    <script src="ui.04ac390caf.js"></script>
+    <script src="ui.c5c1bfccf6.js"></script>
 </body>
 </html>

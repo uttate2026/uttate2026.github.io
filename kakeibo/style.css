@@ -348,7 +348,7 @@ table.grid { border-collapse: collapse; width: 100%; font-size: 14px; font-varia
 .flow { display: flex; align-items: stretch; gap: 8px; }
 .flow-box { display: flex; flex-direction: column; gap: 2px; text-align: left; font: inherit; color: var(--text-main); background: #fff; border: 1px solid var(--border-strong); border-radius: 8px; padding: 8px 10px; cursor: pointer; min-width: 0; }
 .flow-box:hover, .flow-box:focus-visible { border-color: var(--primary); }
-.flow-src { flex: 0 0 170px; justify-content: center; }
+.flow-src { flex: 0 0 190px; justify-content: center; }
 .flow-title { font-size: 13px; font-weight: bold; }
 .flow-amount { font-size: 18px; font-weight: bold; color: var(--primary-dark); }
 .flow-sub { font-size: 12px; color: var(--text-secondary); line-height: 1.5; }
@@ -364,14 +364,26 @@ table.grid { border-collapse: collapse; width: 100%; font-size: 14px; font-varia
     .flow-arrow { transform: rotate(90deg); }
 }
 
-/* 流れの図とセクションを同じ色で対応させる(kakeibo ADR 0013)。1は灰色、2は青緑、3は金色 */
-:root { --flow-raw: #94a3b8; --flow-monthly: var(--primary); --flow-other: #c0a35a; }
-.flow-src { border-left: 4px solid var(--flow-raw); }
-.flow-monthly { border-left-color: var(--flow-monthly); }
-.flow-other { border-left-color: var(--flow-other); }
-#section_raw { border-left: 6px solid var(--flow-raw); }
-#section_monthly { border-left: 6px solid var(--flow-monthly); }
-#section_other { border-left: 6px solid var(--flow-other); }
+/* 流れの図とセクションを同じ色で対応させる(kakeibo ADR 0013)。1は灰色、2は青緑、3は黄土色。グラフの項目の色(赤・緑・桃など)と重ならない色にし、
+   薄い地と濃い縁の両方に使って目立たせる */
+:root {
+    --flow-raw: #64748b; --flow-raw-tint: #eef1f5;
+    --flow-monthly: #0e7490; --flow-monthly-tint: #e0f1f5;
+    --flow-other: #b7791f; --flow-other-tint: #fbf0dc;
+}
+.flow-src { background: var(--flow-raw-tint); border: 2px solid var(--flow-raw); border-left-width: 6px; }
+.flow-monthly { background: var(--flow-monthly-tint); border: 2px solid var(--flow-monthly); border-left-width: 6px; }
+.flow-other { background: var(--flow-other-tint); border: 2px solid var(--flow-other); border-left-width: 6px; }
+.flow-src .flow-amount { color: var(--flow-raw); }
+.flow-monthly .flow-amount { color: var(--flow-monthly); }
+.flow-other .flow-amount { color: var(--flow-other); }
+#section_raw { border-left: 8px solid var(--flow-raw); }
+#section_monthly { border-left: 8px solid var(--flow-monthly); }
+#section_other { border-left: 8px solid var(--flow-other); }
+#section_raw > .section-toggle { background: var(--flow-raw-tint); }
+#section_monthly > .section-toggle { background: var(--flow-monthly-tint); }
+#section_other > .section-toggle { background: var(--flow-other-tint); }
+#year_workspace .card > .section-toggle { border-radius: 6px; padding: 6px 10px; width: 100%; }
 .flow-lifeplan { margin-top: 10px; font-size: 13px; color: var(--text-secondary); }
 .flow-lifeplan summary { cursor: pointer; color: var(--primary); }
 .flow-lifeplan ul { margin: 4px 0; padding-left: 1.4em; }
