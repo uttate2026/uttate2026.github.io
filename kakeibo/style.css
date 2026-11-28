@@ -348,7 +348,7 @@ table.grid { border-collapse: collapse; width: 100%; font-size: 14px; font-varia
 .flow { display: flex; align-items: stretch; gap: 8px; }
 .flow-box { display: flex; flex-direction: column; gap: 2px; text-align: left; font: inherit; color: var(--text-main); background: #fff; border: 1px solid var(--border-strong); border-radius: 8px; padding: 8px 10px; cursor: pointer; min-width: 0; }
 .flow-box:hover, .flow-box:focus-visible { border-color: var(--primary); }
-.flow-src { flex: 0 0 150px; justify-content: center; }
+.flow-src { flex: 0 0 170px; justify-content: center; }
 .flow-title { font-size: 13px; font-weight: bold; }
 .flow-amount { font-size: 18px; font-weight: bold; color: var(--primary-dark); }
 .flow-sub { font-size: 12px; color: var(--text-secondary); line-height: 1.5; }
@@ -363,3 +363,15 @@ table.grid { border-collapse: collapse; width: 100%; font-size: 14px; font-varia
     .flow-mid { flex-direction: row; gap: 8px; max-width: none; }
     .flow-arrow { transform: rotate(90deg); }
 }
+
+/* 流れの図とセクションを同じ色で対応させる(kakeibo ADR 0013)。1は灰色、2は青緑、3は金色 */
+:root { --flow-raw: #94a3b8; --flow-monthly: var(--primary); --flow-other: #c0a35a; }
+.flow-src { border-left: 4px solid var(--flow-raw); }
+.flow-monthly { border-left-color: var(--flow-monthly); }
+.flow-other { border-left-color: var(--flow-other); }
+#section_raw { border-left: 6px solid var(--flow-raw); }
+#section_monthly { border-left: 6px solid var(--flow-monthly); }
+#section_other { border-left: 6px solid var(--flow-other); }
+.flow-lifeplan { margin-top: 10px; font-size: 13px; color: var(--text-secondary); }
+.flow-lifeplan summary { cursor: pointer; color: var(--primary); }
+.flow-lifeplan ul { margin: 4px 0; padding-left: 1.4em; }
