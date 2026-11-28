@@ -114,13 +114,13 @@ table.grid { border-collapse: collapse; width: 100%; font-size: 14px; font-varia
 .grid .muted { color: var(--text-secondary); }
 .grid .avg { border-left: 1px solid var(--border-strong); }
 
-/* 月次集計の金額のセル(押すと補正を開く) */
+/* 月次集計の金額のセル(押すと仕分けを開く) */
 .grid td.cell { cursor: pointer; position: relative; }
 .grid td.cell:hover { background: var(--primary-wash); }
-/* 押すと補正が開くことが分かるよう、金額に薄い点線の下線を付ける(平均・合計は押せないため付けない) */
+/* 押すと仕分けが開くことが分かるよう、金額に薄い点線の下線を付ける(平均・合計は押せないため付けない) */
 .grid td.cell { text-decoration: underline dotted; text-decoration-color: #94a3b8; text-underline-offset: 4px; }
 .grid td.cell.is-open { outline: 2px solid var(--primary); outline-offset: -2px; background: var(--primary-wash); }
-/* 補正がある月・項目の印: セルの右上の三角(編集の印と取られないよう、ペンのアイコンにしない) */
+/* 仕分けがある月・項目の印: セルの右上の三角(編集の印と取られないよう、ペンのアイコンにしない) */
 .grid td.cell.has-adj::after, .adj-legend {
     content: ""; border-style: solid; border-width: 0 8px 8px 0;
     border-color: transparent var(--primary) transparent transparent;
@@ -128,7 +128,7 @@ table.grid { border-collapse: collapse; width: 100%; font-size: 14px; font-varia
 .grid td.cell.has-adj::after { position: absolute; top: 0; right: 0; }
 .adj-legend { display: inline-block; width: 0; height: 0; vertical-align: top; margin: 0 2px; }
 
-/* 補正の欄(押したセルの行のすぐ下に開く) */
+/* 仕分けの欄(押したセルの行のすぐ下に開く) */
 .grid tr.editor-row > td { text-align: left; background: var(--primary-wash); padding: 8px; white-space: normal; }
 .editor { max-width: 760px; background: #fff; border: 1px solid var(--primary); border-radius: 8px; padding: 10px 14px; }
 .editor-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
@@ -175,7 +175,7 @@ table.grid { border-collapse: collapse; width: 100%; font-size: 14px; font-varia
 }
 .tab-overflow-menu button:hover, .tab-overflow-menu button:focus-visible { background: var(--bg-main); outline: none; }
 
-/* いつもより多い月(補正が要るかもしれない)。補正の印(右上の三角)とは別に、マスの背景で示す */
+/* いつもより多い月(仕分けが要るかもしれない)。仕分けの印(右上の三角)とは別に、マスの背景で示す */
 .grid td.cell.is-high, .high-legend { background: #ffedd5; color: #9a3412; font-weight: bold; }
 .grid td.cell.is-high:hover { background: #fed7aa; }
 .high-legend { padding: 0 4px; border-radius: 4px; }
@@ -340,4 +340,26 @@ table.grid { border-collapse: collapse; width: 100%; font-size: 14px; font-varia
 }
 .help-popover-body > :last-child {
     margin-bottom: 0;
+}
+
+/* その年のお金の流れ(kakeibo ADR 0011)。PCは横に、狭い画面は縦に並べる */
+.flow-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-bottom: 10px; }
+.flow-lead { font-size: 13px; color: var(--text-secondary); }
+.flow { display: flex; align-items: stretch; gap: 8px; }
+.flow-box { display: flex; flex-direction: column; gap: 2px; text-align: left; font: inherit; color: var(--text-main); background: #fff; border: 1px solid var(--border-strong); border-radius: 8px; padding: 8px 10px; cursor: pointer; min-width: 0; }
+.flow-box:hover, .flow-box:focus-visible { border-color: var(--primary); }
+.flow-src { flex: 0 0 150px; justify-content: center; }
+.flow-title { font-size: 13px; font-weight: bold; }
+.flow-amount { font-size: 18px; font-weight: bold; color: var(--primary-dark); }
+.flow-sub { font-size: 12px; color: var(--text-secondary); line-height: 1.5; }
+.flow-mid { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 12px; color: var(--text-secondary); text-align: center; max-width: 190px; }
+.flow-arrow { font-size: 22px; color: var(--primary); }
+.flow-outs { flex: 1 1 auto; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.flow-monthly { border-left: 4px solid var(--primary); }
+.flow-other { border-left: 4px solid #c0a35a; }
+@media (max-width: 600px) {
+    .flow { flex-direction: column; }
+    .flow-src { flex: none; }
+    .flow-mid { flex-direction: row; gap: 8px; max-width: none; }
+    .flow-arrow { transform: rotate(90deg); }
 }
