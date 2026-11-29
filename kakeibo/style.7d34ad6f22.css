@@ -114,13 +114,13 @@ table.grid { border-collapse: collapse; width: 100%; font-size: 14px; font-varia
 .grid .muted { color: var(--text-secondary); }
 .grid .avg { border-left: 1px solid var(--border-strong); }
 
-/* 月次集計の金額のセル(押すと補正を開く) */
+/* 月次集計の金額のセル(押すと仕分けを開く) */
 .grid td.cell { cursor: pointer; position: relative; }
 .grid td.cell:hover { background: var(--primary-wash); }
-/* 押すと補正が開くことが分かるよう、金額に薄い点線の下線を付ける(平均・合計は押せないため付けない) */
+/* 押すと仕分けが開くことが分かるよう、金額に薄い点線の下線を付ける(平均・合計は押せないため付けない) */
 .grid td.cell { text-decoration: underline dotted; text-decoration-color: #94a3b8; text-underline-offset: 4px; }
 .grid td.cell.is-open { outline: 2px solid var(--primary); outline-offset: -2px; background: var(--primary-wash); }
-/* 補正がある月・項目の印: セルの右上の三角(編集の印と取られないよう、ペンのアイコンにしない) */
+/* 仕分けがある月・項目の印: セルの右上の三角(編集の印と取られないよう、ペンのアイコンにしない) */
 .grid td.cell.has-adj::after, .adj-legend {
     content: ""; border-style: solid; border-width: 0 8px 8px 0;
     border-color: transparent var(--primary) transparent transparent;
@@ -128,7 +128,7 @@ table.grid { border-collapse: collapse; width: 100%; font-size: 14px; font-varia
 .grid td.cell.has-adj::after { position: absolute; top: 0; right: 0; }
 .adj-legend { display: inline-block; width: 0; height: 0; vertical-align: top; margin: 0 2px; }
 
-/* 補正の欄(押したセルの行のすぐ下に開く) */
+/* 仕分けの欄(押したセルの行のすぐ下に開く) */
 .grid tr.editor-row > td { text-align: left; background: var(--primary-wash); padding: 8px; white-space: normal; }
 .editor { max-width: 760px; background: #fff; border: 1px solid var(--primary); border-radius: 8px; padding: 10px 14px; }
 .editor-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
@@ -175,7 +175,7 @@ table.grid { border-collapse: collapse; width: 100%; font-size: 14px; font-varia
 }
 .tab-overflow-menu button:hover, .tab-overflow-menu button:focus-visible { background: var(--bg-main); outline: none; }
 
-/* いつもより多い月(補正が要るかもしれない)。補正の印(右上の三角)とは別に、マスの背景で示す */
+/* いつもより多い月(仕分けが要るかもしれない)。仕分けの印(右上の三角)とは別に、マスの背景で示す */
 .grid td.cell.is-high, .high-legend { background: #ffedd5; color: #9a3412; font-weight: bold; }
 .grid td.cell.is-high:hover { background: #fed7aa; }
 .high-legend { padding: 0 4px; border-radius: 4px; }
@@ -340,4 +340,60 @@ table.grid { border-collapse: collapse; width: 100%; font-size: 14px; font-varia
 }
 .help-popover-body > :last-child {
     margin-bottom: 0;
+}
+
+/* その年のお金の流れ(kakeibo ADR 0011)。PCは横に、狭い画面は縦に並べる */
+.flow-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-bottom: 10px; }
+.flow-lead { font-size: 13px; color: var(--text-secondary); }
+.flow { display: flex; align-items: stretch; gap: 8px; }
+.flow-box { display: flex; flex-direction: column; gap: 2px; text-align: left; font: inherit; color: var(--text-main); background: #fff; border: 1px solid var(--border-strong); border-radius: 8px; padding: 8px 10px; cursor: pointer; min-width: 0; }
+.flow-box:hover, .flow-box:focus-visible { border-color: var(--primary); }
+.flow-src { flex: 0 0 190px; justify-content: center; }
+.flow-title { font-size: 13px; font-weight: bold; }
+.flow-amount { font-size: 18px; font-weight: bold; color: var(--primary-dark); }
+.flow-sub { font-size: 12px; color: var(--text-secondary); line-height: 1.5; }
+.flow-mid { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 12px; color: var(--text-secondary); text-align: center; max-width: 190px; }
+.flow-outs { flex: 1 1 auto; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.flow-monthly { border-left: 4px solid var(--primary); }
+.flow-other { border-left: 4px solid #c0a35a; }
+@media (max-width: 600px) {
+    .flow { flex-direction: column; }
+    .flow-src { flex: none; }
+    .flow-mid { flex-direction: row; gap: 8px; max-width: none; }
+}
+
+/* 流れの図とセクションを同じ色で対応させる(kakeibo ADR 0013)。1は灰色、2は青緑、3は黄土色。グラフの項目の色(赤・緑・桃など)と重ならない色にし、
+   薄い地と濃い縁の両方に使って目立たせる */
+:root {
+    --flow-raw: #64748b; --flow-raw-tint: #eef1f5;
+    --flow-monthly: #0e7490; --flow-monthly-tint: #e0f1f5;
+    --flow-other: #b7791f; --flow-other-tint: #fbf0dc;
+}
+.flow-src { background: var(--flow-raw-tint); border: 2px solid var(--flow-raw); border-left-width: 6px; }
+.flow-monthly { background: var(--flow-monthly-tint); border: 2px solid var(--flow-monthly); border-left-width: 6px; }
+.flow-other { background: var(--flow-other-tint); border: 2px solid var(--flow-other); border-left-width: 6px; }
+.flow-src .flow-amount { color: var(--flow-raw); }
+.flow-monthly .flow-amount { color: var(--flow-monthly); }
+.flow-other .flow-amount { color: var(--flow-other); }
+#section_raw { border-left: 8px solid var(--flow-raw); }
+#section_monthly { border-left: 8px solid var(--flow-monthly); }
+#section_other { border-left: 8px solid var(--flow-other); }
+#section_raw > .section-toggle { background: var(--flow-raw-tint); }
+#section_monthly > .section-toggle { background: var(--flow-monthly-tint); }
+#section_other > .section-toggle { background: var(--flow-other-tint); }
+#year_workspace .card > .section-toggle { border-radius: 6px; padding: 6px 10px; width: 100%; }
+.flow-lifeplan { margin-top: 10px; font-size: 13px; color: var(--text-secondary); }
+.flow-lifeplan summary { cursor: pointer; color: var(--primary); }
+.flow-lifeplan ul { margin: 4px 0; padding-left: 1.4em; }
+
+/* 仕分けの矢印の形の箱(kakeibo ADR 0015)。PCは右向き、狭い画面は下向き */
+.flow-mid { max-width: 220px; }
+.flow-step { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    min-width: 130px; min-height: 100%; padding: 12px 28px 12px 14px; background: var(--primary-dark); color: #fff;
+    clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 0 100%); }
+.flow-step-title { font-size: 17px; font-weight: bold; letter-spacing: 0.1em; }
+.flow-step .flow-adj { font-size: 12px; line-height: 1.5; color: #e0f1f5; text-align: center; }
+@media (max-width: 600px) {
+    .flow-mid { max-width: none; }
+    .flow-step { width: 100%; min-height: 0; padding: 10px 14px 26px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 16px), 50% 100%, 0 calc(100% - 16px)); }
 }
