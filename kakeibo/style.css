@@ -397,3 +397,52 @@ table.grid { border-collapse: collapse; width: 100%; font-size: 14px; font-varia
     .flow-mid { max-width: none; }
     .flow-step { width: 100%; min-height: 0; padding: 10px 14px 26px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 16px), 50% 100%, 0 calc(100% - 16px)); }
 }
+
+/* 仕分けのセクション(kakeibo ADR 0017) */
+button.flow-step { border: 0; font: inherit; cursor: pointer; }
+button.flow-step:hover { filter: brightness(1.15); }
+.sw-card { border-left: 5px solid var(--primary-dark); }
+.sw-badge { display: inline-block; background: var(--primary-dark); color: #fff; padding: 1px 16px 1px 10px; clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, 0 100%); }
+.sw-filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 8px 0; font-size: 14px; }
+.sw-filters select { padding: 5px 6px; }
+.sw-calc-line, .sw-calc { margin: 6px 0; font-size: 14px; }
+.sw-tabs-bar { margin-top: 6px; }
+.sw-tabs-bar .sw-all-tab { flex: 0 0 auto; }
+.sw-panel { border-radius: 0 0 8px 8px; padding: 6px 8px; }
+.sw-table { width: 100%; background: #fff; }
+.sw-table td { text-align: left; }
+.sw-table td.sw-amount { text-align: right; }
+.sw-table input[inputmode="numeric"] { width: 7.5em; text-align: right; }
+.sw-table .name-input { width: 10em; }
+.sw-table tr.sw-new td { background: var(--primary-wash); }
+.sw-empty { padding: 10px 8px !important; }
+.sw-kind { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; white-space: nowrap; }
+.sw-kind.k-remove { background: #fbecd3; color: #7c4a03; }
+.sw-kind.k-add { background: #dbeef3; color: #0e5566; }
+.sw-kind.k-move { background: #e8e4f5; color: #4b3a8a; }
+.sw-kind.k-ignore { background: #eceff3; color: #475569; }
+tr.sw-flash td { animation: sw-flash 1.5s; }
+@keyframes sw-flash { from { background: #fde68a; } }
+.editor .sw-table { margin: 4px 0; }
+.editor-head { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; }
+.editor-head b { margin-right: auto; }
+@media (max-width: 600px) {
+    .sw-table tbody tr { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 8px 4px; border-bottom: 1px solid var(--border); }
+    .sw-table tbody td { border: 0; padding: 0; white-space: normal; }
+    .sw-table td.sw-del { margin-left: auto; }
+    .sw-table .name-input { width: 9em; }
+}
+@media (max-width: 600px) {
+    .sw-tabs .tab-btn .sw-tab-text { display: none; }
+    .sw-tabs-bar .tab-btn { padding-left: 8px; padding-right: 8px; }
+    .sw-tabs-bar { gap: 4px; }
+    .sw-tabs { gap: 4px; }
+    .sw-kind-name { display: block !important; }
+}
+.sw-kind-name { display: none; margin: 2px 0 6px; font-size: 13px; font-weight: bold; color: var(--primary-dark); }
+@media (max-width: 600px) {
+    .grid tr.editor-row > td { padding: 6px 2px; }
+    .editor { padding: 8px 6px; }
+    .editor .sw-panel { padding: 4px; }
+    .editor .sw-tabs-bar .tab-btn { padding-left: 6px; padding-right: 6px; }
+}

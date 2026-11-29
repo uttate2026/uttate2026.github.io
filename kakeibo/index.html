@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex">
     <title>家計簿(仮)</title>
-    <link rel="stylesheet" href="style.7d34ad6f22.css">
+    <link rel="stylesheet" href="style.79732ae1dd.css">
     <script>
         try {
             if (localStorage.getItem('app_auth_hash')) document.documentElement.classList.add('auth-skip');
@@ -110,15 +110,26 @@
         <section class="card" id="section_raw" data-section="raw">
             <button type="button" class="section-toggle" data-section-toggle="raw" aria-expanded="true" aria-controls="section_body_raw"><span class="section-toggle-icon" aria-hidden="true"></span><span class="section-title">1. マネーフォワードの額</span><span class="section-summary" id="summary_raw"></span></button>
             <div class="section-body" id="section_body_raw">
-            <p class="note">マネーフォワードの額のままです。月の🗑️で、その月を消せます。</p>
+            <p class="note">マネーフォワードの額のままです。金額を押すと、その下で仕分けできます。月の🗑️で、その月を消せます。</p>
             <div class="table-wrap" id="raw_table"></div>
+            </div>
+        </section>
+
+        <!-- 仕分け: その年の仕分けを絞り込み・種類のタブで見渡し、足す。1・2の表の金額を押すと、その場に同じ行の欄を開く(kakeibo ADR 0017) -->
+        <section class="card sw-card" id="section_adjust" data-section="adjust">
+            <button type="button" class="section-toggle" data-section-toggle="adjust" aria-expanded="true" aria-controls="section_body_adjust"><span class="section-toggle-icon" aria-hidden="true"></span><span class="section-title"><span class="sw-badge">仕分け</span></span><span class="section-summary" id="summary_adjust"></span></button>
+            <div class="section-body" id="section_body_adjust">
+            <p class="note">マネーフォワードの額を、毎月の支出と毎月以外の支出に分けます。種類のタブを選んで一番上の行に入れ、「追加」を押します。「1. マネーフォワードの額」「2. 毎月の支出」の金額を押しても、その場で仕分けできます。</p>
+            <div class="sw-filters" id="sw_filters"></div>
+            <p class="sw-calc-line" id="sw_calc" hidden></p>
+            <div id="sw_list"></div>
             </div>
         </section>
 
         <section class="card" id="section_monthly" data-section="monthly">
             <button type="button" class="section-toggle" data-section-toggle="monthly" aria-expanded="true" aria-controls="section_body_monthly"><span class="section-toggle-icon" aria-hidden="true"></span><span class="section-title">2. 毎月の支出</span><span class="section-summary" id="summary_monthly"></span></button>
             <div class="section-body" id="section_body_monthly">
-            <p class="note">単位: 万円。金額(グラフでは棒の色の部分)を押すと、その下に月・項目の仕分け(マネーフォワードに無い支出を足す・毎月以外の支出に分けるなど)を開きます。右上の<span class="adj-legend" aria-label="三角の印"></span>は仕分けがある月・項目、<span class="high-legend">色の付いたマス</span>(グラフではオレンジの枠)はいつもより多い月です(仕分けが要るかもしれません)。</p>
+            <p class="note">単位: 万円。金額(グラフでは棒の色の部分)を押すと、その下でその月・項目を仕分けできます(上の「仕分け」と同じものです)。右上の<span class="adj-legend" aria-label="三角の印"></span>は仕分けがある月・項目、<span class="high-legend">色の付いたマス</span>(グラフではオレンジの枠)はいつもより多い月です(仕分けが要るかもしれません)。</p>
             <!-- 表とグラフの切り替え(資産リバランスシミュレーターの分析の「履歴表/履歴グラフ」と同じ見た目、kakeibo ADR 0006) -->
             <div class="view-switch" role="group" aria-label="表示"><button type="button" class="subtab-btn" data-view-mode="table">表</button><button type="button" class="subtab-btn" data-view-mode="chart">グラフ</button></div>
             <div class="table-wrap" id="monthly_table"></div>
@@ -172,8 +183,8 @@
     <script src="shared/plan-share-link.9345a8dae4.js"></script>
     <script src="shared/help-popover.4693475934.js"></script>
     <script src="vendor/chart.1d680796b6.js"></script>
-    <script src="model.87e99c97d4.js"></script>
+    <script src="model.bb4343aa24.js"></script>
     <script src="chart-view.eee0f364cf.js"></script>
-    <script src="ui.06c85229e2.js"></script>
+    <script src="ui.e07e5ce831.js"></script>
 </body>
 </html>

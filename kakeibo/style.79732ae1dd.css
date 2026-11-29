@@ -348,12 +348,11 @@ table.grid { border-collapse: collapse; width: 100%; font-size: 14px; font-varia
 .flow { display: flex; align-items: stretch; gap: 8px; }
 .flow-box { display: flex; flex-direction: column; gap: 2px; text-align: left; font: inherit; color: var(--text-main); background: #fff; border: 1px solid var(--border-strong); border-radius: 8px; padding: 8px 10px; cursor: pointer; min-width: 0; }
 .flow-box:hover, .flow-box:focus-visible { border-color: var(--primary); }
-.flow-src { flex: 0 0 170px; justify-content: center; }
+.flow-src { flex: 0 0 190px; justify-content: center; }
 .flow-title { font-size: 13px; font-weight: bold; }
 .flow-amount { font-size: 18px; font-weight: bold; color: var(--primary-dark); }
 .flow-sub { font-size: 12px; color: var(--text-secondary); line-height: 1.5; }
 .flow-mid { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 12px; color: var(--text-secondary); text-align: center; max-width: 190px; }
-.flow-arrow { font-size: 22px; color: var(--primary); }
 .flow-outs { flex: 1 1 auto; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .flow-monthly { border-left: 4px solid var(--primary); }
 .flow-other { border-left: 4px solid #c0a35a; }
@@ -361,17 +360,89 @@ table.grid { border-collapse: collapse; width: 100%; font-size: 14px; font-varia
     .flow { flex-direction: column; }
     .flow-src { flex: none; }
     .flow-mid { flex-direction: row; gap: 8px; max-width: none; }
-    .flow-arrow { transform: rotate(90deg); }
 }
 
-/* 流れの図とセクションを同じ色で対応させる(kakeibo ADR 0013)。1は灰色、2は青緑、3は金色 */
-:root { --flow-raw: #94a3b8; --flow-monthly: var(--primary); --flow-other: #c0a35a; }
-.flow-src { border-left: 4px solid var(--flow-raw); }
-.flow-monthly { border-left-color: var(--flow-monthly); }
-.flow-other { border-left-color: var(--flow-other); }
-#section_raw { border-left: 6px solid var(--flow-raw); }
-#section_monthly { border-left: 6px solid var(--flow-monthly); }
-#section_other { border-left: 6px solid var(--flow-other); }
+/* 流れの図とセクションを同じ色で対応させる(kakeibo ADR 0013)。1は灰色、2は青緑、3は黄土色。グラフの項目の色(赤・緑・桃など)と重ならない色にし、
+   薄い地と濃い縁の両方に使って目立たせる */
+:root {
+    --flow-raw: #64748b; --flow-raw-tint: #eef1f5;
+    --flow-monthly: #0e7490; --flow-monthly-tint: #e0f1f5;
+    --flow-other: #b7791f; --flow-other-tint: #fbf0dc;
+}
+.flow-src { background: var(--flow-raw-tint); border: 2px solid var(--flow-raw); border-left-width: 6px; }
+.flow-monthly { background: var(--flow-monthly-tint); border: 2px solid var(--flow-monthly); border-left-width: 6px; }
+.flow-other { background: var(--flow-other-tint); border: 2px solid var(--flow-other); border-left-width: 6px; }
+.flow-src .flow-amount { color: var(--flow-raw); }
+.flow-monthly .flow-amount { color: var(--flow-monthly); }
+.flow-other .flow-amount { color: var(--flow-other); }
+#section_raw { border-left: 8px solid var(--flow-raw); }
+#section_monthly { border-left: 8px solid var(--flow-monthly); }
+#section_other { border-left: 8px solid var(--flow-other); }
+#section_raw > .section-toggle { background: var(--flow-raw-tint); }
+#section_monthly > .section-toggle { background: var(--flow-monthly-tint); }
+#section_other > .section-toggle { background: var(--flow-other-tint); }
+#year_workspace .card > .section-toggle { border-radius: 6px; padding: 6px 10px; width: 100%; }
 .flow-lifeplan { margin-top: 10px; font-size: 13px; color: var(--text-secondary); }
 .flow-lifeplan summary { cursor: pointer; color: var(--primary); }
 .flow-lifeplan ul { margin: 4px 0; padding-left: 1.4em; }
+
+/* 仕分けの矢印の形の箱(kakeibo ADR 0015)。PCは右向き、狭い画面は下向き */
+.flow-mid { max-width: 220px; }
+.flow-step { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    min-width: 130px; min-height: 100%; padding: 12px 28px 12px 14px; background: var(--primary-dark); color: #fff;
+    clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 0 100%); }
+.flow-step-title { font-size: 17px; font-weight: bold; letter-spacing: 0.1em; }
+.flow-step .flow-adj { font-size: 12px; line-height: 1.5; color: #e0f1f5; text-align: center; }
+@media (max-width: 600px) {
+    .flow-mid { max-width: none; }
+    .flow-step { width: 100%; min-height: 0; padding: 10px 14px 26px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 16px), 50% 100%, 0 calc(100% - 16px)); }
+}
+
+/* 仕分けのセクション(kakeibo ADR 0017) */
+button.flow-step { border: 0; font: inherit; cursor: pointer; }
+button.flow-step:hover { filter: brightness(1.15); }
+.sw-card { border-left: 5px solid var(--primary-dark); }
+.sw-badge { display: inline-block; background: var(--primary-dark); color: #fff; padding: 1px 16px 1px 10px; clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, 0 100%); }
+.sw-filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 8px 0; font-size: 14px; }
+.sw-filters select { padding: 5px 6px; }
+.sw-calc-line, .sw-calc { margin: 6px 0; font-size: 14px; }
+.sw-tabs-bar { margin-top: 6px; }
+.sw-tabs-bar .sw-all-tab { flex: 0 0 auto; }
+.sw-panel { border-radius: 0 0 8px 8px; padding: 6px 8px; }
+.sw-table { width: 100%; background: #fff; }
+.sw-table td { text-align: left; }
+.sw-table td.sw-amount { text-align: right; }
+.sw-table input[inputmode="numeric"] { width: 7.5em; text-align: right; }
+.sw-table .name-input { width: 10em; }
+.sw-table tr.sw-new td { background: var(--primary-wash); }
+.sw-empty { padding: 10px 8px !important; }
+.sw-kind { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; white-space: nowrap; }
+.sw-kind.k-remove { background: #fbecd3; color: #7c4a03; }
+.sw-kind.k-add { background: #dbeef3; color: #0e5566; }
+.sw-kind.k-move { background: #e8e4f5; color: #4b3a8a; }
+.sw-kind.k-ignore { background: #eceff3; color: #475569; }
+tr.sw-flash td { animation: sw-flash 1.5s; }
+@keyframes sw-flash { from { background: #fde68a; } }
+.editor .sw-table { margin: 4px 0; }
+.editor-head { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; }
+.editor-head b { margin-right: auto; }
+@media (max-width: 600px) {
+    .sw-table tbody tr { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 8px 4px; border-bottom: 1px solid var(--border); }
+    .sw-table tbody td { border: 0; padding: 0; white-space: normal; }
+    .sw-table td.sw-del { margin-left: auto; }
+    .sw-table .name-input { width: 9em; }
+}
+@media (max-width: 600px) {
+    .sw-tabs .tab-btn .sw-tab-text { display: none; }
+    .sw-tabs-bar .tab-btn { padding-left: 8px; padding-right: 8px; }
+    .sw-tabs-bar { gap: 4px; }
+    .sw-tabs { gap: 4px; }
+    .sw-kind-name { display: block !important; }
+}
+.sw-kind-name { display: none; margin: 2px 0 6px; font-size: 13px; font-weight: bold; color: var(--primary-dark); }
+@media (max-width: 600px) {
+    .grid tr.editor-row > td { padding: 6px 2px; }
+    .editor { padding: 8px 6px; }
+    .editor .sw-panel { padding: 4px; }
+    .editor .sw-tabs-bar .tab-btn { padding-left: 6px; padding-right: 6px; }
+}
