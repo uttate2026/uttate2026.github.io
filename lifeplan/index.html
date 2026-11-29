@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ライフプランシミュレーター</title>
-    <link rel="stylesheet" href="style.cf39a0e12f.css">
+    <link rel="stylesheet" href="style.046546e561.css">
     <!-- 待っている間の表示(回る輪+文字)の見た目は4アプリで共通(docs/shared/decisions/0017)。起動時の表示より先に読む -->
     <link rel="stylesheet" href="shared/busy-indicator.6fbf9e1ca8.css">
     <!-- uttate.comに埋め込まれているとき(iframeの外にページの見出しがある)は、中のタイトルを出さない(MEMO.md 2026/9/30コメント1-(12))。
@@ -200,6 +200,8 @@
                             <tbody id="living_cost_change_rows"></tbody>
                         </table>
                     </div>
+                    <!-- 家計簿の実績(lifeplan ADR 0107)。家計簿の集計が無ければ出さない -->
+                    <div id="kakeibo_actual" class="kakeibo-actual" hidden></div>
                     <!-- 残高の記録から見た、実際に使った生活費の目安(lifeplan ADR 0097)。記録が足りなければ出さない -->
                     <div id="living_cost_estimate" class="living-cost-estimate" hidden></div>
                     <button type="button" class="btn btn-link" id="btn_add_living_cost_change">➕ 生活費の変化を追加</button><button type="button" class="help-btn help-btn-info" data-help="info" aria-label="解説" aria-expanded="false" tabindex="-1"></button><template class="help-content"><p>子が独立した後・退職後・75歳以降など、生活費が変わる年齢ごとに行を足します。各行の生活費は、その年齢から次の行の年齢の前まで続きます。</p><p>年間の生活費は「毎月の生活費×12+毎月以外の支出」です。</p></template>
@@ -955,12 +957,12 @@
         <span class="busy-spinner" aria-hidden="true"></span><span id="app_loading_text">読み込んでいます…</span>
     </div>
 
-    <script src="storage.c1da2e8a54.js"></script>
+    <script src="storage.d85a1a6cc3.js"></script>
     <script src="constants.75b5dd8ce0.js"></script>
-    <script src="shared/pattern-builders.b1b4ad7fe5.js"></script>
+    <script src="shared/pattern-builders.ef7ae9e118.js"></script>
     <script src="shared/calculator.cf890733da.js"></script>
     <!-- 生涯合計の集計(全プラン比較・各ウィザード・ideco-bridge.js等が使う、docs/shared/decisions/0007参照) -->
-    <script src="shared/lifetime-totals.1a3c8672db.js"></script>
+    <script src="shared/lifetime-totals.bdcb2efb99.js"></script>
     <!-- ideco→lifeplanへのデータ引き継ぎ(model.jsのcheckIdecoHandoff/importHandoffPatternが
          IdecoBridge.HANDOFF_STORAGE_KEYを参照する、docs/shared/decisions/0006参照) -->
     <script src="shared/ideco-bridge.1deb82d476.js"></script>
@@ -973,41 +975,42 @@
          引き継ぎキーを読めない」不具合の再発防止のため、必ずmodel.jsより前に追加すること) -->
     <!-- 公的年金受給開始年齢のグリッド探索(nenkinトピックA・lifeplan「公的年金」タブのウィザードで共通、
          lifeplan ADR 0027参照)。nenkin-bridge.jsが参照するため、必ずその前に読み込む -->
-    <script src="shared/pension-claim-optimizer.a079485460.js"></script>
-    <script src="shared/nenkin-bridge.33fac6ebcb.js"></script>
+    <script src="shared/pension-claim-optimizer.b780c79b49.js"></script>
+    <script src="shared/nenkin-bridge.53e536ef2f.js"></script>
     <!-- 任意継続・国保シミュレーター→lifeplanへのデータ引き継ぎ(model.jsのcheckKenpoHandoff、docs/kenpo/decisions/0001) -->
-    <script src="shared/kenpo-bridge.a7ca3183fd.js"></script>
+    <script src="shared/kenpo-bridge.637a6c475f.js"></script>
     <script src="shared/chart-age-cursor.c469c782db.js"></script>
     <script src="shared/age-stepper.4675826299.js"></script>
-    <script src="shared/parameter-catalog.2e5095fa3a.js"></script>
-    <script src="shared/revisit.a89ae414c6.js"></script>
-    <script src="shared/rebalance-reader.1455c2a186.js"></script>
+    <script src="shared/parameter-catalog.fbaa5b5bfe.js"></script>
+    <script src="shared/revisit.007dfbd4ef.js"></script>
+    <script src="shared/rebalance-reader.794d14db46.js"></script>
+    <script src="shared/kakeibo-reader.e017f26537.js"></script>
     <script src="shared/embed-overlay.991ec63cf8.js"></script>
-    <script src="shared/numeric-input-select.e23e940645.js"></script>
+    <script src="shared/numeric-input-select.6cfd6cc5b0.js"></script>
     <script src="shared/help-popover.2aeadf6d37.js"></script>
-    <script src="shared/tab-overflow.d9172bb33b.js"></script>
-    <script src="shared/plan-share-link.4ed4c51362.js"></script>
+    <script src="shared/tab-overflow.6e34086e04.js"></script>
+    <script src="shared/plan-share-link.37d8e24e7f.js"></script>
     <!-- ホーム画面に追加するときのデータの移し替え(docs/shared/decisions/0020)。アプリが最初の保存をする前に取り込むかを決めるため、先に読む -->
     <script src="shared/carry-over.a094052c38.js"></script>
-    <script src="vendor/qrcode.1077df7491.js"></script>
-    <script src="model.66e0978978.js"></script>
+    <script src="vendor/qrcode.4bbb8275cf.js"></script>
+    <script src="model.48607c1442.js"></script>
     <script src="auth.cc293ef58f.js"></script>
     <script src="consent.8e68c64ec9.js"></script>
     <!-- 利用状況の計測(GA4、docs/shared/decisions/0019)。同意の後にタグを読み込む -->
     <script src="shared/analytics.90f68aefa8.js" data-app="lifeplan"></script>
     <script src="resize-notifier.78f4ef90ec.js"></script>
-    <script src="vendor/chart.a2eeee1e63.js"></script>
+    <script src="vendor/chart.5523218a1a.js"></script>
     <script src="shared/busy-indicator.04b69a90fa.js"></script>
-    <script src="ui-helpers.10762a924b.js"></script>
-    <script src="ui-records.0cd45e3e66.js"></script>
-    <script src="ui-person-form.efd417935f.js"></script>
-    <script src="ui-asset-expense-form.c6c2746c7c.js"></script>
-    <script src="ui-results.61d293bac9.js"></script>
-    <script src="ui-inheritance.faf3f06696.js"></script>
-    <script src="ui-compare.59be1c7186.js"></script>
-    <script src="ui-revisit.5db7ebca38.js"></script>
-    <script src="ui-documents.3a60e8d014.js"></script>
-    <script src="ui.567af27c9f.js"></script>
+    <script src="ui-helpers.2c7445d101.js"></script>
+    <script src="ui-records.87fb0f1cb1.js"></script>
+    <script src="ui-person-form.5c00f8ae99.js"></script>
+    <script src="ui-asset-expense-form.e8ffa2f773.js"></script>
+    <script src="ui-results.d2fa9fbb5a.js"></script>
+    <script src="ui-inheritance.ac5914c84b.js"></script>
+    <script src="ui-compare.1c702d983f.js"></script>
+    <script src="ui-revisit.73bc22f2cd.js"></script>
+    <script src="ui-documents.48d19f6b10.js"></script>
+    <script src="ui.de6bd6cc98.js"></script>
     <script>
         CarryOver.init();
         CarryOver.moveFromOldEmbed();

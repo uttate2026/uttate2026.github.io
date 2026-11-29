@@ -3433,3 +3433,20 @@ th .help-btn {
 /* 残高の履歴の「閉じる」は、記録が多くてスクロールしてもダイアログの下に見えるよう固定する(lifeplan ADR 0087) */
 #balance_history_modal .modal-actions { position: sticky; bottom: -20px; margin: 16px -20px -20px; padding: 10px 20px; background: var(--bg-card); border-top: 1px solid var(--border); }
 #balance_history_body > .balance-history-import { margin: 0 0 8px; }
+
+/* 家計簿の実績(lifeplan ADR 0107) */
+.kakeibo-actual { margin: 10px 0 6px; padding: 10px 12px; border: 1px solid var(--primary-tint); border-radius: 8px; font-size: 14px; line-height: 1.6; }
+.kakeibo-actual-head { display: flex; align-items: center; gap: 10px; }
+.kakeibo-actual-note, .kakeibo-actual-sub { display: block; margin: 0; font-size: 12px; color: var(--text-secondary); }
+.kakeibo-actual-table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+.kakeibo-actual-table th, .kakeibo-actual-table td { padding: 6px 4px; border-top: 1px solid var(--border); text-align: left; vertical-align: top; }
+.kakeibo-actual-table th { white-space: nowrap; font-weight: normal; color: var(--text-secondary); }
+.kakeibo-actual-multi { margin: 0; padding-left: 1.2em; }
+.kakeibo-actual-done { font-size: 12px; color: var(--success); white-space: nowrap; }
+@media (max-width: 600px) {
+    .kakeibo-actual-table th { display: block; border-top: 1px solid var(--border); }
+    .kakeibo-actual-table td { display: block; border-top: 0; }
+}
+.kakeibo-actual-btn { padding: 4px 10px; font-size: 13px; white-space: nowrap; }
+.kakeibo-actual select { width: auto; max-width: 100%; padding: 2px 8px; font-size: 13px; }
+.kakeibo-actual-head strong { white-space: nowrap; }
