@@ -1,22 +1,6 @@
 {
   "deploys": [
     {
-      "deployedAt": "2026-11-28T22:47:15.226Z",
-      "files": [
-        "auth.d0b92838b8.js",
-        "chart-view.eee0f364cf.js",
-        "model.231460f9b6.js",
-        "shared/help-popover.4693475934.js",
-        "shared/numeric-input-select.0316554e19.js",
-        "shared/plan-share-link.9345a8dae4.js",
-        "shared/tab-overflow.551d22de74.js",
-        "storage.9f6bbe5ee0.js",
-        "style.277bb333a2.css",
-        "ui.c5c1bfccf6.js",
-        "vendor/chart.1d680796b6.js"
-      ]
-    },
-    {
       "deployedAt": "2026-11-28T23:14:35.813Z",
       "files": [
         "auth.d0b92838b8.js",
@@ -77,6 +61,22 @@
         "storage.9f6bbe5ee0.js",
         "style.79732ae1dd.css",
         "ui.e07e5ce831.js",
+        "vendor/chart.1d680796b6.js"
+      ]
+    },
+    {
+      "deployedAt": "2026-11-29T20:46:15.016Z",
+      "files": [
+        "auth.d0b92838b8.js",
+        "chart-view.eee0f364cf.js",
+        "model.bb4343aa24.js",
+        "shared/help-popover.4693475934.js",
+        "shared/numeric-input-select.77cfd750fe.js",
+        "shared/plan-share-link.9345a8dae4.js",
+        "shared/tab-overflow.551d22de74.js",
+        "storage.9f6bbe5ee0.js",
+        "style.71e1c0f2d9.css",
+        "ui.950e3de1c8.js",
         "vendor/chart.1d680796b6.js"
       ]
     }

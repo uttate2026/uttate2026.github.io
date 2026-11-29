@@ -368,6 +368,7 @@ table.grid { border-collapse: collapse; width: 100%; font-size: 14px; font-varia
     --flow-raw: #64748b; --flow-raw-tint: #eef1f5;
     --flow-monthly: #0e7490; --flow-monthly-tint: #e0f1f5;
     --flow-other: #b7791f; --flow-other-tint: #fbf0dc;
+    --flow-adjust: #4f5d95; --flow-adjust-tint: #e3e6f4;
 }
 .flow-src { background: var(--flow-raw-tint); border: 2px solid var(--flow-raw); border-left-width: 6px; }
 .flow-monthly { background: var(--flow-monthly-tint); border: 2px solid var(--flow-monthly); border-left-width: 6px; }
@@ -381,6 +382,11 @@ table.grid { border-collapse: collapse; width: 100%; font-size: 14px; font-varia
 #section_raw > .section-toggle { background: var(--flow-raw-tint); }
 #section_monthly > .section-toggle { background: var(--flow-monthly-tint); }
 #section_other > .section-toggle { background: var(--flow-other-tint); }
+/* 仕分けもほかのセクションと同じく、淡い地と左の縁の色にする(kakeibo ADR 0018) */
+#section_adjust { border-left: 8px solid var(--flow-adjust); }
+#section_adjust > .section-toggle { background: var(--flow-adjust-tint); }
+.flow-step { background: var(--flow-adjust-tint) !important; color: var(--flow-adjust) !important; }
+.flow-step .flow-adj { color: #3b4566 !important; }
 #year_workspace .card > .section-toggle { border-radius: 6px; padding: 6px 10px; width: 100%; }
 .flow-lifeplan { margin-top: 10px; font-size: 13px; color: var(--text-secondary); }
 .flow-lifeplan summary { cursor: pointer; color: var(--primary); }
@@ -401,7 +407,6 @@ table.grid { border-collapse: collapse; width: 100%; font-size: 14px; font-varia
 /* 仕分けのセクション(kakeibo ADR 0017) */
 button.flow-step { border: 0; font: inherit; cursor: pointer; }
 button.flow-step:hover { filter: brightness(1.15); }
-.sw-card { border-left: 5px solid var(--primary-dark); }
 .sw-badge { display: inline-block; background: var(--primary-dark); color: #fff; padding: 1px 16px 1px 10px; clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, 0 100%); }
 .sw-filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 8px 0; font-size: 14px; }
 .sw-filters select { padding: 5px 6px; }
