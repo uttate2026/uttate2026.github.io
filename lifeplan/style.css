@@ -3450,3 +3450,5 @@ th .help-btn {
 .kakeibo-actual-btn { padding: 4px 10px; font-size: 13px; white-space: nowrap; }
 .kakeibo-actual select { width: auto; max-width: 100%; padding: 2px 8px; font-size: 13px; }
 .kakeibo-actual-head strong { white-space: nowrap; }
+.living-cost-estimate .living-cost-estimate-kakeibo { margin-top: 4px; font-size: 13px; }
+.kakeibo-actual-wrap > summary { font-weight: bold; }

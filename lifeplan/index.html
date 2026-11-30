@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ライフプランシミュレーター</title>
-    <link rel="stylesheet" href="style.046546e561.css">
+    <link rel="stylesheet" href="style.9b40f75ca5.css">
     <!-- 待っている間の表示(回る輪+文字)の見た目は4アプリで共通(docs/shared/decisions/0017)。起動時の表示より先に読む -->
     <link rel="stylesheet" href="shared/busy-indicator.6fbf9e1ca8.css">
     <!-- uttate.comに埋め込まれているとき(iframeの外にページの見出しがある)は、中のタイトルを出さない(MEMO.md 2026/9/30コメント1-(12))。
@@ -200,8 +200,6 @@
                             <tbody id="living_cost_change_rows"></tbody>
                         </table>
                     </div>
-                    <!-- 家計簿の実績(lifeplan ADR 0107)。家計簿の集計が無ければ出さない -->
-                    <div id="kakeibo_actual" class="kakeibo-actual" hidden></div>
                     <!-- 残高の記録から見た、実際に使った生活費の目安(lifeplan ADR 0097)。記録が足りなければ出さない -->
                     <div id="living_cost_estimate" class="living-cost-estimate" hidden></div>
                     <button type="button" class="btn btn-link" id="btn_add_living_cost_change">➕ 生活費の変化を追加</button><button type="button" class="help-btn help-btn-info" data-help="info" aria-label="解説" aria-expanded="false" tabindex="-1"></button><template class="help-content"><p>子が独立した後・退職後・75歳以降など、生活費が変わる年齢ごとに行を足します。各行の生活費は、その年齢から次の行の年齢の前まで続きます。</p><p>年間の生活費は「毎月の生活費×12+毎月以外の支出」です。</p></template>
@@ -295,6 +293,11 @@
                         <button type="button" id="btn_add_gift" class="btn btn-link">➕ 世帯外への生前贈与を追加</button>
                     </div>
                 </div>
+                <!-- 家計簿の実績(lifeplan ADR 0107)。生活費と数年おきの支出の両方に入れるため、タブをまたぐ欄にする(lifeplan ADR 0108)。家計簿の集計が無ければ出さない -->
+                <details class="detail-toggle kakeibo-actual-wrap" id="kakeibo_actual_details" open hidden>
+                    <summary>📒 家計簿の実績</summary>
+                    <div id="kakeibo_actual" class="kakeibo-actual"></div>
+                </details>
                 <!-- 今の物価で見た支出(lifeplan ADR 0102)。タブをまたいだ支出を、物価の上昇を入れない入力どおりの額で見る。開閉はブラウザが覚える -->
                 <details class="detail-toggle asset-nominal-growth" id="expense_overview">
                     <summary data-track="open_expense_overview">📊 今の物価で見た支出の推移<button type="button" class="help-btn help-btn-info" data-help="info" aria-label="解説" aria-expanded="false" tabindex="-1"></button><template class="help-content"><p>支出のタブに入れた内容を合わせて、年ごとの支出と生涯の合計を、今の物価(入力したとおりの額)で出します。</p><p>残高の記録から実際に使った生活費の目安が出せるときは、その期間に線で重ねます。</p><p>支出は物価と同じだけ上がる前提のため、「4. シミュレーション結果」の明細の支出と同じ額です。</p></template></summary>
@@ -984,7 +987,7 @@
     <script src="shared/parameter-catalog.fbaa5b5bfe.js"></script>
     <script src="shared/revisit.007dfbd4ef.js"></script>
     <script src="shared/rebalance-reader.794d14db46.js"></script>
-    <script src="shared/kakeibo-reader.e017f26537.js"></script>
+    <script src="shared/kakeibo-reader.7428641c41.js"></script>
     <script src="shared/embed-overlay.991ec63cf8.js"></script>
     <script src="shared/numeric-input-select.6cfd6cc5b0.js"></script>
     <script src="shared/help-popover.2aeadf6d37.js"></script>
@@ -1004,13 +1007,13 @@
     <script src="ui-helpers.2c7445d101.js"></script>
     <script src="ui-records.87fb0f1cb1.js"></script>
     <script src="ui-person-form.5c00f8ae99.js"></script>
-    <script src="ui-asset-expense-form.e8ffa2f773.js"></script>
+    <script src="ui-asset-expense-form.64e334cab5.js"></script>
     <script src="ui-results.d2fa9fbb5a.js"></script>
     <script src="ui-inheritance.ac5914c84b.js"></script>
     <script src="ui-compare.1c702d983f.js"></script>
     <script src="ui-revisit.73bc22f2cd.js"></script>
     <script src="ui-documents.48d19f6b10.js"></script>
-    <script src="ui.de6bd6cc98.js"></script>
+    <script src="ui.f19acbc55e.js"></script>
     <script>
         CarryOver.init();
         CarryOver.moveFromOldEmbed();
