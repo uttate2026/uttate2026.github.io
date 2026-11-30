@@ -451,3 +451,5 @@ tr.sw-flash td { animation: sw-flash 1.5s; }
     .editor .sw-panel { padding: 4px; }
     .editor .sw-tabs-bar .tab-btn { padding-left: 6px; padding-right: 6px; }
 }
+.sep-table select, .sep-table input { font-size: 14px; }
+.sep-table td { white-space: nowrap; }
