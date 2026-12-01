@@ -98,7 +98,7 @@
         <!-- 年ごとの推移(読むだけ。仕分けは年のタブで) -->
         <section class="card" id="trend_workspace" hidden>
             <h2 class="trend-title">年ごとの推移</h2>
-            <p class="note">単位: 万円(月あたり)。各年の、仕分けの後の月あたりの平均です。取り込んだ月が少ない年も比べられるよう、年の合計ではなく月あたりで並べます。毎月以外の支出は、その年のこの年だけ・毎年の支出を12で割った額です(数年おきの支出は含めません)。直すときは年のタブで仕分けしてください。</p>
+            <p class="note">単位: 万円(月あたり)。各年の、仕分けの後の月あたりの平均です。取り込んだ月が少ない年も比べられるよう、年の合計ではなく月あたりで並べます。毎月以外の支出は、その年の毎年の支出を12で割った額です(数年おき・一度きりの支出は含めません)。直すときは年のタブで仕分けしてください。</p>
             <div class="view-switch" role="group" aria-label="表示"><button type="button" class="subtab-btn" data-view-mode="table">表</button><button type="button" class="subtab-btn" data-view-mode="chart">グラフ</button></div>
             <div class="table-wrap" id="trend_table"></div>
             <div class="chart-wrap" id="trend_chart_wrap" hidden><canvas id="trend_chart" aria-label="年ごとの支出の積み上げ棒グラフ"></canvas></div>
@@ -154,7 +154,7 @@
         <section class="card" id="section_other" data-section="other">
             <button type="button" class="section-toggle" data-section-toggle="other" aria-expanded="true" aria-controls="section_body_other"><span class="section-toggle-icon" aria-hidden="true"></span><span class="section-title">4. 毎月以外の支出</span><span class="section-summary" id="summary_other"></span></button>
             <div class="section-body" id="section_body_other">
-            <p class="note">この年の「3. 毎月の支出」から分けた支出と、マネーフォワードに無い年払いなどの支出です。「この年だけ」はその年の贅沢枠など来年は別のものに使う支出、「毎年」は年払いの保険など来年も同じようにある支出です。</p>
+            <p class="note">この年の「3. 毎月の支出」から分けた支出と、マネーフォワードに無い年払いなどの支出です。「毎年(中身は変わる)」は旅行・冠婚葬祭・帰省など毎年何かしらあるが中身は年ごとに違う支出、「毎年(決まったもの)」は年払いの保険・自動車税など同じものが毎年ある支出、「一度きり」は結婚式・リフォームなど毎年はかからない支出です。</p>
             <!-- 毎月の支出から分けた支出と、マネーフォワードに無い支出を、それぞれ畳める欄にする(kakeibo ADR 0014) -->
             <details id="split_details" open>
                 <summary id="split_summary">毎月の支出から分けた支出</summary>
@@ -183,8 +183,8 @@
     <script src="shared/plan-share-link.9345a8dae4.js"></script>
     <script src="shared/help-popover.4693475934.js"></script>
     <script src="vendor/chart.1d680796b6.js"></script>
-    <script src="model.514118217b.js"></script>
+    <script src="model.19e826c99d.js"></script>
     <script src="chart-view.eee0f364cf.js"></script>
-    <script src="ui.e4f389c618.js"></script>
+    <script src="ui.016d60e8a8.js"></script>
 </body>
 </html>
