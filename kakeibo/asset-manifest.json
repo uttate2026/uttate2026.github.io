@@ -1,22 +1,6 @@
 {
   "deploys": [
     {
-      "deployedAt": "2026-11-30T20:48:11.746Z",
-      "files": [
-        "auth.d0b92838b8.js",
-        "chart-view.eee0f364cf.js",
-        "model.0b507bf030.js",
-        "shared/help-popover.4693475934.js",
-        "shared/numeric-input-select.77cfd750fe.js",
-        "shared/plan-share-link.9345a8dae4.js",
-        "shared/tab-overflow.551d22de74.js",
-        "storage.9f6bbe5ee0.js",
-        "style.c19698bb8d.css",
-        "ui.962d622f73.js",
-        "vendor/chart.1d680796b6.js"
-      ]
-    },
-    {
       "deployedAt": "2026-12-01T20:05:56.833Z",
       "files": [
         "auth.d0b92838b8.js",
@@ -78,6 +62,29 @@
         "style.c7a79d1295.css",
         "ui.761c21a88a.js",
         "vendor/chart.1d680796b6.js"
+      ]
+    },
+    {
+      "deployedAt": "2026-12-01T23:22:44.684Z",
+      "files": [
+        "auth.d0b92838b8.js",
+        "chart-view.eee0f364cf.js",
+        "consent.5041aeda49.js",
+        "model.22fadea779.js",
+        "resize-notifier.d95c6b4402.js",
+        "shared/analytics.294f5adc23.js",
+        "shared/busy-indicator.688f03bda4.js",
+        "shared/busy-indicator.6fbf9e1ca8.css",
+        "shared/carry-over.919e076b9c.js",
+        "shared/embed-overlay.c288d56e99.js",
+        "shared/help-popover.ffa98fdd9e.js",
+        "shared/numeric-input-select.32ed46e392.js",
+        "shared/plan-share-link.98811ba71a.js",
+        "shared/tab-overflow.b272914da8.js",
+        "storage.79a0c5f4e2.js",
+        "style.2a3769fd77.css",
+        "ui.56c0e69e3a.js",
+        "vendor/chart.9c3fb0cc66.js"
       ]
     }
   ]

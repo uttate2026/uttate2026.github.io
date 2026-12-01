@@ -4,11 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex">
-    <title>支出の実績(仮)</title>
-    <link rel="stylesheet" href="style.c7a79d1295.css">
+    <title>ライフプランシミュレーター 〜支出のふりかえり〜</title>
+    <link rel="stylesheet" href="style.2a3769fd77.css">
+    <!-- 待っている間の表示(回る輪+文字)の見た目は全アプリで共通(docs/shared/decisions/0017)。起動時の表示より先に読む -->
+    <link rel="stylesheet" href="shared/busy-indicator.6fbf9e1ca8.css">
+    <!-- uttate.comに埋め込まれているときは中のタイトルを出さない・認証画面を描画の前から隠す(ほかのアプリと同じ、kakeibo ADR 0024) -->
     <script>
         try {
-            if (localStorage.getItem('app_auth_hash')) document.documentElement.classList.add('auth-skip');
+            if (window.self !== window.top) document.documentElement.classList.add('is-embedded');
+        } catch (e) {
+            document.documentElement.classList.add('is-embedded');
+        }
+        try {
+            if (localStorage.getItem('app_auth_hash')
+                || (window.self !== window.top && document.referrer.indexOf('https://uttate.com') === 0)) {
+                document.documentElement.classList.add('auth-skip');
+            }
         } catch (e) { /* 保存領域が使えないときは今までどおり認証画面を出す */ }
     </script>
 </head>
@@ -24,10 +35,25 @@
         </div>
     </div>
 
+    <!-- ご利用にあたって(kakeibo ADR 0024)。マネーフォワードと関係が無いこと・読めなくなる危険・データの置き場所を、使い始める前に伝える -->
+    <div id="consent_overlay" class="auth-overlay" style="display: none;">
+        <div class="card auth-card">
+            <div class="section-title">ご利用にあたって</div>
+            <ol class="consent-list">
+                <li>本サービスは、マネーフォワード MEの「月次推移」の表を貼り付けて読み取る個人のツールです。株式会社マネーフォワードとは関係がなく、提携もしていません。ほかの家計簿サービス(Zaimなど)の表は読めません。</li>
+                <li>マネーフォワード MEの画面や表の形が変わると、読み取れなくなることがあります。</li>
+                <li>貼り付けた金額や仕分けは、お使いのブラウザの中にだけ保存し、どこにも送りません。「URLに書き出す」を使うと、家計の数字がURLに入ります。URLの扱いにご注意ください。</li>
+                <li>よく使われる機能を知るため、Googleアナリティクスで利用状況を集計しています(入力した値は含みません)。詳しくは<a href="https://uttate.com/page-197/" target="_blank" rel="noopener">プライバシーポリシー</a>をご覧ください。</li>
+                <li>広い範囲の表を選んでコピーするため、パソコンのブラウザでの利用を想定しています。集計の結果は目安です。自己責任でご利用ください。</li>
+            </ol>
+            <button type="button" id="btn_consent_agree" class="btn btn-primary btn-large">同意して利用を開始する</button>
+        </div>
+    </div>
+
     <!-- 入れたデータはこのブラウザの中だけに保存し、サーバーには送らない(docs/kakeibo/requirements.md 3章) -->
-    <div id="app_container" class="app-container">
+    <div id="app_container" class="app-container" style="display: none;">
         <header class="app-header">
-            <h1 class="site-name">支出の実績(仮)</h1>
+            <h1 class="site-name">ライフプランシミュレーター 〜支出のふりかえり〜</h1>
             <!-- 連携前提のツールにする(kakeibo ADR 0023)。目的を頭の1行で示す -->
             <p class="app-lead">マネーフォワードの月次推移から、ライフプランシミュレーターの支出に入れる実績を作ります。</p>
         </header>
@@ -191,16 +217,28 @@
 
     </div>
 
-    <script src="storage.9f6bbe5ee0.js"></script>
+    <div id="app_loading" class="busy-block" role="status" aria-live="polite">
+        <span class="busy-spinner" aria-hidden="true"></span><span id="app_loading_text">読み込んでいます…</span>
+    </div>
+
+    <script src="storage.79a0c5f4e2.js"></script>
     <script src="auth.d0b92838b8.js"></script>
-    <!-- 数値の入力欄の全選択・入りきらないタブのまとめ(scripts/sync-shared.jsがsrc/shared/からコピーする。このディレクトリはGit管理対象外) -->
-    <script src="shared/numeric-input-select.77cfd750fe.js"></script>
-    <script src="shared/tab-overflow.551d22de74.js"></script>
-    <script src="shared/plan-share-link.9345a8dae4.js"></script>
-    <script src="shared/help-popover.4693475934.js"></script>
-    <script src="vendor/chart.1d680796b6.js"></script>
-    <script src="model.e061a8cdf1.js"></script>
+    <script src="consent.5041aeda49.js"></script>
+    <!-- 利用状況の計測(GA4、docs/shared/decisions/0019)。同意の後にタグを読み込む -->
+    <script src="shared/analytics.294f5adc23.js" data-app="kakeibo"></script>
+    <script src="resize-notifier.d95c6b4402.js"></script>
+    <!-- 数値の入力欄の全選択・入りきらないタブのまとめ等(scripts/sync-shared.jsがsrc/shared/からコピーする。このディレクトリはGit管理対象外) -->
+    <script src="shared/busy-indicator.688f03bda4.js"></script>
+    <script src="shared/embed-overlay.c288d56e99.js"></script>
+    <script src="shared/numeric-input-select.32ed46e392.js"></script>
+    <script src="shared/tab-overflow.b272914da8.js"></script>
+    <script src="shared/plan-share-link.98811ba71a.js"></script>
+    <!-- ホーム画面に追加するときのデータの移し替え(docs/shared/decisions/0020) -->
+    <script src="shared/carry-over.919e076b9c.js"></script>
+    <script src="shared/help-popover.ffa98fdd9e.js"></script>
+    <script src="vendor/chart.9c3fb0cc66.js"></script>
+    <script src="model.22fadea779.js"></script>
     <script src="chart-view.eee0f364cf.js"></script>
-    <script src="ui.761c21a88a.js"></script>
+    <script src="ui.56c0e69e3a.js"></script>
 </body>
 </html>

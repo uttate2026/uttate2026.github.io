@@ -479,3 +479,12 @@ tr.sw-flash td { animation: sw-flash 1.5s; }
     .flow-cols { grid-template-columns: minmax(0, 1fr); }
 }
 .sub-title { font-size: 14px; margin: 16px 0 4px; }
+/* ご利用にあたって(kakeibo ADR 0024、ほかのアプリと同じ) */
+.consent-list { text-align: left; font-size: 14px; line-height: 1.8; color: var(--text-main); padding-left: 20px; margin-bottom: 20px; }
+.btn-large { width: 100%; padding: 12px; font-weight: bold; font-size: 15px; }
+.auth-card .section-title { font-weight: bold; margin-bottom: 12px; }
+/* uttate.comに埋め込まれているときは、iframeの外に見出しがあるため中のタイトルを出さない(共通の要件4章) */
+.is-embedded .app-header .site-name { display: none; }
+/* ライフプランシミュレーターの計画(参考、kakeibo ADR 0025) */
+.plan-ref { display: block; margin-top: 4px; font-size: 13px; color: var(--text-secondary); }
+.plan-diff.is-big { color: var(--danger); font-weight: bold; }
