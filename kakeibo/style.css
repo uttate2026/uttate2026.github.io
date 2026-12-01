@@ -451,5 +451,23 @@ tr.sw-flash td { animation: sw-flash 1.5s; }
     .editor .sw-panel { padding: 4px; }
     .editor .sw-tabs-bar .tab-btn { padding-left: 6px; padding-right: 6px; }
 }
-.sep-table select, .sep-table input { font-size: 14px; }
-.sep-table td { white-space: nowrap; }
+#monthly_grid .sep-row td, #trend_grid .sep-row td { color: var(--muted, #64748b); }
+/* お金の流れの右側: 箱と、ライフプランシミュレーターの入れ先(kakeibo ADR 0021) */
+.flow-out { display: flex; align-items: stretch; gap: 8px; }
+.flow-out > .flow-box { flex: 1 1 auto; }
+.flow-dests { flex: 0 0 13em; display: flex; flex-direction: column; justify-content: center; gap: 4px; font-size: 12px; color: var(--text-sub, #475569); }
+.flow-dests-2 { justify-content: space-around; }
+.flow-line { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.flow-line-label { font-size: 13px; font-weight: bold; min-width: 7em; }
+.flow-multi { font-size: 13px; }
+.flow-separate { background: #f1f5f9; border: 2px solid #94a3b8; border-left-width: 6px; }
+.flow-separate .flow-amount { color: #475569; }
+.sw-kind.k-separate { background: #e2e8f0; color: #334155; }
+@media (max-width: 640px) {
+    .flow-out { flex-direction: column; gap: 2px; }
+    .flow-dests { flex-basis: auto; padding-left: 8px; }
+}
+.flow-out-head { margin-bottom: -6px; }
+.flow-out-head > span:first-child { flex: 1 1 auto; }
+.flow-out-head .flow-dests { font-weight: bold; }
+@media (max-width: 640px) { .flow-out-head { display: none; } .flow-dest::after { content: '(ライフプランシミュレーター)'; } }
