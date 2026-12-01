@@ -451,3 +451,31 @@ tr.sw-flash td { animation: sw-flash 1.5s; }
     .editor .sw-panel { padding: 4px; }
     .editor .sw-tabs-bar .tab-btn { padding-left: 6px; padding-right: 6px; }
 }
+#monthly_grid .sep-row td, #trend_grid .sep-row td { color: var(--muted, #64748b); }
+/* お金の流れの右側の箱(kakeibo ADR 0021・0023) */
+.flow-separate { background: #f1f5f9; border: 2px solid #94a3b8; border-left-width: 6px; }
+.flow-separate .flow-amount { color: #475569; }
+.sw-kind.k-separate { background: #e2e8f0; color: #334155; }
+.app-lead { margin: 4px 0 0; font-size: 14px; color: var(--text-sub, #475569); }
+.flow-open { margin: 8px 0 0; font-size: 13px; }
+:root { --flow-multi: #4d7c0f; --flow-multi-tint: #ecf5e1; }
+.flow-multiyear { background: var(--flow-multi-tint); border: 2px solid var(--flow-multi); border-left-width: 6px; }
+.flow-multiyear .flow-amount { color: var(--flow-multi); }
+#section_multi { border-left: 8px solid var(--flow-multi); }
+#section_multi > .section-toggle { background: var(--flow-multi-tint); }
+/* 上から下への流れ(kakeibo ADR 0023): 1の帯 → 2の下向きの矢印の帯 → ライフプランシミュレーターのタブごとの列 */
+.flow-v { flex-direction: column; gap: 6px; }
+.flow-v .flow-src { flex: none; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.flow-v .flow-mid { max-width: none; }
+.flow-v .flow-step { width: 100%; min-height: 0; flex-direction: row; flex-wrap: wrap; gap: 4px 16px; padding: 8px 14px 24px;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 16px), 50% 100%, 0 calc(100% - 16px)); }
+.flow-v .flow-step .flow-adj { display: flex; flex-wrap: wrap; gap: 0 12px; justify-content: center; }
+.flow-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.flow-col { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.flow-col-head { font-size: 12px; font-weight: bold; color: var(--text-secondary); }
+.flow-col > .flow-box { flex: 1 1 auto; }
+.flow-oneoff .flow-amount { font-size: 14px; }
+@media (max-width: 640px) {
+    .flow-cols { grid-template-columns: minmax(0, 1fr); }
+}
+.sub-title { font-size: 14px; margin: 16px 0 4px; }
