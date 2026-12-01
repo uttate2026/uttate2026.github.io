@@ -3452,3 +3452,5 @@ th .help-btn {
 .kakeibo-actual-head strong { white-space: nowrap; }
 .living-cost-estimate .living-cost-estimate-kakeibo { margin-top: 4px; font-size: 13px; }
 .kakeibo-actual-wrap > summary { font-weight: bold; }
+/* 支出のふりかえりの、今のプランとの差(lifeplan ADR 0109) */
+.kakeibo-actual-diff.is-big { color: var(--danger); font-weight: bold; }

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ライフプランシミュレーター</title>
-    <link rel="stylesheet" href="style.9b40f75ca5.css">
+    <link rel="stylesheet" href="style.654d55ae0a.css">
     <!-- 待っている間の表示(回る輪+文字)の見た目は4アプリで共通(docs/shared/decisions/0017)。起動時の表示より先に読む -->
     <link rel="stylesheet" href="shared/busy-indicator.6fbf9e1ca8.css">
     <!-- uttate.comに埋め込まれているとき(iframeの外にページの見出しがある)は、中のタイトルを出さない(MEMO.md 2026/9/30コメント1-(12))。
@@ -293,9 +293,10 @@
                         <button type="button" id="btn_add_gift" class="btn btn-link">➕ 世帯外への生前贈与を追加</button>
                     </div>
                 </div>
-                <!-- 家計簿の実績(lifeplan ADR 0107)。生活費と数年おきの支出の両方に入れるため、タブをまたぐ欄にする(lifeplan ADR 0108)。家計簿の集計が無ければ出さない -->
+                <!-- 支出のふりかえりの実績(lifeplan ADR 0107)。生活費と数年おきの支出の両方に入れるため、タブをまたぐ欄にする(lifeplan ADR 0108)。
+                     集計が無ければ、使い始める案内を出す(lifeplan ADR 0109) -->
                 <details class="detail-toggle kakeibo-actual-wrap" id="kakeibo_actual_details" open hidden>
-                    <summary>📒 家計簿の実績</summary>
+                    <summary>📒 支出のふりかえり</summary>
                     <div id="kakeibo_actual" class="kakeibo-actual"></div>
                 </details>
                 <!-- 今の物価で見た支出(lifeplan ADR 0102)。タブをまたいだ支出を、物価の上昇を入れない入力どおりの額で見る。開閉はブラウザが覚える -->
@@ -984,7 +985,7 @@
     <script src="shared/kenpo-bridge.637a6c475f.js"></script>
     <script src="shared/chart-age-cursor.c469c782db.js"></script>
     <script src="shared/age-stepper.4675826299.js"></script>
-    <script src="shared/parameter-catalog.fbaa5b5bfe.js"></script>
+    <script src="shared/parameter-catalog.28f61deed4.js"></script>
     <script src="shared/revisit.007dfbd4ef.js"></script>
     <script src="shared/rebalance-reader.794d14db46.js"></script>
     <script src="shared/kakeibo-reader.7428641c41.js"></script>
@@ -994,7 +995,7 @@
     <script src="shared/tab-overflow.6e34086e04.js"></script>
     <script src="shared/plan-share-link.37d8e24e7f.js"></script>
     <!-- ホーム画面に追加するときのデータの移し替え(docs/shared/decisions/0020)。アプリが最初の保存をする前に取り込むかを決めるため、先に読む -->
-    <script src="shared/carry-over.a094052c38.js"></script>
+    <script src="shared/carry-over.5fd1417a13.js"></script>
     <script src="vendor/qrcode.4bbb8275cf.js"></script>
     <script src="model.48607c1442.js"></script>
     <script src="auth.cc293ef58f.js"></script>
@@ -1007,7 +1008,7 @@
     <script src="ui-helpers.2c7445d101.js"></script>
     <script src="ui-records.87fb0f1cb1.js"></script>
     <script src="ui-person-form.5c00f8ae99.js"></script>
-    <script src="ui-asset-expense-form.b3217feeb8.js"></script>
+    <script src="ui-asset-expense-form.0dd9a1f666.js"></script>
     <script src="ui-results.d2fa9fbb5a.js"></script>
     <script src="ui-inheritance.ac5914c84b.js"></script>
     <script src="ui-compare.1c702d983f.js"></script>
