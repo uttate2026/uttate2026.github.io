@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex">
     <title>ライフプランシミュレーター 〜支出のふりかえり〜</title>
-    <link rel="stylesheet" href="style.7f7cfa45dc.css">
+    <link rel="stylesheet" href="style.d5db8c01af.css">
     <!-- 待っている間の表示(回る輪+文字)の見た目は全アプリで共通(docs/shared/decisions/0017)。起動時の表示より先に読む -->
     <link rel="stylesheet" href="shared/busy-indicator.6fbf9e1ca8.css">
     <!-- uttate.comに埋め込まれているときは中のタイトルを出さない・認証画面を描画の前から隠す(ほかのアプリと同じ、kakeibo ADR 0024) -->
@@ -182,7 +182,7 @@
         <section class="card" id="section_other" data-section="other">
             <button type="button" class="section-toggle" data-section-toggle="other" aria-expanded="true" aria-controls="section_body_other"><span class="section-toggle-icon" aria-hidden="true"></span><span class="section-title">4. 生活費(毎月以外の支出)</span><span class="section-summary" id="summary_other"></span></button>
             <div class="section-body" id="section_body_other">
-            <p class="note">「3. 生活費(月額)」から分けた毎年の支出と、マネーフォワードに無い年払いなどの支出です。ライフプランシミュレーターの生活費のタブの「毎月以外の支出」(年額)に入れます。「毎年(中身は変わる)」は旅行・冠婚葬祭・帰省など毎年何かしらあるが中身は年ごとに違う支出、「毎年(決まったもの)」は年払いの保険・自動車税など同じものが毎年ある支出です。数年おきの支出は「5.」に、一度きりの支出(結婚式・リフォームなど)は下の「入れない支出」に出ます。</p>
+            <p class="note">「3. 生活費(月額)」から分けた毎年の支出と、マネーフォワードに無い年払いなどの支出です。ライフプランシミュレーターの生活費のタブの「毎月以外の支出」(年額)に入れます。「毎年(中身は変わる)」は旅行・冠婚葬祭・帰省など毎年何かしらあるが中身は年ごとに違う支出、「毎年(決まったもの)」は年払いの保険・自動車税など同じものが毎年ある支出です。数年おきの支出は「5.」に、一度きりの支出(結婚式・リフォームなど)は下の「一度きり(計画に入れない)」に出ます。</p>
             <!-- 毎月の支出から分けた支出と、マネーフォワードに無い支出を、それぞれ畳める欄にする(kakeibo ADR 0014) -->
             <details id="split_details" open>
                 <summary id="split_summary">生活費から分けた支出</summary>
@@ -198,7 +198,7 @@
             <p class="estimate" id="other_total"></p>
             <!-- 一度きりはどこにも入れないため、セクションを作らず4の下に並べる(kakeibo ADR 0022・0023) -->
             <div id="oneoff_wrap" hidden>
-                <h3 class="sub-title">入れない支出(一度きり)</h3>
+                <h3 class="sub-title">一度きり(計画に入れない)</h3>
                 <p class="note">済んだ支出のため、ライフプランシミュレーターには入れません。これからの予定はライフプランシミュレーターのライフイベントのタブに入れます。</p>
                 <div class="table-wrap" id="oneoff_table"></div>
             </div>
@@ -239,6 +239,6 @@
     <script src="vendor/chart.9c3fb0cc66.js"></script>
     <script src="model.22fadea779.js"></script>
     <script src="chart-view.eee0f364cf.js"></script>
-    <script src="ui.4915fbc9f7.js"></script>
+    <script src="ui.61f230f73c.js"></script>
 </body>
 </html>
