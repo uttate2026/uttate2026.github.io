@@ -486,7 +486,8 @@ tr.sw-flash td { animation: sw-flash 1.5s; }
 /* uttate.comに埋め込まれているときは、iframeの外に見出しがあるため中のタイトルを出さない(共通の要件4章) */
 .is-embedded .app-header .site-name { display: none; }
 /* ライフプランシミュレーターの計画(参考、kakeibo ADR 0025) */
-.plan-ref { display: block; margin-top: 4px; font-size: 13px; color: var(--text-secondary); }
+.flow-plan { display: block; margin-top: 4px; padding-top: 4px; border-top: 1px dashed var(--border); font-size: 12px; color: var(--text-secondary); }
+.flow-plan-note { margin: 6px 0 0; font-size: 12px; color: var(--text-secondary); }
 .plan-diff.is-big { color: var(--danger); font-weight: bold; }
 /* 埋め込み中は、同意画面を画面に重ねず文書の流れに置く。重ねる(position: fixed)と中身の高さが埋め込み先に伝わらず、
    iframeの初めの高さで切れるため(ほかのアプリより項目が多い、kakeibo ADR 0024) */
