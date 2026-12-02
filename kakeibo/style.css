@@ -488,3 +488,7 @@ tr.sw-flash td { animation: sw-flash 1.5s; }
 /* ライフプランシミュレーターの計画(参考、kakeibo ADR 0025) */
 .plan-ref { display: block; margin-top: 4px; font-size: 13px; color: var(--text-secondary); }
 .plan-diff.is-big { color: var(--danger); font-weight: bold; }
+/* 埋め込み中は、同意画面を画面に重ねず文書の流れに置く。重ねる(position: fixed)と中身の高さが埋め込み先に伝わらず、
+   iframeの初めの高さで切れるため(ほかのアプリより項目が多い、kakeibo ADR 0024) */
+.is-embedded #consent_overlay { position: static; min-height: 0; height: auto; align-items: flex-start; }
+#consent_overlay .auth-card { max-width: 560px; }
