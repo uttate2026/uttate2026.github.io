@@ -27,7 +27,7 @@ body {
     color: var(--text-main);
 }
 
-.app-container { max-width: 1100px; margin: 0 auto; padding: 24px 16px 64px; }
+.app-container { max-width: 1400px; margin: 0 auto; padding: 24px 16px 64px; }
 .app-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
 .site-name { font-size: 20px; color: var(--primary-dark); margin: 0; }
 
