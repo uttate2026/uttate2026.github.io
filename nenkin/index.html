@@ -487,7 +487,7 @@
         <span class="busy-spinner" aria-hidden="true"></span><span id="app_loading_text">読み込んでいます…</span>
     </div>
 
-    <script src="storage.9768e1a5de.js"></script>
+    <script src="storage.0b3941df07.js"></script>
     <script src="model.cc7ccc32fb.js"></script>
     <script src="auth.cfd77754c1.js"></script>
     <script src="consent.0ecf909943.js"></script>
@@ -495,33 +495,35 @@
     <script src="shared/analytics.294f5adc23.js" data-app="nenkin"></script>
     <script src="resize-notifier.86c53e68d8.js"></script>
     <!-- ホーム画面に追加するときのデータの移し替え(docs/shared/decisions/0020)。アプリが最初の保存をする前に取り込むかを決めるため、先に読む -->
-    <script src="shared/plan-share-link.37d8e24e7f.js"></script>
+    <script src="shared/plan-share-link.555a254680.js"></script>
     <script src="shared/carry-over.b8022607f7.js"></script>
-    <script src="vendor/chart.3e732a0edd.js"></script>
+    <script src="vendor/chart.e7b0885466.js"></script>
     <!-- トピックA(年金受給開始年齢の比較)がlifeplanエンジンを再利用するための共有モジュール
          (docs/shared/decisions/0004参照)。scripts/sync-shared.jsがsrc/shared/からコピーする
          (このディレクトリ自体はGit管理対象外)。shared/lifeplan-constants.jsはshared/calculator.jsが
          参照するブラウザグローバルLifeplanConstantsを用意するためのもの -->
-    <script src="shared/lifeplan-constants.d7b5ee06be.js"></script>
-    <script src="shared/pattern-builders.ef7ae9e118.js"></script>
+    <script src="shared/lifeplan-constants.41ffe870aa.js"></script>
+    <script src="shared/pattern-builders.69e8d86930.js"></script>
     <script src="shared/calculator.51517b676c.js"></script>
     <!-- 生涯合計の集計(docs/shared/decisions/0007参照)。以降の共通モジュールが参照するため、その前に読み込む -->
-    <script src="shared/lifetime-totals.bdcb2efb99.js"></script>
+    <script src="shared/lifetime-totals.9bfe3e8b42.js"></script>
     <!-- 公的年金受給開始年齢のグリッド探索(nenkinトピックA・lifeplan「公的年金」タブのウィザードで共通、
          lifeplan ADR 0027参照)。nenkin-bridge.jsが参照するため、必ずその前に読み込む -->
-    <script src="shared/pension-claim-optimizer.b780c79b49.js"></script>
-    <script src="shared/nenkin-bridge.53e536ef2f.js"></script>
-    <script src="shared/parameter-catalog.d970a35895.js"></script>
-    <script src="shared/revisit.007dfbd4ef.js"></script>
+    <script src="shared/pension-claim-optimizer.0e9dd49db7.js"></script>
+    <script src="shared/nenkin-bridge.7eca64601f.js"></script>
+    <script src="shared/parameter-catalog.0f19951f80.js"></script>
+    <script src="shared/revisit.434ba99c64.js"></script>
     <script src="shared/chart-age-cursor.af1512c6c9.js"></script>
     <script src="shared/age-stepper.c67caa653a.js"></script>
-    <script src="shared/lifeplan-link.b748fca029.js"></script>
-    <script src="shared/embed-overlay.ce406a292d.js"></script>
-    <script src="shared/numeric-input-select.6cfd6cc5b0.js"></script>
-    <script src="shared/help-popover.e3930f8888.js"></script>
-    <script src="shared/step-history.f03f8c1db2.js"></script>
+    <script src="shared/lifeplan-link.a87044082d.js"></script>
+    <script src="shared/embed-overlay.991ec63cf8.js"></script>
+    <script src="shared/numeric-input-select.5deba8c169.js"></script>
+    <!-- ダイアログの入力欄でEnterを押すと色の付いたボタンを押す(docs/shared/decisions/0025) -->
+    <script src="shared/dialog-enter.8e181cd8dc.js"></script>
+    <script src="shared/help-popover.2aeadf6d37.js"></script>
+    <script src="shared/step-history.8cc2c96213.js"></script>
     <script src="shared/busy-indicator.688f03bda4.js"></script>
-    <script src="ui.099ad9705c.js"></script>
+    <script src="ui.5ca39b7f77.js"></script>
     <script>
         CarryOver.init();
         CarryOver.moveFromOldEmbed();

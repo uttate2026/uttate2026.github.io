@@ -1,39 +1,6 @@
 {
   "deploys": [
     {
-      "deployedAt": "2026-11-28T23:14:42.137Z",
-      "files": [
-        "auth.cfd77754c1.js",
-        "consent.0ecf909943.js",
-        "model.cc7ccc32fb.js",
-        "resize-notifier.86c53e68d8.js",
-        "shared/age-stepper.c67caa653a.js",
-        "shared/analytics.294f5adc23.js",
-        "shared/busy-indicator.688f03bda4.js",
-        "shared/busy-indicator.6fbf9e1ca8.css",
-        "shared/calculator.51517b676c.js",
-        "shared/carry-over.d9a6fe0bfd.js",
-        "shared/chart-age-cursor.af1512c6c9.js",
-        "shared/embed-overlay.ce406a292d.js",
-        "shared/help-popover.e3930f8888.js",
-        "shared/lifeplan-constants.6475266d43.js",
-        "shared/lifeplan-link.978a66b655.js",
-        "shared/lifetime-totals.1a3c8672db.js",
-        "shared/nenkin-bridge.33fac6ebcb.js",
-        "shared/numeric-input-select.e23e940645.js",
-        "shared/parameter-catalog.2e5095fa3a.js",
-        "shared/pattern-builders.b1b4ad7fe5.js",
-        "shared/pension-claim-optimizer.a079485460.js",
-        "shared/plan-share-link.4ed4c51362.js",
-        "shared/revisit.a89ae414c6.js",
-        "shared/step-history.05f0e5dff3.js",
-        "storage.f0a5a25a42.js",
-        "style.ae728f3595.css",
-        "ui.971e2c650c.js",
-        "vendor/chart.44bfd27a4e.js"
-      ]
-    },
-    {
       "deployedAt": "2026-11-29T02:02:59.256Z",
       "files": [
         "auth.cfd77754c1.js",
@@ -163,6 +130,40 @@
         "style.ae728f3595.css",
         "ui.099ad9705c.js",
         "vendor/chart.3e732a0edd.js"
+      ]
+    },
+    {
+      "deployedAt": "2026-12-03T21:58:22.492Z",
+      "files": [
+        "auth.cfd77754c1.js",
+        "consent.0ecf909943.js",
+        "model.cc7ccc32fb.js",
+        "resize-notifier.86c53e68d8.js",
+        "shared/age-stepper.c67caa653a.js",
+        "shared/analytics.294f5adc23.js",
+        "shared/busy-indicator.688f03bda4.js",
+        "shared/busy-indicator.6fbf9e1ca8.css",
+        "shared/calculator.51517b676c.js",
+        "shared/carry-over.b8022607f7.js",
+        "shared/chart-age-cursor.af1512c6c9.js",
+        "shared/dialog-enter.8e181cd8dc.js",
+        "shared/embed-overlay.991ec63cf8.js",
+        "shared/help-popover.2aeadf6d37.js",
+        "shared/lifeplan-constants.41ffe870aa.js",
+        "shared/lifeplan-link.a87044082d.js",
+        "shared/lifetime-totals.9bfe3e8b42.js",
+        "shared/nenkin-bridge.7eca64601f.js",
+        "shared/numeric-input-select.5deba8c169.js",
+        "shared/parameter-catalog.0f19951f80.js",
+        "shared/pattern-builders.69e8d86930.js",
+        "shared/pension-claim-optimizer.0e9dd49db7.js",
+        "shared/plan-share-link.555a254680.js",
+        "shared/revisit.434ba99c64.js",
+        "shared/step-history.8cc2c96213.js",
+        "storage.0b3941df07.js",
+        "style.ae728f3595.css",
+        "ui.5ca39b7f77.js",
+        "vendor/chart.e7b0885466.js"
       ]
     }
   ]
