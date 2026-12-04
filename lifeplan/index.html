@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ライフプランシミュレーター</title>
-    <link rel="stylesheet" href="style.d3f39a604b.css">
+    <link rel="stylesheet" href="style.2cf95b9990.css">
     <!-- 待っている間の表示(回る輪+文字)の見た目は4アプリで共通(docs/shared/decisions/0017)。起動時の表示より先に読む -->
     <link rel="stylesheet" href="shared/busy-indicator.6fbf9e1ca8.css">
     <!-- uttate.comに埋め込まれているとき(iframeの外にページの見出しがある)は、中のタイトルを出さない(MEMO.md 2026/9/30コメント1-(12))。
@@ -131,10 +131,13 @@
                 <!-- 今の制度の額で見た収入(lifeplan ADR 0101)。年金事務所・ねんきん定期便と同じ考え方の、税・保険料を引く前の額。開閉はブラウザが覚える -->
                 <details class="detail-toggle asset-nominal-growth" id="income_current_law">
                     <summary data-track="open_income_current_law">📊 今の制度の額で見た収入の推移<button type="button" class="help-btn help-btn-info" data-help="info" aria-label="解説" aria-expanded="false" tabindex="-1"></button><template class="help-content"><p>物価の上昇・年金の目減り(マクロ経済スライド)を入れず、今の制度・今の額のまま計算した収入です。年金事務所の試算やねんきん定期便の額と比べるときに使います。在職老齢年金で減る分・加給年金・繰上げ・繰下げは入れています。</p><p>手取りは、収入から税金・社会保険料を引いた額です。</p><p>「4. シミュレーション結果」は、物価の上昇と年金の目減りを入れて今の物価に換算しています。</p></template></summary>
-                    <!-- 見る人の切り替え(世帯/人ごと)。収入のある人が2人以上のときだけ出す -->
-                    <div class="sub-tabs-bar compare-chart-series" id="income_current_law_people" role="group" aria-label="見る人" hidden></div>
-                    <div class="asset-nominal-canvas-wrap"><canvas id="income_current_law_canvas"></canvas></div>
-                    <div class="table-responsive"><table class="dynamic-list-table income-current-law-table" id="income_current_law_table"></table></div>
+                    <!-- 見る人のタブ(人ごとを左、世帯を右)。グラフと表を切り替えるので、枠と地続きのタブにする(docs/shared/decisions/0023)。
+                         収入のある人が2人以上のときだけ出す -->
+                    <div class="sub-tabs-bar tabs-attached income-people-tabs" id="income_current_law_people" role="tablist" aria-label="見る人" hidden></div>
+                    <div class="sub-tab-panel income-current-law-panel">
+                        <div class="asset-nominal-canvas-wrap"><canvas id="income_current_law_canvas"></canvas></div>
+                        <div class="table-responsive"><table class="dynamic-list-table income-current-law-table" id="income_current_law_table"></table></div>
+                    </div>
                 </details>
             </div>
 
@@ -1016,7 +1019,7 @@
     <script src="ui-records.82886b460f.js"></script>
     <script src="ui-person-form.0abafd1762.js"></script>
     <script src="ui-asset-expense-form.1fe47e2feb.js"></script>
-    <script src="ui-results.26de6fc6bb.js"></script>
+    <script src="ui-results.85f7ecb8b9.js"></script>
     <script src="ui-inheritance.11865e0646.js"></script>
     <script src="ui-compare.f378f8afb3.js"></script>
     <script src="ui-revisit.bfed55fe62.js"></script>

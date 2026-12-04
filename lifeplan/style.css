@@ -3475,3 +3475,18 @@ th .help-btn {
 @media (max-width: 600px) {
     .sub-tabs-bar.tabs-attached .tabs-bar-action { order: -1; flex-basis: 100%; max-width: none; }
 }
+
+/* 今の制度の額で見た収入: 人ごとのタブを左、世帯を右に置く。見る人のタブが無い(収入のある人が1人)ときは枠を出さない */
+.income-people-tabs .sub-tab-btn[data-income-person=""] { margin-left: auto; }
+.income-people-tabs { margin-top: 8px; }
+.income-current-law-panel { border-radius: 0 0 8px 8px; }
+#income_current_law_people[hidden] + .income-current-law-panel { border: 0; background: none; padding: 0; }
+
+/* グラフの見方を変えるスイッチ(.compare-chart-series)は、中身を切り替えるタブと区別して、つながったボタンの形にする
+   (docs/shared/decisions/0023) */
+.sub-tabs-bar.compare-chart-series { gap: 0; flex-wrap: nowrap; }
+.compare-chart-series .sub-tab-btn { border: 1px solid var(--border-strong); border-radius: 0; margin-left: -1px; padding: 4px 12px; background: var(--bg-card); }
+.compare-chart-series .sub-tab-btn:first-child { border-radius: 8px 0 0 8px; margin-left: 0; }
+.compare-chart-series .sub-tab-btn:last-child { border-radius: 0 8px 8px 0; }
+.compare-chart-series .sub-tab-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; position: relative; z-index: 1; }
+.compare-chart-series .sub-tab-btn.active::before, .compare-chart-series .sub-tab-btn.active::after { display: none; }
