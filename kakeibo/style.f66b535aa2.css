@@ -27,7 +27,7 @@ body {
     color: var(--text-main);
 }
 
-.app-container { max-width: 1100px; margin: 0 auto; padding: 24px 16px 64px; }
+.app-container { max-width: 1400px; margin: 0 auto; padding: 24px 16px 64px; }
 .app-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
 .site-name { font-size: 20px; color: var(--primary-dark); margin: 0; }
 
@@ -130,7 +130,7 @@ table.grid { border-collapse: collapse; width: 100%; font-size: 14px; font-varia
 
 /* 仕分けの欄(押したセルの行のすぐ下に開く) */
 .grid tr.editor-row > td { text-align: left; background: var(--primary-wash); padding: 8px; white-space: normal; }
-.editor { max-width: 760px; background: #fff; border: 1px solid var(--primary); border-radius: 8px; padding: 10px 14px; }
+.editor { max-width: 960px; background: #fff; border: 1px solid var(--primary); border-radius: 8px; padding: 10px 14px; }
 .editor-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
 .editor-line { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 6px 0; }
 .editor-line .label { width: 11em; }
@@ -422,10 +422,16 @@ button.flow-step:hover { filter: brightness(1.15); }
 .sw-table tr.sw-new td { background: var(--primary-wash); }
 .sw-empty { padding: 10px 8px !important; }
 .sw-kind { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; white-space: nowrap; }
-.sw-kind.k-remove { background: #fbecd3; color: #7c4a03; }
-.sw-kind.k-add { background: #dbeef3; color: #0e5566; }
-.sw-kind.k-move { background: #e8e4f5; color: #4b3a8a; }
-.sw-kind.k-ignore { background: #eceff3; color: #475569; }
+/* 種類の札とタブの色は、仕分けた額の行き先(流れの図の箱)の色: 分ける=4、足す・移す=3、外す・ほかのタブ=入れない(kakeibo ADR 0026) */
+.sw-kind.k-remove { background: var(--flow-other-tint); color: #7c4a03; }
+.sw-kind.k-add, .sw-kind.k-move { background: var(--flow-monthly-tint); color: #0e5566; }
+.sw-kind.k-ignore, .sw-kind.k-separate { background: #eceff3; color: #475569; }
+.sw-tabs .tab-btn.sw-tab-remove { border-left: 4px solid var(--flow-other); }
+.sw-tabs .tab-btn.sw-tab-add, .sw-tabs .tab-btn.sw-tab-move { border-left: 4px solid var(--flow-monthly); }
+.sw-tabs .tab-btn.sw-tab-ignore, .sw-tabs .tab-btn.sw-tab-separate { border-left: 4px solid #94a3b8; }
+.sw-tabs .tab-btn.sw-tab-remove.active { background: var(--flow-other-tint); }
+.sw-tabs .tab-btn.sw-tab-add.active, .sw-tabs .tab-btn.sw-tab-move.active { background: var(--flow-monthly-tint); }
+.sw-tabs .tab-btn.sw-tab-ignore.active, .sw-tabs .tab-btn.sw-tab-separate.active { background: #f1f5f9; }
 tr.sw-flash td { animation: sw-flash 1.5s; }
 @keyframes sw-flash { from { background: #fde68a; } }
 .editor .sw-table { margin: 4px 0; }
@@ -466,13 +472,13 @@ tr.sw-flash td { animation: sw-flash 1.5s; }
 /* 上から下への流れ(kakeibo ADR 0023): 1の帯 → 2の下向きの矢印の帯 → ライフプランシミュレーターのタブごとの列 */
 .flow-v { flex-direction: column; gap: 6px; }
 .flow-v .flow-src { flex: none; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
-.flow-v .flow-mid { max-width: none; }
-.flow-v .flow-step { width: 100%; min-height: 0; flex-direction: row; flex-wrap: wrap; gap: 4px 16px; padding: 8px 14px 24px;
-    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 16px), 50% 100%, 0 calc(100% - 16px)); }
+.flow-v .flow-mid { max-width: none; width: 60%; margin: 0 auto; }
+/* 仕分けは下向きの矢印の形(幅の6割の軸と、幅いっぱいの三角の頭)。帯に見えないよう頭を大きくする(kakeibo ADR 0015) */
+.flow-v .flow-step { width: 100%; min-height: 0; flex-direction: row; flex-wrap: wrap; gap: 4px 16px; padding: 8px 14px 34px;
+    clip-path: polygon(15% 0, 85% 0, 85% calc(100% - 30px), 100% calc(100% - 30px), 50% 100%, 0 calc(100% - 30px), 15% calc(100% - 30px)); }
 .flow-v .flow-step .flow-adj { display: flex; flex-wrap: wrap; gap: 0 12px; justify-content: center; }
 .flow-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .flow-col { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.flow-col-head { font-size: 12px; font-weight: bold; color: var(--text-secondary); }
 .flow-col > .flow-box { flex: 1 1 auto; }
 .flow-oneoff .flow-amount { font-size: 14px; }
 @media (max-width: 640px) {
@@ -486,9 +492,13 @@ tr.sw-flash td { animation: sw-flash 1.5s; }
 /* uttate.comに埋め込まれているときは、iframeの外に見出しがあるため中のタイトルを出さない(共通の要件4章) */
 .is-embedded .app-header .site-name { display: none; }
 /* ライフプランシミュレーターの計画(参考、kakeibo ADR 0025) */
-.plan-ref { display: block; margin-top: 4px; font-size: 13px; color: var(--text-secondary); }
+.flow-plan { display: block; margin-top: 4px; padding-top: 4px; border-top: 1px dashed var(--border); font-size: 12px; color: var(--text-secondary); }
+.flow-plan-note { margin: 6px 0 0; font-size: 12px; color: var(--text-secondary); }
 .plan-diff.is-big { color: var(--danger); font-weight: bold; }
 /* 埋め込み中は、同意画面を画面に重ねず文書の流れに置く。重ねる(position: fixed)と中身の高さが埋め込み先に伝わらず、
    iframeの初めの高さで切れるため(ほかのアプリより項目が多い、kakeibo ADR 0024) */
 .is-embedded #consent_overlay { position: static; min-height: 0; height: auto; align-items: flex-start; }
 #consent_overlay .auth-card { max-width: 560px; }
+/* 2. 仕分けの一覧は、長くなったら枠の中でスクロールする(横スクロールの枠.table-wrapを縦にもスクロールさせる)。入力の行(一番上)はスクロールしても残す */
+#sw_list .sw-panel .table-wrap { max-height: 60vh; overflow-y: auto; }
+#sw_list .sw-table tr.sw-new td { position: sticky; top: 0; z-index: 1; }

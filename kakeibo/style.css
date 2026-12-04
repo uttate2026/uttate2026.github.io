@@ -472,9 +472,10 @@ tr.sw-flash td { animation: sw-flash 1.5s; }
 /* 上から下への流れ(kakeibo ADR 0023): 1の帯 → 2の下向きの矢印の帯 → ライフプランシミュレーターのタブごとの列 */
 .flow-v { flex-direction: column; gap: 6px; }
 .flow-v .flow-src { flex: none; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
-.flow-v .flow-mid { max-width: none; }
-.flow-v .flow-step { width: 100%; min-height: 0; flex-direction: row; flex-wrap: wrap; gap: 4px 16px; padding: 8px 14px 24px;
-    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 16px), 50% 100%, 0 calc(100% - 16px)); }
+.flow-v .flow-mid { max-width: none; width: 60%; margin: 0 auto; }
+/* 仕分けは下向きの矢印の形(幅の6割の軸と、幅いっぱいの三角の頭)。帯に見えないよう頭を大きくする(kakeibo ADR 0015) */
+.flow-v .flow-step { width: 100%; min-height: 0; flex-direction: row; flex-wrap: wrap; gap: 4px 16px; padding: 8px 14px 34px;
+    clip-path: polygon(15% 0, 85% 0, 85% calc(100% - 30px), 100% calc(100% - 30px), 50% 100%, 0 calc(100% - 30px), 15% calc(100% - 30px)); }
 .flow-v .flow-step .flow-adj { display: flex; flex-wrap: wrap; gap: 0 12px; justify-content: center; }
 .flow-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .flow-col { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
