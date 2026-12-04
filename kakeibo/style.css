@@ -500,7 +500,8 @@ tr.sw-flash td { animation: sw-flash 1.5s; }
 .is-embedded #consent_overlay { position: static; min-height: 0; height: auto; align-items: flex-start; }
 #consent_overlay .auth-card { max-width: 560px; }
 /* 2. 仕分けの一覧は、長くなったら枠の中でスクロールする(横スクロールの枠.table-wrapを縦にもスクロールさせる)。入力の行(一番上)はスクロールしても残す */
-#sw_list .sw-panel .table-wrap { max-height: 60vh; overflow-y: auto; }
+/* 埋め込み時はiframeが中身の高さに伸びて60vhも伸びるため、600pxでも止める */
+#sw_list .sw-panel .table-wrap { max-height: min(60vh, 600px); overflow-y: auto; }
 #sw_list .sw-table tr.sw-new td { position: sticky; top: 0; z-index: 1; }
 /* 仕分けの行は、余った幅を名前の欄に回す(ほかの欄は中身の幅。広い画面で欄の間が空きすぎないように) */
 .sw-table td { white-space: nowrap; }

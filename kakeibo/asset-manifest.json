@@ -1,29 +1,6 @@
 {
   "deploys": [
     {
-      "deployedAt": "2026-12-02T21:08:57.331Z",
-      "files": [
-        "auth.d0b92838b8.js",
-        "chart-view.eee0f364cf.js",
-        "consent.5041aeda49.js",
-        "model.22fadea779.js",
-        "resize-notifier.d95c6b4402.js",
-        "shared/analytics.294f5adc23.js",
-        "shared/busy-indicator.688f03bda4.js",
-        "shared/busy-indicator.6fbf9e1ca8.css",
-        "shared/carry-over.919e076b9c.js",
-        "shared/embed-overlay.c288d56e99.js",
-        "shared/help-popover.ffa98fdd9e.js",
-        "shared/numeric-input-select.32ed46e392.js",
-        "shared/plan-share-link.98811ba71a.js",
-        "shared/tab-overflow.b272914da8.js",
-        "storage.79a0c5f4e2.js",
-        "style.7f7cfa45dc.css",
-        "ui.4915fbc9f7.js",
-        "vendor/chart.9c3fb0cc66.js"
-      ]
-    },
-    {
       "deployedAt": "2026-12-02T21:59:37.421Z",
       "files": [
         "auth.d0b92838b8.js",
@@ -114,6 +91,30 @@
         "shared/tab-overflow.7c19184bd1.js",
         "storage.e08b72da20.js",
         "style.b5aea8611d.css",
+        "ui.7241953432.js",
+        "vendor/chart.fd03b93c8f.js"
+      ]
+    },
+    {
+      "deployedAt": "2026-12-04T21:26:49.426Z",
+      "files": [
+        "auth.d0b92838b8.js",
+        "chart-view.eee0f364cf.js",
+        "consent.5041aeda49.js",
+        "model.22fadea779.js",
+        "resize-notifier.d95c6b4402.js",
+        "shared/analytics.294f5adc23.js",
+        "shared/busy-indicator.688f03bda4.js",
+        "shared/busy-indicator.6fbf9e1ca8.css",
+        "shared/carry-over.919e076b9c.js",
+        "shared/dialog-enter.7fd908e8f6.js",
+        "shared/embed-overlay.d020f1cdc2.js",
+        "shared/help-popover.9cbc5148a5.js",
+        "shared/numeric-input-select.b91dcfe8f0.js",
+        "shared/plan-share-link.d18663bc8d.js",
+        "shared/tab-overflow.7c19184bd1.js",
+        "storage.e08b72da20.js",
+        "style.03d1b0d76f.css",
         "ui.7241953432.js",
         "vendor/chart.fd03b93c8f.js"
       ]
