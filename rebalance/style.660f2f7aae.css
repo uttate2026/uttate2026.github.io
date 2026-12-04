@@ -14,6 +14,7 @@
     --primary: #155e75;
     --primary-dark: #164e63;
     --primary-tint: #cfe6ec;
+    --primary-wash: #eef6f8;
     --success: #16a34a;
     --danger: #dc2626;
     --text-main: #0f172a;
@@ -1516,3 +1517,25 @@ th:has(> .asset-name-short.expanded) {
     background: var(--bg-main);
     outline: none;
 }
+
+/* タブが切り替える範囲の枠(.tab-panel)と、枠と地続きのタブ(kakeiboと同じ見せ方、docs/shared/decisions/0023)。
+   タブの行全体を1px下げて枠の上の線に重ね、選んでいないタブは自分の下に枠と同じ色の線を引き、選んでいるタブは
+   枠の地の色の線にして、選んでいるタブの直下だけ線を消す(タブの行は横スクロールでoverflowが切り取るため、
+   タブだけをはみ出させる方式は使えない) */
+.account-tabs-container { margin-bottom: 0; }
+.account-tabs-bar { margin-bottom: -1px; position: relative; z-index: 1; }
+#account_tabs_row .tab-btn, #dashboard_tab_slot .tab-btn { border-bottom: 1px solid var(--primary); }
+#account_tabs_row .tab-btn.active, #dashboard_tab_slot .tab-btn.active { background: var(--primary-wash); border-bottom-color: var(--primary-wash); }
+#account_tabs_row .tab-btn.active::before, #account_tabs_row .tab-btn.active::after, #dashboard_tab_slot .tab-btn.active::before, #dashboard_tab_slot .tab-btn.active::after { display: none; }
+.tab-panel { border: 1px solid var(--primary); border-radius: 0 8px 8px 8px; background: var(--primary-wash); padding: 10px 12px 2px; margin-bottom: 20px; }
+.tab-panel > .account-toolbar { margin-top: 0; padding-top: 0; border-top: 0; margin-bottom: 12px; }
+.account-tabs-container:has(#dashboard_tab_slot .active) + .tab-panel { border-radius: 8px 0 8px 8px; }
+
+/* 売買の結果を見やすくする設定(ADR 0014) */
+.result-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-bottom: 10px; font-size: 14px; }
+.result-filter-fields { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.result-filter-fields[hidden] { display: none; }
+.result-filter input[type="text"] { width: 6em; text-align: right; padding: 4px 6px; }
+.result-filter select { width: auto; min-width: 8.5em; padding: 4px 6px; }
+.result-filter-note { margin: 6px 0; font-size: 13px; color: var(--text-secondary); }
+.result-hidden-note { font-size: 12px; color: var(--text-secondary); }
