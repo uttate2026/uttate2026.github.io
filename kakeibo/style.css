@@ -158,6 +158,7 @@ table.grid { border-collapse: collapse; width: 100%; font-size: 14px; font-varia
 /* 選んでいるタブだけ枠の上の線に1px重ねて線を隠し、枠と地続きにする(ほかのタブの下には線が見える) */
 .tabs-bar .tab-btn.active { margin-bottom: -1px; position: relative; z-index: 1; }
 .tabs-bar .tab-btn.active { background: var(--primary-wash); color: var(--primary); border-color: var(--primary); padding-bottom: 9px; }
+/* 枠(overflow: hidden)の下を1px広げ、選んでいるタブが枠の上の線に重なる1pxが切れないようにする */
 .tabs-bar .year-tabs { padding-top: 2px; }
 .tab-panel { border: 1px solid var(--primary); border-radius: 0 8px 8px 8px; background: var(--primary-wash); padding: 10px 12px 2px; margin-bottom: 16px; }
 .tab-panel.is-trend { border-radius: 8px 0 8px 8px; }
@@ -189,7 +190,7 @@ table.grid { border-collapse: collapse; width: 100%; font-size: 14px; font-varia
 
 /* 年のタブ(入りきらなければ「その他(n)」)と、その右の「年ごとの推移」のタブ。その下の行に機能のボタン(右端にバックアップ) */
 .tabs-bar { display: flex; align-items: flex-end; gap: 6px; margin-bottom: 0; }
-.tabs-bar .year-tabs { flex: 1 1 auto; min-width: 0; margin-bottom: 0; align-items: flex-end; }
+.tabs-bar .year-tabs { flex: 1 1 auto; min-width: 0; margin-bottom: -1px; padding-bottom: 1px; align-items: flex-end; }
 .tabs-bar #trend_tab { flex: 0 0 auto; }
 .toolbar { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
 .toolbar .toolbar-end { margin-left: auto; }
@@ -507,3 +508,11 @@ tr.sw-flash td { animation: sw-flash 1.5s; }
 .sw-table td { white-space: nowrap; }
 .sw-table td.sw-name { width: 100%; }
 .sw-table td.sw-name .name-input { width: 100%; min-width: 10em; box-sizing: border-box; }
+
+/* 仕分けの枠の中は、選んでいる種類のタブと同じ色にして地続きに見せる(docs/shared/decisions/0023、kakeibo ADR 0026) */
+.sw-panel.sw-panel-remove { background: var(--flow-other-tint); }
+.sw-panel.sw-panel-add, .sw-panel.sw-panel-move { background: var(--flow-monthly-tint); }
+.sw-panel.sw-panel-ignore, .sw-panel.sw-panel-separate { background: #f1f5f9; }
+.sw-panel .sw-table tr.sw-new td { background: inherit; }
+.sw-panel .sw-table tr.sw-new { background: inherit; }
+.sw-panel .sw-table { background: transparent; }
