@@ -130,7 +130,7 @@ table.grid { border-collapse: collapse; width: 100%; font-size: 14px; font-varia
 
 /* 仕分けの欄(押したセルの行のすぐ下に開く) */
 .grid tr.editor-row > td { text-align: left; background: var(--primary-wash); padding: 8px; white-space: normal; }
-.editor { max-width: 960px; background: #fff; border: 1px solid var(--primary); border-radius: 8px; padding: 10px 14px; }
+.editor { max-width: none; background: #fff; border: 1px solid var(--primary); border-radius: 8px; padding: 10px 14px; }
 .editor-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
 .editor-line { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 6px 0; }
 .editor-line .label { width: 11em; }
@@ -502,3 +502,7 @@ tr.sw-flash td { animation: sw-flash 1.5s; }
 /* 2. 仕分けの一覧は、長くなったら枠の中でスクロールする(横スクロールの枠.table-wrapを縦にもスクロールさせる)。入力の行(一番上)はスクロールしても残す */
 #sw_list .sw-panel .table-wrap { max-height: 60vh; overflow-y: auto; }
 #sw_list .sw-table tr.sw-new td { position: sticky; top: 0; z-index: 1; }
+/* 仕分けの行は、余った幅を名前の欄に回す(ほかの欄は中身の幅。広い画面で欄の間が空きすぎないように) */
+.sw-table td { white-space: nowrap; }
+.sw-table td.sw-name { width: 100%; }
+.sw-table td.sw-name .name-input { width: 100%; min-width: 10em; box-sizing: border-box; }
