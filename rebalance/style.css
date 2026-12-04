@@ -1540,3 +1540,16 @@ th:has(> .asset-name-short.expanded) {
 .result-filter-note { margin: 6px 0; font-size: 13px; color: var(--text-secondary); }
 .result-none-row td { color: var(--text-secondary); font-size: 14px; }
 .result-hidden-note { margin-left: 6px; font-size: 12px; color: var(--text-secondary); }
+
+/* 「一覧/アセットクラス別」が切り替える範囲を枠で囲み、選んでいるタブと地続きにする(タブは右端にあるので右上を角にする、
+   docs/shared/decisions/0023)。タブの段を1px下げて枠の線に重ね、選んでいるタブの下だけ線を消す */
+.section-title-row.tabs-merge:has(+ .merge-panel) { margin-bottom: -1px; position: relative; z-index: 1; }
+.section-title-row.tabs-merge:has(+ .merge-panel) .merge-tabs .subtab-btn { border-bottom-color: var(--primary); }
+.section-title-row.tabs-merge:has(+ .merge-panel) .merge-tabs .subtab-btn.active { border-bottom-color: var(--primary-tint); }
+.section-title-row.tabs-merge:has(+ .merge-panel) .merge-tabs .subtab-btn.active::before,
+.section-title-row.tabs-merge:has(+ .merge-panel) .merge-tabs .subtab-btn.active::after { display: none; }
+.merge-panel { border: 1px solid var(--primary); border-radius: 8px 0 8px 8px; background: var(--primary-tint); padding: 8px 12px; margin-bottom: 12px; }
+.merge-panel .dashboard-desc { margin-top: 0; }
+.merge-panel table { background: transparent; }
+/* 狭い画面ではタブが見出しの下の左端に折り返すため、左上を角にする */
+@media (max-width: 600px) { .merge-panel { border-radius: 0 8px 8px 8px; } }

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>資産リバランスシミュレーター</title>
-    <link rel="stylesheet" href="style.07cf6a7831.css">
+    <link rel="stylesheet" href="style.f431ac4bea.css">
     <!-- 待っている間の表示(回る輪+文字)の見た目は4アプリで共通(docs/shared/decisions/0017)。起動時の表示より先に読む -->
     <link rel="stylesheet" href="shared/busy-indicator.6fbf9e1ca8.css">
     <!-- uttate.comに埋め込まれているとき(iframeの外にページの見出しがある)は、中のタイトルを出さない(MEMO.md 2026/9/30コメント1-(12))。
@@ -212,6 +212,8 @@
                     </div>
                 </div>
 
+                <!-- タブが切り替える範囲の枠(タブと地続き、docs/shared/decisions/0023) -->
+                <div class="merge-panel">
                 <div id="asset_list_view">
                     <div class="table-responsive table-responsive-emphasis">
                         <table class="asset-table">
@@ -286,6 +288,7 @@
                             </tfoot>
                         </table>
                     </div>
+                </div>
                 </div>
 
                 <!-- 資産項目の追加・スクショから入力は、一覧・アセットクラス別のどちらでも使える(MEMO.md 2026/10/1コメント1-(7)。
@@ -372,8 +375,9 @@
                         <button type="button" id="btn_dashboard_tab_byclass" class="subtab-btn">アセットクラス別</button>
                     </div>
                 </div>
-                <p class="dashboard-desc">すべての口座を統合したマクロ視点での資産比率です。</p>
 
+                <div class="merge-panel">
+                    <p class="dashboard-desc">すべての口座を統合したマクロ視点での資産比率です。</p>
                 <div id="dashboard_list_view">
                     <div class="table-responsive">
                         <table>
@@ -419,6 +423,7 @@
                     <div class="button-row">
                         <button type="button" id="btn_open_asset_class_manager_dashboard" class="btn btn-link button-row-end">⚙️ アセットクラスを管理</button>
                     </div>
+                </div>
                 </div>
             </div>
         </div>
