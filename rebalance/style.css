@@ -1538,4 +1538,5 @@ th:has(> .asset-name-short.expanded) {
 .result-filter input[type="text"] { width: 6em; text-align: right; padding: 4px 6px; }
 .result-filter select { width: auto; min-width: 8.5em; padding: 4px 6px; }
 .result-filter-note { margin: 6px 0; font-size: 13px; color: var(--text-secondary); }
-.result-hidden-note { font-size: 12px; color: var(--text-secondary); }
+.result-none-row td { color: var(--text-secondary); font-size: 14px; }
+.result-hidden-note { margin-left: 6px; font-size: 12px; color: var(--text-secondary); }
