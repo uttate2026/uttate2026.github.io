@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ライフプランシミュレーター</title>
-    <link rel="stylesheet" href="style.654d55ae0a.css">
+    <link rel="stylesheet" href="style.d3f39a604b.css">
     <!-- 待っている間の表示(回る輪+文字)の見た目は4アプリで共通(docs/shared/decisions/0017)。起動時の表示より先に読む -->
     <link rel="stylesheet" href="shared/busy-indicator.6fbf9e1ca8.css">
     <!-- uttate.comに埋め込まれているとき(iframeの外にページの見出しがある)は、中のタイトルを出さない(MEMO.md 2026/9/30コメント1-(12))。
@@ -103,9 +103,11 @@
             <div class="card input-card" data-section="household">
                 <!-- 人物(世帯構成)とその収入を入れるカード(MEMO.md 2026/9/28コメント1-(3)で「1. 収入」から改名) -->
                 <div class="section-title">1. 世帯構成と収入</div>
-                <div class="sub-tabs-bar">
+                <div class="sub-tabs-bar tabs-attached">
                     <div class="sub-tabs-scroll" id="person_tabs_row"></div>
                 </div>
+                <!-- タブが切り替える範囲の枠(タブと地続き、docs/shared/decisions/0023) -->
+                <div class="sub-tab-panel">
                 <div class="section-toolbar">
                     <button type="button" id="btn_toggle_person_properties" class="btn btn-link" style="display:none;">🏷️ 名前を変更</button>
                 </div>
@@ -125,6 +127,7 @@
                         <option value="3">3級地(その他の一般市区町村、全国の約8割が該当)</option>
                     </select>
                 </div>
+                </div>
                 <!-- 今の制度の額で見た収入(lifeplan ADR 0101)。年金事務所・ねんきん定期便と同じ考え方の、税・保険料を引く前の額。開閉はブラウザが覚える -->
                 <details class="detail-toggle asset-nominal-growth" id="income_current_law">
                     <summary data-track="open_income_current_law">📊 今の制度の額で見た収入の推移<button type="button" class="help-btn help-btn-info" data-help="info" aria-label="解説" aria-expanded="false" tabindex="-1"></button><template class="help-content"><p>物価の上昇・年金の目減り(マクロ経済スライド)を入れず、今の制度・今の額のまま計算した収入です。年金事務所の試算やねんきん定期便の額と比べるときに使います。在職老齢年金で減る分・加給年金・繰上げ・繰下げは入れています。</p><p>手取りは、収入から税金・社会保険料を引いた額です。</p><p>「4. シミュレーション結果」は、物価の上昇と年金の目減りを入れて今の物価に換算しています。</p></template></summary>
@@ -137,13 +140,13 @@
 
             <div class="card input-card" data-section="assets">
                 <div class="section-title">2. 資産</div>
-                <div class="sub-tabs-bar">
+                <div class="sub-tabs-bar tabs-attached">
                     <div class="sub-tabs-scroll" id="asset_tabs_row"></div>
                     <!-- rebalanceの口座との対応づけ(ADR 0039)。選んでいる資産タブではなく資産全体に対する操作のため、タブの段の右端
                          (横スクロールの外)に置く(MEMO.md 2026/9/30コメント1-(10)。プランタブの段の「全プラン比較」と同じ考え方) -->
                     <button type="button" id="btn_rebalance_link" class="btn btn-link tabs-bar-action">🔗 資産リバランスシミュレーターと連携</button>
                 </div>
-                <div id="asset_form_container"></div>
+                <div class="sub-tab-panel" id="asset_form_container"></div>
                 <!-- 運用する資産(現金・預金を除く)の額面の推移(lifeplan ADR 0096)。結果とは切り離し、いつも想定どおりの計算から出す。開閉はブラウザが覚える -->
                 <details class="detail-toggle asset-nominal-growth" id="asset_nominal_growth" hidden>
                     <summary data-track="open_nominal_growth">📈 額面で見た運用資産の推移</summary>
@@ -168,7 +171,7 @@
             <div class="card input-card" data-section="expense">
                 <div class="section-title">3. 支出</div>
                 <!-- タブはターゲット層(50〜60代の夫婦)の関心の深い順(docs/lifeplan/decisions/0076) -->
-                <div class="sub-tabs-bar">
+                <div class="sub-tabs-bar tabs-attached">
                     <div class="sub-tabs-scroll" id="expense_tabs_row">
                     <button type="button" class="sub-tab-btn" data-expense-tab="living">生活費</button>
                     <button type="button" class="sub-tab-btn" data-expense-tab="housingLoan">住宅ローン</button>
@@ -179,6 +182,7 @@
                     <button type="button" class="sub-tab-btn" data-expense-tab="gift">生前贈与(世帯外)</button>
                     </div>
                 </div>
+                <div class="sub-tab-panel">
                 <!-- 生活費は、年齢(世帯主)ごとの行で入れる表にする(MEMO.md 2026/10/2コメント2-(11))。1行目が今からの生活費で、
                      「+ 生活費の変化を追加」で「○歳から」の行を何行でも足せる。毎月以外の支出は、毎月ではない支出を月額に換算せずに
                      入れる欄(MEMO.md 2026/9/30コメント1-(4))。数年おきの支出は「数年おきの支出」 -->
@@ -292,6 +296,7 @@
                     <div class="dynamic-list-add">
                         <button type="button" id="btn_add_gift" class="btn btn-link">➕ 世帯外への生前贈与を追加</button>
                     </div>
+                </div>
                 </div>
                 <!-- 支出のふりかえりの実績(lifeplan ADR 0107)。生活費と数年おきの支出の両方に入れるため、タブをまたぐ欄にする(lifeplan ADR 0108)。
                      集計が無ければ、使い始める案内を出す(lifeplan ADR 0109) -->
@@ -1009,13 +1014,13 @@
     <script src="shared/busy-indicator.04b69a90fa.js"></script>
     <script src="ui-helpers.fd7ceec28f.js"></script>
     <script src="ui-records.82886b460f.js"></script>
-    <script src="ui-person-form.d2ce6c7885.js"></script>
+    <script src="ui-person-form.0abafd1762.js"></script>
     <script src="ui-asset-expense-form.1fe47e2feb.js"></script>
     <script src="ui-results.26de6fc6bb.js"></script>
     <script src="ui-inheritance.11865e0646.js"></script>
     <script src="ui-compare.f378f8afb3.js"></script>
     <script src="ui-revisit.bfed55fe62.js"></script>
-    <script src="ui-documents.8378fa9337.js"></script>
+    <script src="ui-documents.59a9463679.js"></script>
     <script src="ui.c256801f83.js"></script>
     <script>
         CarryOver.init();

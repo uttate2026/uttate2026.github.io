@@ -3452,3 +3452,26 @@ th .help-btn {
 .kakeibo-actual-head strong { white-space: nowrap; }
 .living-cost-estimate .living-cost-estimate-kakeibo { margin-top: 4px; font-size: 13px; }
 .kakeibo-actual-wrap > summary { font-weight: bold; }
+/* 支出のふりかえりの、今のプランとの差(lifeplan ADR 0109) */
+.kakeibo-actual-diff.is-big { color: var(--danger); font-weight: bold; }
+
+/* プラン以外のタブ(人物・収入・資産・支出・書類から更新の人物)も、切り替える範囲を枠(.sub-tab-panel)で囲み、選んでいるタブと
+   枠を同じ色の地続きにする(docs/shared/decisions/0023)。枠の中の枠(収入の種類)は白にして段を分ける */
+:root { --sub-tab-panel-bg: var(--primary-tint); }
+.sub-tab-panel .sub-panel { --sub-tab-panel-bg: #fff; background: none; border: 0; padding: 0; }
+.sub-tabs-bar.tabs-attached { margin-bottom: -1px; position: relative; z-index: 1; align-items: flex-end; }
+.sub-tabs-bar.tabs-attached .sub-tabs-scroll { align-items: flex-end; }
+.sub-tabs-bar.tabs-attached .tabs-bar-action { align-self: center; }
+.sub-tabs-bar.tabs-attached .sub-tab-btn { border-bottom: 1px solid var(--primary); }
+.sub-tabs-bar.tabs-attached .sub-tab-btn.active { background: var(--sub-tab-panel-bg); border-bottom-color: var(--sub-tab-panel-bg); }
+.sub-tabs-bar.tabs-attached .sub-tab-btn.active::before, .sub-tabs-bar.tabs-attached .sub-tab-btn.active::after { display: none; }
+.sub-tabs-bar.tabs-attached .sub-tab-add { border-bottom: 1px solid var(--primary); border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.sub-tab-panel { border: 1px solid var(--primary); border-radius: 0 8px 8px 8px; background: var(--sub-tab-panel-bg); padding: 12px; margin-bottom: 16px; }
+.sub-tab-panel:empty { display: none; }
+/* 中身の無い操作の行(名前を変更が出ていない)は、枠の上に余白を作らない */
+.sub-tab-panel > .section-toolbar:not(:has(> :not([style*="display:none"]):not([style*="display: none"]))) { display: none; }
+.sub-tab-panel > :last-child { margin-bottom: 0; }
+/* 右端の操作が次の行へ折り返すときは、タブの上の行に出し、タブと枠の間に挟まらないようにする */
+@media (max-width: 600px) {
+    .sub-tabs-bar.tabs-attached .tabs-bar-action { order: -1; flex-basis: 100%; max-width: none; }
+}
