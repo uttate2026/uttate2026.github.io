@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex">
     <title>ライフプランシミュレーター 〜支出のふりかえり〜</title>
-    <link rel="stylesheet" href="style.91901d05d7.css">
+    <link rel="stylesheet" href="style.defed8cdd0.css">
     <!-- 待っている間の表示(回る輪+文字)の見た目は全アプリで共通(docs/shared/decisions/0017)。起動時の表示より先に読む -->
     <link rel="stylesheet" href="shared/busy-indicator.6fbf9e1ca8.css">
     <!-- uttate.comに埋め込まれているときは中のタイトルを出さない・認証画面を描画の前から隠す(ほかのアプリと同じ、kakeibo ADR 0024) -->
@@ -40,8 +40,8 @@
         <div class="card auth-card">
             <div class="section-title">ご利用にあたって</div>
             <ol class="consent-list">
-                <li>本サービスは、マネーフォワード MEの「月次推移」の表を貼り付けて読み取る個人のツールです。株式会社マネーフォワードとは関係がなく、提携もしていません。ほかの家計簿サービス(Zaimなど)の表は読めません。</li>
-                <li>マネーフォワード MEの画面や表の形が変わると、読み取れなくなることがあります。</li>
+                <li>本サービスは、マネーフォワード MEの「月次推移」の表を貼り付けて読み取る個人のツールです。実験版として、家計簿アプリ・銀行などが書き出した明細のCSVも読めます。株式会社マネーフォワードほか、家計簿サービスの会社とは関係がなく、提携もしていません。</li>
+                <li>マネーフォワード MEの画面や表の形が変わると、読み取れなくなることがあります。CSVの読み込みは、実際の各アプリのCSVでは確かめていないため、読み違えることがあります。</li>
                 <li>貼り付けた金額や仕分けは、お使いのブラウザの中にだけ保存し、どこにも送りません。「URLに書き出す」を使うと、家計の数字がURLに入ります。URLの扱いにご注意ください。</li>
                 <li>よく使われる機能を知るため、Googleアナリティクスで利用状況を集計しています(入力した値は含みません)。詳しくは<a href="https://uttate.com/page-197/" target="_blank" rel="noopener">プライバシーポリシー</a>をご覧ください。</li>
                 <li>広い範囲の表を選んでコピーするため、パソコンのブラウザでの利用を想定しています。集計の結果は目安です。自己責任でご利用ください。</li>
@@ -55,12 +55,15 @@
         <header class="app-header">
             <h1 class="site-name">ライフプランシミュレーター 〜支出のふりかえり〜</h1>
             <!-- 連携前提のツールにする(kakeibo ADR 0023)。目的を頭の1行で示す -->
-            <p class="app-lead">マネーフォワードの月次推移から、ライフプランシミュレーターの支出に入れる実績を作ります。</p>
+            <p class="app-lead">マネーフォワードの月次推移(または明細のCSV)から、ライフプランシミュレーターの支出に入れる実績を作ります。</p>
         </header>
 
         <!-- 貼り付けは全部の年に共通のため、年のタブの上に置く(kakeibo ADR 0003) -->
         <section class="card" id="paste_card">
             <textarea id="paste_input" rows="3" placeholder="マネーフォワードの「月次推移」の表を選んでコピーし、ここに貼り付けてください" aria-label="マネーフォワードの月次推移の貼り付け"></textarea>
+            <!-- 明細のCSVはほかの家計簿アプリ・銀行の明細向けの実験版(kakeibo ADR 0027)。ファイルはブラウザの中だけで読む -->
+            <p class="csv-row"><button type="button" class="btn btn-secondary" id="btn_csv_open">📄 CSVファイルを読む(実験版)</button>
+                <input type="file" id="csv_file" accept=".csv,.txt,text/csv" hidden></p>
             <p id="paste_result" class="note" aria-live="polite"></p>
             <!-- 初めての人への貼り付け方の案内。データが無いときは開いて出し、後は「貼り付け方」で開く(kakeibo ADR 0008)。
                  マネーフォワードの画面そのものではなく、架空の数字の表を簡単に描いたアニメーション(実際の画面は家計の金額が写るため) -->
@@ -121,7 +124,29 @@
             </div>
         </div>
 
-        <p class="note" id="no_data_note">まだデータがありません。上の欄にマネーフォワードの月次推移を貼り付けてください。</p>
+        <!-- 明細のCSVを読むダイアログ(kakeibo ADR 0027) -->
+        <div class="modal-overlay" id="csv_modal" hidden>
+            <div class="modal" role="dialog" aria-modal="true" aria-labelledby="csv_modal_title">
+                <button type="button" class="modal-close" id="btn_csv_close" aria-label="閉じる">×</button>
+                <h2 id="csv_modal_title" class="modal-title">CSVファイルを読む(実験版)</h2>
+                <p class="note warn">⚠️ 実験版です。家計簿アプリ・銀行などが書き出した明細のCSV(1行が1件の支出)を読みますが、実際の各アプリのCSVでは確かめていないため、読み違えることがあります。読めたら、月ごとの合計を元のアプリの画面と見比べてください。</p>
+                <p class="note" id="csv_file_name"></p>
+                <div class="csv-fields">
+                    <label>日付の列 <select id="csv_col_date"></select></label>
+                    <label>金額の列 <select id="csv_col_amount"></select></label>
+                    <label>分類の列 <select id="csv_col_category"></select></label>
+                    <label>細かい分類の列 <select id="csv_col_sub"></select></label>
+                    <p class="note csv-hint">分類はマネーフォワードの「大項目」、Zaimの「カテゴリ」など。細かい分類は「中項目」「カテゴリの内訳」など(選ぶと「食費・外食」のように分けます)</p>
+                    <label class="csv-check"><input type="checkbox" id="csv_negative"> 支出がマイナスで書かれている</label>
+                    <label>除く行 <select id="csv_col_exclude"></select> の値が <input type="text" id="csv_exclude_value" size="6" aria-label="除く行の値"></label>
+                </div>
+                <p class="note" id="csv_summary" aria-live="polite"></p>
+                <div class="table-wrap" id="csv_preview"></div>
+                <div class="button-row"><button type="button" class="btn btn-secondary" id="btn_csv_cancel">やめる</button> <button type="button" class="btn btn-primary" id="btn_csv_import" data-track="import_csv">読み込む</button></div>
+            </div>
+        </div>
+
+        <p class="note" id="no_data_note">まだデータがありません。上の欄にマネーフォワードの月次推移を貼り付けるか、明細のCSVファイルを読んでください。</p>
 
         <!-- 年ごとの推移(読むだけ。仕分けは年のタブで) -->
         <section class="card" id="trend_workspace" hidden>
@@ -223,7 +248,7 @@
 
     <script src="storage.e08b72da20.js"></script>
     <script src="auth.d0b92838b8.js"></script>
-    <script src="consent.5041aeda49.js"></script>
+    <script src="consent.4a50a90216.js"></script>
     <!-- 利用状況の計測(GA4、docs/shared/decisions/0019)。同意の後にタグを読み込む -->
     <script src="shared/analytics.294f5adc23.js" data-app="kakeibo"></script>
     <script src="resize-notifier.d95c6b4402.js"></script>
@@ -239,8 +264,8 @@
     <script src="shared/carry-over.919e076b9c.js"></script>
     <script src="shared/help-popover.9cbc5148a5.js"></script>
     <script src="vendor/chart.fd03b93c8f.js"></script>
-    <script src="model.22fadea779.js"></script>
+    <script src="model.22d2cf9e8c.js"></script>
     <script src="chart-view.eee0f364cf.js"></script>
-    <script src="ui.42257f5b09.js"></script>
+    <script src="ui.22a3a591bc.js"></script>
 </body>
 </html>

@@ -516,3 +516,15 @@ tr.sw-flash td { animation: sw-flash 1.5s; }
 .sw-panel .sw-table tr.sw-new td { background: inherit; }
 .sw-panel .sw-table tr.sw-new { background: inherit; }
 .sw-panel .sw-table { background: transparent; }
+/* 明細のCSVを読む(実験版、kakeibo ADR 0027) */
+.csv-row { margin: 8px 0 0; }
+.csv-fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px 16px; margin: 12px 0; }
+.csv-fields label { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.csv-fields select { max-width: 12em; }
+.csv-fields .csv-hint { grid-column: 1 / -1; margin: 0; }
+#csv_preview { max-height: min(40vh, 320px); overflow: auto; }
+#csv_exclude_value { width: 4em; }
+.csv-table { border-collapse: collapse; }
+.csv-table th, .csv-table td { padding: 3px 12px 3px 0; white-space: nowrap; border-bottom: 1px solid var(--border, #e2e8f0); }
+.csv-table .num { text-align: right; }
+#csv_modal .button-row { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
