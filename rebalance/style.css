@@ -1568,4 +1568,14 @@ th:has(> .asset-name-short.expanded) {
 /* 分析の履歴表は表の中で縦にスクロールし、見出し(保存日・資産名)を上に残す。ダイアログ全体が動くと切り替えと見出しが
    見えなくなるため。埋め込み時はiframeが中身の高さに伸びて60vhも伸びるので、520pxでも止める */
 #analysis_table_view .table-scroll-area { max-height: min(60vh, 520px); overflow: auto; }
+/* ダイアログは画面の高さ(90vh)に収め、余りの高さを履歴表に回す。中身がダイアログより高くなってダイアログ自体に縦の
+   スクロールバーが出ると、表の横のスクロールバーがダイアログをスクロールしないと届かなくなるため */
+#analysis_modal .modal-card { display: flex; flex-direction: column; overflow-y: auto; }
+#analysis_modal .modal-card > * { flex-shrink: 0; }
+#analysis_modal #analysis_content { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+#analysis_content > * { flex-shrink: 0; }
+#analysis_content > #analysis_table_view { flex: 0 1 auto; min-height: 120px; display: flex; flex-direction: column; }
+#analysis_table_view > *, #analysis_table_view .table-responsive, #analysis_table_view .table-shadow-box { min-height: 0; display: flex; flex-direction: column; }
+#analysis_table_view .table-scroll-area { flex: 0 1 auto; min-height: 0; }
 #analysis_table_view thead th { position: sticky; top: 0; z-index: 1; background: var(--bg-card); }
+#analysis_modal .modal-close { align-self: flex-end; margin-bottom: -28px; }

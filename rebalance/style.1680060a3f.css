@@ -1541,15 +1541,41 @@ th:has(> .asset-name-short.expanded) {
 .result-none-row td { color: var(--text-secondary); font-size: 14px; }
 .result-hidden-note { margin-left: 6px; font-size: 12px; color: var(--text-secondary); }
 
-/* 「一覧/アセットクラス別」が切り替える範囲を枠で囲み、選んでいるタブと地続きにする(タブは右端にあるので右上を角にする、
-   docs/shared/decisions/0023)。タブの段を1px下げて枠の線に重ね、選んでいるタブの下だけ線を消す */
-.section-title-row.tabs-merge:has(+ .merge-panel) { margin-bottom: -1px; position: relative; z-index: 1; }
-.section-title-row.tabs-merge:has(+ .merge-panel) .merge-tabs .subtab-btn { border-bottom-color: var(--primary); }
-.section-title-row.tabs-merge:has(+ .merge-panel) .merge-tabs .subtab-btn.active { border-bottom-color: var(--primary-tint); }
-.section-title-row.tabs-merge:has(+ .merge-panel) .merge-tabs .subtab-btn.active::before,
-.section-title-row.tabs-merge:has(+ .merge-panel) .merge-tabs .subtab-btn.active::after { display: none; }
-.merge-panel { border: 1px solid var(--primary); border-radius: 8px 0 8px 8px; background: var(--primary-tint); padding: 8px 12px; margin-bottom: 12px; }
-.merge-panel .dashboard-desc { margin-top: 0; }
-.merge-panel table { background: transparent; }
-/* 狭い画面ではタブが見出しの下の左端に折り返すため、左上を角にする */
-@media (max-width: 600px) { .merge-panel { border-radius: 0 8px 8px 8px; } }
+/* 表示の仕方だけを変える切り替えは、中身を入れ替えるタブと区別して、つながったボタンの形にする(docs/shared/decisions/0023) */
+.seg-switch { display: inline-flex; }
+.seg-switch .subtab-btn { border-radius: 0; margin-left: -1px; border-color: var(--border-strong); }
+.seg-switch .subtab-btn:first-child { border-radius: 8px 0 0 8px; margin-left: 0; }
+.seg-switch .subtab-btn:last-child { border-radius: 0 8px 8px 0; }
+.seg-switch .subtab-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; position: relative; z-index: 1; }
+.seg-switch .subtab-btn { white-space: nowrap; }
+.analysis-controls { flex-wrap: wrap; }
+.analysis-control { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+/* 履歴表の「保存日」の並べ替え(kakeiboの並べ替えと同じ見た目、rebalance ADR 0015) */
+.sort-btn { background: none; border: 0; padding: 0; font: inherit; font-weight: bold; color: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
+.sort-icons { display: inline-flex; flex-direction: column; font-size: 0.7em; line-height: 0.95; color: #cbd5e1; }
+.sort-icons .on { color: var(--primary); }
+/* 分析: 左に表示、右にまとめ方。グラフだけの表示単位は、表示から線でつないだ帯にして階層を表す */
+.analysis-group-controls { margin-bottom: 8px; }
+.analysis-group-controls > .analysis-control:nth-child(2) { margin-left: auto; }
+.analysis-sub-controls { background: #f1f5f9; border-radius: 8px; padding: 6px 10px; margin-left: 16px; position: relative; font-size: 12px; }
+.analysis-sub-controls::before { content: ""; position: absolute; left: -12px; top: -10px; width: 10px; height: 26px; border-left: 2px solid #cbd5e1; border-bottom: 2px solid #cbd5e1; border-bottom-left-radius: 6px; }
+.analysis-sub-controls .subtab-btn { padding: 3px 10px; font-size: 12px; }
+@media (max-width: 600px) {
+    .analysis-group-controls > .analysis-control:nth-child(2) { order: -2; margin-left: auto; }
+    .analysis-group-controls > #btn_analysis_manage_classes { order: -1; flex-basis: 100%; text-align: right; }
+    .analysis-group-controls > .analysis-control:first-child { flex-basis: 100%; }
+}
+/* 分析の履歴表は表の中で縦にスクロールし、見出し(保存日・資産名)を上に残す。ダイアログ全体が動くと切り替えと見出しが
+   見えなくなるため。埋め込み時はiframeが中身の高さに伸びて60vhも伸びるので、520pxでも止める */
+#analysis_table_view .table-scroll-area { max-height: min(60vh, 520px); overflow: auto; }
+/* ダイアログは画面の高さ(90vh)に収め、余りの高さを履歴表に回す。中身がダイアログより高くなってダイアログ自体に縦の
+   スクロールバーが出ると、表の横のスクロールバーがダイアログをスクロールしないと届かなくなるため */
+#analysis_modal .modal-card { display: flex; flex-direction: column; overflow-y: auto; }
+#analysis_modal .modal-card > * { flex-shrink: 0; }
+#analysis_modal #analysis_content { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+#analysis_content > * { flex-shrink: 0; }
+#analysis_content > #analysis_table_view { flex: 0 1 auto; min-height: 120px; display: flex; flex-direction: column; }
+#analysis_table_view > *, #analysis_table_view .table-responsive, #analysis_table_view .table-shadow-box { min-height: 0; display: flex; flex-direction: column; }
+#analysis_table_view .table-scroll-area { flex: 0 1 auto; min-height: 0; }
+#analysis_table_view thead th { position: sticky; top: 0; z-index: 1; background: var(--bg-card); }
+#analysis_modal .modal-close { align-self: flex-end; margin-bottom: -28px; }
