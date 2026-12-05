@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>資産リバランスシミュレーター</title>
-    <link rel="stylesheet" href="style.ace69207af.css">
+    <link rel="stylesheet" href="style.f78e52d0b4.css">
     <!-- 待っている間の表示(回る輪+文字)の見た目は4アプリで共通(docs/shared/decisions/0017)。起動時の表示より先に読む -->
     <link rel="stylesheet" href="shared/busy-indicator.6fbf9e1ca8.css">
     <!-- uttate.comに埋め込まれているとき(iframeの外にページの見出しがある)は、中のタイトルを出さない(MEMO.md 2026/9/30コメント1-(12))。
@@ -206,14 +206,9 @@
             <div class="card">
                 <div class="section-title-row tabs-merge">
                     <div class="section-title">1. 資産項目と目標バランスの入力</div>
-                    <div class="tabs-row small-tabs merge-tabs">
-                        <button type="button" id="btn_asset_tab_list" class="subtab-btn">一覧</button>
-                        <button type="button" id="btn_asset_tab_byclass" class="subtab-btn">アセットクラス別</button>
-                    </div>
+                    <span class="seg-switch" role="group" aria-label="表示"><button type="button" id="btn_asset_tab_list" class="subtab-btn">一覧</button><button type="button" id="btn_asset_tab_byclass" class="subtab-btn">アセットクラス別</button></span>
                 </div>
 
-                <!-- タブが切り替える範囲の枠(タブと地続き、docs/shared/decisions/0023) -->
-                <div class="merge-panel">
                 <div id="asset_list_view">
                     <div class="table-responsive table-responsive-emphasis">
                         <table class="asset-table">
@@ -288,7 +283,6 @@
                             </tfoot>
                         </table>
                     </div>
-                </div>
                 </div>
 
                 <!-- 資産項目の追加・スクショから入力は、一覧・アセットクラス別のどちらでも使える(MEMO.md 2026/10/1コメント1-(7)。
@@ -370,13 +364,9 @@
             <div class="card">
                 <div class="section-title-row tabs-merge">
                     <div class="section-title">📊 全口座合算アセットアロケーション</div>
-                    <div class="tabs-row small-tabs merge-tabs">
-                        <button type="button" id="btn_dashboard_tab_list" class="subtab-btn">一覧</button>
-                        <button type="button" id="btn_dashboard_tab_byclass" class="subtab-btn">アセットクラス別</button>
-                    </div>
+                    <span class="seg-switch" role="group" aria-label="表示"><button type="button" id="btn_dashboard_tab_list" class="subtab-btn">一覧</button><button type="button" id="btn_dashboard_tab_byclass" class="subtab-btn">アセットクラス別</button></span>
                 </div>
 
-                <div class="merge-panel">
                     <p class="dashboard-desc">すべての口座を統合したマクロ視点での資産比率です。</p>
                 <div id="dashboard_list_view">
                     <div class="table-responsive">
@@ -424,7 +414,6 @@
                         <button type="button" id="btn_open_asset_class_manager_dashboard" class="btn btn-link button-row-end">⚙️ アセットクラスを管理</button>
                     </div>
                 </div>
-                </div>
             </div>
         </div>
 
@@ -467,16 +456,9 @@
             <p id="analysis_target_desc" class="auth-desc"></p>
 
             <div id="analysis_content">
-                <div class="section-title-row tabs-merge">
-                    <div class="tabs-row small-tabs merge-tabs">
-                        <button type="button" id="btn_analysis_tab_table" class="subtab-btn">履歴表</button>
-                        <button type="button" id="btn_analysis_tab_chart" class="subtab-btn">履歴グラフ</button>
-                    </div>
-                </div>
-
-                <!-- 履歴表・履歴グラフが切り替える範囲の枠(タブと地続き、docs/shared/decisions/0023)。表とグラフの両方に効くまとめ方は枠の一番上に置く -->
-                <div class="merge-panel analysis-panel">
+                <!-- 表示の仕方の切り替え(つながったボタン、docs/shared/decisions/0023)。表・グラフの両方に効くものを一番上の行に置く -->
                 <div class="analysis-controls analysis-group-controls">
+                    <span class="analysis-control"><span>表示:</span><span class="seg-switch" role="group" aria-label="表示"><button type="button" id="btn_analysis_tab_table" class="subtab-btn">履歴表</button><button type="button" id="btn_analysis_tab_chart" class="subtab-btn">履歴グラフ</button></span></span>
                     <span class="analysis-control"><span>まとめ方:</span><span class="seg-switch" role="group" aria-label="まとめ方"><button type="button" id="btn_analysis_group_asset" class="subtab-btn">資産項目別</button><button type="button" id="btn_analysis_group_class" class="subtab-btn">アセットクラス別</button></span></span>
                         <button type="button" id="btn_analysis_manage_classes" class="btn btn-link" style="display: none;">⚙️ 管理</button>
                 </div>
@@ -501,7 +483,6 @@
                 <div id="analysis_chart_view" style="display: none;">
                     <canvas id="analysis_chart_canvas"></canvas>
                     <p id="analysis_chart_error" class="alert-text" style="display: none;">グラフを表示できませんでした。履歴表でご確認ください。</p>
-                </div>
                 </div>
             </div>
 

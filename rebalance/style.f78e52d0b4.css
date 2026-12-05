@@ -1530,3 +1530,23 @@ th:has(> .asset-name-short.expanded) {
 .tab-panel { border: 1px solid var(--primary); border-radius: 0 8px 8px 8px; background: var(--primary-wash); padding: 10px 12px 2px; margin-bottom: 20px; }
 .tab-panel > .account-toolbar { margin-top: 0; padding-top: 0; border-top: 0; margin-bottom: 12px; }
 .account-tabs-container:has(#dashboard_tab_slot .active) + .tab-panel { border-radius: 8px 0 8px 8px; }
+
+/* 売買の結果を見やすくする設定(ADR 0014) */
+.result-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-bottom: 10px; font-size: 14px; }
+.result-filter-fields { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.result-filter-fields[hidden] { display: none; }
+.result-filter input[type="text"] { width: 6em; text-align: right; padding: 4px 6px; }
+.result-filter select { width: auto; min-width: 8.5em; padding: 4px 6px; }
+.result-filter-note { margin: 6px 0; font-size: 13px; color: var(--text-secondary); }
+.result-none-row td { color: var(--text-secondary); font-size: 14px; }
+.result-hidden-note { margin-left: 6px; font-size: 12px; color: var(--text-secondary); }
+
+/* 表示の仕方だけを変える切り替えは、中身を入れ替えるタブと区別して、つながったボタンの形にする(docs/shared/decisions/0023) */
+.seg-switch { display: inline-flex; }
+.seg-switch .subtab-btn { border-radius: 0; margin-left: -1px; border-color: var(--border-strong); }
+.seg-switch .subtab-btn:first-child { border-radius: 8px 0 0 8px; margin-left: 0; }
+.seg-switch .subtab-btn:last-child { border-radius: 0 8px 8px 0; }
+.seg-switch .subtab-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; position: relative; z-index: 1; }
+.seg-switch .subtab-btn { white-space: nowrap; }
+.analysis-controls { flex-wrap: wrap; }
+.analysis-control { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
