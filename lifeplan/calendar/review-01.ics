@@ -11,10 +11,10 @@ RRULE:FREQ=YEARLY
 SUMMARY:ライフプランの見直し(源泉徴収票
  が届いたら)
 DESCRIPTION:源泉徴収票の金額をプラン
- に、年末の残高を「2. 資産」の「残高を更新」に
- 入れると、保存したプランとのずれが分かります。\
- nhttps://uttate.com/tool
- s/lifeplan/
+ に、年末の残高を「② 資産」の「残高を更新」に入
+ れると、保存したプランとのずれが分かります。\n
+ https://uttate.com/tools
+ /lifeplan/
 URL:https://uttate.com/tools/lifeplan/
 BEGIN:VALARM
 ACTION:DISPLAY

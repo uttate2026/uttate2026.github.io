@@ -3417,18 +3417,51 @@ th .help-btn {
     font-weight: 600;
 }
 
-/* タブが切り替える範囲の枠(.tab-panel)と、枠と地続きのタブ(kakeiboと同じ見せ方、docs/shared/decisions/0023)。
-   タブの行全体を1px下げて枠の上の線に重ね、選んでいないタブは自分の下に枠と同じ色の線を引き、選んでいるタブは
-   枠の地の色の線にして、選んでいるタブの直下だけ線を消す(タブの行は横スクロールでoverflowが切り取るため、
-   タブだけをはみ出させる方式は使えない) */
-.account-tabs-container { margin-bottom: 0; }
-.account-tabs-bar { margin-bottom: -1px; position: relative; z-index: 1; }
-#pattern_tabs_row .tab-btn, #compare_tab_slot .tab-btn-compare { border-bottom: 1px solid var(--primary); }
-#pattern_tabs_row .tab-btn.active, #compare_tab_slot .tab-btn-compare.active { background: var(--primary-wash); border-bottom-color: var(--primary-wash); }
-#pattern_tabs_row .tab-btn.active::before, #pattern_tabs_row .tab-btn.active::after, #compare_tab_slot .tab-btn-compare.active::before, #compare_tab_slot .tab-btn-compare.active::after { display: none; }
-.tab-panel { border: 1px solid var(--primary); border-radius: 0 8px 8px 8px; background: var(--primary-wash); padding: 10px 12px 2px; margin-bottom: 20px; }
-.tab-panel > .account-toolbar { margin-top: 0; padding-top: 0; border-top: 0; margin-bottom: 12px; }
-.account-tabs-container:has(#compare_tab_slot .active) + .tab-panel { border-radius: 8px 0 8px 8px; }
+/* プランの行(lifeplan ADR 0111): プランはドロップダウンにし、追加・削除・全プラン比較・名前の変更・URLに書き出す・バックアップを同じ行に置く */
+.plan-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; margin: 4px 0 10px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-card); }
+.plan-select-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.plan-label { font-weight: bold; font-size: 14px; white-space: nowrap; }
+#pattern_select { min-width: 10em; max-width: 16em; padding: 5px 8px; font-size: 15px; }
+.plan-bar .btn-link { white-space: nowrap; }
+#compare_tab_slot .tab-btn-compare { border: 1px solid var(--primary); border-radius: 6px; background: var(--bg-card); color: var(--primary); padding: 5px 10px; font-size: 14px; white-space: nowrap; }
+#compare_tab_slot .tab-btn-compare.active { background: var(--primary); color: #fff; }
+.plan-bar > .account-toolbar { flex: 1 1 auto; margin: 0; padding: 0; border: 0; gap: 14px; }
+.plan-panel > .account-properties-panel { margin: 0 0 10px; }
+
+/* 手順の並び(lifeplan ADR 0111)。タブではなく、番号の丸を線でつないだ進み具合の形にする */
+.step-nav { display: flex; align-items: flex-start; margin: 6px 0 14px; padding: 0 4px; }
+.step-nav[hidden] { display: none; }
+.step-item { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 64px; padding: 0 2px; border: 0; background: none; cursor: pointer; font: inherit; color: inherit; }
+.step-dot { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; border: 2px solid var(--primary); color: var(--primary); background: var(--bg-card); box-sizing: border-box; }
+.step-item.is-done .step-dot { background: var(--primary); color: #fff; }
+.step-item.is-current .step-dot { background: var(--primary); color: #fff; box-shadow: 0 0 0 4px rgba(21, 94, 117, 0.3); }
+.step-name { font-size: 14px; font-weight: bold; white-space: nowrap; }
+.step-state { font-size: 12px; color: var(--text-secondary); min-height: 1.2em; }
+.step-item.is-todo:not(.is-current) .step-state { color: #b45309; }
+.step-line { flex: 1 1 auto; height: 2px; background: var(--border); margin-top: 15px; }
+.step-line.is-done { background: var(--primary); }
+@media (max-width: 600px) {
+    .step-item { min-width: 0; }
+    .step-name { font-size: 12px; }
+    .step-state { display: none; }
+    .step-dot { width: 26px; height: 26px; }
+    .step-line { margin-top: 13px; min-width: 8px; }
+}
+/* 手順で切り替える欄の見出しは開閉しない */
+.is-step-section .section-toggle { cursor: default; }
+.is-step-section .section-toggle-icon { display: none; }
+.is-step-section .section-toggle:disabled { opacity: 1; color: inherit; }
+[data-section][hidden] { display: none; }
+
+/* 手順の直下の今の答えと、入力の手順の下の次の手順への移動 */
+.step-footer { margin-top: 12px; }
+.step-answer[hidden] { display: none; }
+.step-answer { margin: 0 0 14px; display: flex; align-items: center; gap: 4px 10px; flex-wrap: wrap; padding: 10px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--primary-wash); font-size: 14px; }
+.step-answer.is-shortage { border-color: #fecaca; background: #fff7ed; }
+.step-answer.is-shortage b { color: #9a3412; }
+.step-answer-label { color: var(--text-secondary); }
+.step-answer-go { margin-left: auto; }
+.step-next { display: flex; justify-content: flex-end; margin-top: 10px; }
 
 /* 残高の履歴の「閉じる」は、記録が多くてスクロールしてもダイアログの下に見えるよう固定する(lifeplan ADR 0087) */
 #balance_history_modal .modal-actions { position: sticky; bottom: -20px; margin: 16px -20px -20px; padding: 10px 20px; background: var(--bg-card); border-top: 1px solid var(--border); }
@@ -3501,3 +3534,8 @@ th .help-btn {
 .compare-chart-series .sub-tab-btn:last-child { border-radius: 0 8px 8px 0; }
 .compare-chart-series .sub-tab-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; position: relative; z-index: 1; }
 .compare-chart-series .sub-tab-btn.active::before, .compare-chart-series .sub-tab-btn.active::after { display: none; }
+@media (max-width: 600px) {
+    .plan-bar { gap: 6px 10px; padding: 8px 10px; }
+    #pattern_select { flex: 1 1 auto; min-width: 0; }
+    .plan-bar > .account-toolbar { gap: 10px; }
+}

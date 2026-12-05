@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ライフプランシミュレーター</title>
-    <link rel="stylesheet" href="style.ae48e31293.css">
+    <link rel="stylesheet" href="style.e602b2d60f.css">
     <!-- 待っている間の表示(回る輪+文字)の見た目は4アプリで共通(docs/shared/decisions/0017)。起動時の表示より先に読む -->
     <link rel="stylesheet" href="shared/busy-indicator.6fbf9e1ca8.css">
     <!-- uttate.comに埋め込まれているとき(iframeの外にページの見出しがある)は、中のタイトルを出さない(MEMO.md 2026/9/30コメント1-(12))。
@@ -63,16 +63,10 @@
         <!-- 戻ってきた人への案内(前回から変わったこと等、docs/shared/decisions/0020)。どの画面でも見えるよう、プランのタブの上に置く -->
         <div id="revisit_card" class="rebalance-hint revisit-card" hidden></div>
 
-        <div class="account-tabs-container">
-            <div class="account-tabs-bar">
-                <div class="account-tabs-scroll">
-                    <div class="tabs-row" id="pattern_tabs_row" aria-label="プラン"></div>
-                </div>
-                <div id="compare_tab_slot"></div>
-            </div>
-        </div>
-        <!-- タブが切り替える範囲(機能のボタンの行から下)を、選んでいるタブと地続きの枠で囲む(kakeiboと同じ見せ方、docs/shared/decisions/0023) -->
-        <div class="tab-panel" id="tab_panel">
+        <!-- プランはタブではなくドロップダウンにし、プランの操作と同じ行に置く(lifeplan ADR 0111) -->
+        <div class="plan-bar" id="plan_bar">
+            <div class="plan-select-row" id="pattern_tabs_row" aria-label="プラン"></div>
+            <div id="compare_tab_slot"></div>
             <div class="account-toolbar">
                 <button type="button" id="btn_toggle_pattern_properties" class="btn btn-link">🏷️ プラン名を変更</button>
                 <!-- プランをURLに書き出す(lifeplan ADR 0063「2026-10-24改訂」)。結果のカードの同じボタンまで下がらなくても、開いているプランを書き出せるように -->
@@ -85,12 +79,19 @@
                     <input type="file" id="backup_file_input" accept=".json,application/json" hidden>
                 </div>
             </div>
+        </div>
+        <div class="plan-panel" id="tab_panel">
             <div id="pattern_properties_panel" class="account-properties-panel" style="display: none;">
                 <div class="account-name-group">
                     <label for="pattern_name_input">プラン名:</label>
                     <input type="text" id="pattern_name_input">
                 </div>
             </div>
+
+            <!-- 入力と結果は手順で切り替える。タブではなく進み具合の形にする(lifeplan ADR 0111) -->
+            <nav class="step-nav" id="step_nav" aria-label="入力の手順"></nav>
+            <!-- 入力の手順を開いている間は、手順の直下に今の答えを出す(結果の見出しの1文と額、lifeplan ADR 0111) -->
+            <div class="step-answer" id="step_answer" role="status" hidden></div>
 
         <div id="dashboard_workspace">
 
@@ -102,7 +103,7 @@
 
             <div class="card input-card" data-section="household">
                 <!-- 人物(世帯構成)とその収入を入れるカード(MEMO.md 2026/9/28コメント1-(3)で「1. 収入」から改名) -->
-                <div class="section-title">1. 世帯構成と収入</div>
+                <div class="section-title">世帯構成と収入</div>
                 <div class="sub-tabs-bar tabs-attached">
                     <div class="sub-tabs-scroll" id="person_tabs_row"></div>
                 </div>
@@ -130,7 +131,7 @@
                 </div>
                 <!-- 今の制度の額で見た収入(lifeplan ADR 0101)。年金事務所・ねんきん定期便と同じ考え方の、税・保険料を引く前の額。開閉はブラウザが覚える -->
                 <details class="detail-toggle asset-nominal-growth" id="income_current_law">
-                    <summary data-track="open_income_current_law">📊 今の制度の額で見た収入の推移<button type="button" class="help-btn help-btn-info" data-help="info" aria-label="解説" aria-expanded="false" tabindex="-1"></button><template class="help-content"><p>物価の上昇・年金の目減り(マクロ経済スライド)を入れず、今の制度・今の額のまま計算した収入です。年金事務所の試算やねんきん定期便の額と比べるときに使います。在職老齢年金で減る分・加給年金・繰上げ・繰下げは入れています。</p><p>手取りは、収入から税金・社会保険料を引いた額です。</p><p>「4. シミュレーション結果」は、物価の上昇と年金の目減りを入れて今の物価に換算しています。</p></template></summary>
+                    <summary data-track="open_income_current_law">📊 今の制度の額で見た収入の推移<button type="button" class="help-btn help-btn-info" data-help="info" aria-label="解説" aria-expanded="false" tabindex="-1"></button><template class="help-content"><p>物価の上昇・年金の目減り(マクロ経済スライド)を入れず、今の制度・今の額のまま計算した収入です。年金事務所の試算やねんきん定期便の額と比べるときに使います。在職老齢年金で減る分・加給年金・繰上げ・繰下げは入れています。</p><p>手取りは、収入から税金・社会保険料を引いた額です。</p><p>「④ 結果」は、物価の上昇と年金の目減りを入れて今の物価に換算しています。</p></template></summary>
                     <!-- 見る人のタブ(人ごとを左、世帯を右)。グラフと表を切り替えるので、枠と地続きのタブにする(docs/shared/decisions/0023)。
                          収入のある人が2人以上のときだけ出す -->
                     <div class="sub-tabs-bar tabs-attached income-people-tabs" id="income_current_law_people" role="tablist" aria-label="見る人" hidden></div>
@@ -142,7 +143,7 @@
             </div>
 
             <div class="card input-card" data-section="assets">
-                <div class="section-title">2. 資産</div>
+                <div class="section-title">資産</div>
                 <div class="sub-tabs-bar tabs-attached">
                     <div class="sub-tabs-scroll" id="asset_tabs_row"></div>
                     <!-- rebalanceの口座との対応づけ(ADR 0039)。選んでいる資産タブではなく資産全体に対する操作のため、タブの段の右端
@@ -153,7 +154,7 @@
                 <!-- 運用する資産(現金・預金を除く)の額面の推移(lifeplan ADR 0096)。結果とは切り離し、いつも想定どおりの計算から出す。開閉はブラウザが覚える -->
                 <details class="detail-toggle asset-nominal-growth" id="asset_nominal_growth" hidden>
                     <summary data-track="open_nominal_growth">📈 額面で見た運用資産の推移</summary>
-                    <p class="field-note">現金・預金を除いた、運用する資産の額面(証券口座などに表示される金額)の見通しです。◆はこれまでの残高の記録です。積立額と想定利回り(どちらも額面)のとおりに増え、取り崩した分だけ減ります。「4. シミュレーション結果」は、現金・預金を含めて今の物価に換算して表しています。</p>
+                    <p class="field-note">現金・預金を除いた、運用する資産の額面(証券口座などに表示される金額)の見通しです。◆はこれまでの残高の記録です。積立額と想定利回り(どちらも額面)のとおりに増え、取り崩した分だけ減ります。「④ 結果」は、現金・預金を含めて今の物価に換算して表しています。</p>
                     <p class="asset-nominal-figures" id="asset_nominal_figures"></p>
                     <!-- 見方(総資産/資産ごと)と、横軸の期間(lifeplan ADR 0100)。短い期間に絞ると、これまでの実績と近い先を拡大して見られる -->
                     <div class="asset-nominal-controls" id="asset_nominal_controls">
@@ -172,7 +173,7 @@
             </div>
 
             <div class="card input-card" data-section="expense">
-                <div class="section-title">3. 支出</div>
+                <div class="section-title">支出</div>
                 <!-- タブはターゲット層(50〜60代の夫婦)の関心の深い順(docs/lifeplan/decisions/0076) -->
                 <div class="sub-tabs-bar tabs-attached">
                     <div class="sub-tabs-scroll" id="expense_tabs_row">
@@ -193,7 +194,7 @@
                     <div class="table-responsive">
                         <table class="dynamic-list-table living-cost-table">
                             <thead>
-                                <tr><th>年齢(世帯主)</th><th>毎月の生活費<button type="button" class="help-btn help-btn-hint" data-help="hint" aria-label="入力のヒント" aria-expanded="false" tabindex="-1"></button><template class="help-content"><p>家計簿や、口座の引き落とし・クレジットカードの明細から、1か月に使うおおよその額を入力します。家賃も含めます。</p><p>住宅ローンの返済は「住宅ローン」タブに入力します(ここにも含めると二重に数えます)。</p><p><strong>含めないもの</strong>: 税金・社会保険料(収入から別に計算します)、iDeCo・NISAの積立(「2. 資産」で入力します)。</p><p>分からなければ、総務省の家計調査(2024年)が目安になります: 65歳以上の夫婦のみの無職世帯で月約26万円、65歳以上の単身の無職世帯で月約15万円(どちらも住宅ローンの返済は含みません)。</p></template></th><th>毎月以外の支出<button type="button" class="help-btn help-btn-hint" data-help="hint" aria-label="入力のヒント" aria-expanded="false" tabindex="-1"></button><template class="help-content"><p>毎月の生活費に入らない支出の1年分を入力します。例: 固定資産税・自動車税、保険料の年払い、帰省や旅行・ちょっとした贅沢、冠婚葬祭。</p><p>数年おきの支出(給湯器・車の買い替え・外壁塗装など)は「数年おきの支出」タブに入力します。</p></template></th><th class="text-right">年間</th><th></th></tr>
+                                <tr><th>年齢(世帯主)</th><th>毎月の生活費<button type="button" class="help-btn help-btn-hint" data-help="hint" aria-label="入力のヒント" aria-expanded="false" tabindex="-1"></button><template class="help-content"><p>家計簿や、口座の引き落とし・クレジットカードの明細から、1か月に使うおおよその額を入力します。家賃も含めます。</p><p>住宅ローンの返済は「住宅ローン」タブに入力します(ここにも含めると二重に数えます)。</p><p><strong>含めないもの</strong>: 税金・社会保険料(収入から別に計算します)、iDeCo・NISAの積立(「② 資産」で入力します)。</p><p>分からなければ、総務省の家計調査(2024年)が目安になります: 65歳以上の夫婦のみの無職世帯で月約26万円、65歳以上の単身の無職世帯で月約15万円(どちらも住宅ローンの返済は含みません)。</p></template></th><th>毎月以外の支出<button type="button" class="help-btn help-btn-hint" data-help="hint" aria-label="入力のヒント" aria-expanded="false" tabindex="-1"></button><template class="help-content"><p>毎月の生活費に入らない支出の1年分を入力します。例: 固定資産税・自動車税、保険料の年払い、帰省や旅行・ちょっとした贅沢、冠婚葬祭。</p><p>数年おきの支出(給湯器・車の買い替え・外壁塗装など)は「数年おきの支出」タブに入力します。</p></template></th><th class="text-right">年間</th><th></th></tr>
                             </thead>
                             <tbody>
                                 <tr>
@@ -213,7 +214,7 @@
                     <!-- 世帯主・配偶者の一方が亡くなった後の生活費の割合(docs/lifeplan/decisions/0053)。配偶者がいる場合だけ出す -->
                     <div id="living_cost_after_death_wrap" class="form-grid">
                         <div class="form-field">
-                            <label for="input_living_cost_after_death_rate">一方が亡くなった後の生活費<button type="button" class="help-btn help-btn-info" data-help="info" aria-label="解説" aria-expanded="false" tabindex="-1"></button><template class="help-content"><p>世帯主・配偶者のどちらかが死亡予測年齢(「4. シミュレーション結果」で変えられます)を過ぎた翌年から、上の生活費にこの割合を掛けます。</p><p>65歳以上の単身の世帯の支出は、夫婦の世帯の約6割です(総務省 家計調査)。</p></template></label>
+                            <label for="input_living_cost_after_death_rate">一方が亡くなった後の生活費<button type="button" class="help-btn help-btn-info" data-help="info" aria-label="解説" aria-expanded="false" tabindex="-1"></button><template class="help-content"><p>世帯主・配偶者のどちらかが死亡予測年齢(「④ 結果」で変えられます)を過ぎた翌年から、上の生活費にこの割合を掛けます。</p><p>65歳以上の単身の世帯の支出は、夫婦の世帯の約6割です(総務省 家計調査)。</p></template></label>
                             <div class="field-with-unit field-with-unit-narrow"><input type="text" id="input_living_cost_after_death_rate" inputmode="numeric" autocomplete="off" spellcheck="false"><span class="unit">%</span></div>
                         </div>
                     </div>
@@ -309,14 +310,14 @@
                 </details>
                 <!-- 今の物価で見た支出(lifeplan ADR 0102)。タブをまたいだ支出を、物価の上昇を入れない入力どおりの額で見る。開閉はブラウザが覚える -->
                 <details class="detail-toggle asset-nominal-growth" id="expense_overview">
-                    <summary data-track="open_expense_overview">📊 今の物価で見た支出の推移<button type="button" class="help-btn help-btn-info" data-help="info" aria-label="解説" aria-expanded="false" tabindex="-1"></button><template class="help-content"><p>支出のタブに入れた内容を合わせて、年ごとの支出と生涯の合計を、今の物価(入力したとおりの額)で出します。</p><p>残高の記録から実際に使った生活費の目安が出せるときは、その期間に線で重ねます。</p><p>支出は物価と同じだけ上がる前提のため、「4. シミュレーション結果」の明細の支出と同じ額です。</p></template></summary>
+                    <summary data-track="open_expense_overview">📊 今の物価で見た支出の推移<button type="button" class="help-btn help-btn-info" data-help="info" aria-label="解説" aria-expanded="false" tabindex="-1"></button><template class="help-content"><p>支出のタブに入れた内容を合わせて、年ごとの支出と生涯の合計を、今の物価(入力したとおりの額)で出します。</p><p>残高の記録から実際に使った生活費の目安が出せるときは、その期間に線で重ねます。</p><p>支出は物価と同じだけ上がる前提のため、「④ 結果」の明細の支出と同じ額です。</p></template></summary>
                     <div class="asset-nominal-canvas-wrap"><canvas id="expense_overview_canvas"></canvas></div>
                     <div class="table-responsive"><table class="dynamic-list-table income-current-law-table" id="expense_overview_table"></table></div>
                 </details>
             </div>
 
             <div class="card" data-section="result">
-                <div class="section-title">4. シミュレーション結果</div>
+                <div class="section-title">シミュレーション結果</div>
                 <!-- 入力の状況: 収入・年金/資産/支出のうちまだ入っていないものと、その入力欄へのボタン(MEMO.md 2026/10/4コメント1-(8)、
                      docs/lifeplan/decisions/0047)。他のサイトから引き継いだ直後に、残りの入力を促す -->
                 <div id="result_input_status" class="input-status-note" role="status" hidden></div>
@@ -393,7 +394,7 @@
                     <!-- 生活費が0円のままのときの注記(ADR 0047)。入力の状況を閉じても、支出0円の結果だと分かるようにする -->
                     <!-- 足りない年に特定口座・NISAから自動で取り崩した年の注記(lifeplan ADR 0073) -->
                     <p id="asset_chart_auto_withdrawal_note" class="field-note" hidden></p>
-                    <p id="asset_chart_living_cost_note" class="field-note" hidden>生活費が未入力(0円)のため、支出0円で計算しています。「3. 支出」で生活費を入力すると、見通しが現実に近づきます。</p>
+                    <p id="asset_chart_living_cost_note" class="field-note" hidden>生活費が未入力(0円)のため、支出0円で計算しています。「③ 支出」で生活費を入力すると、見通しが現実に近づきます。</p>
                 </div>
                 <!-- ねんきんプランナー②の「明細を見る」と同じ形(既定は畳んだ状態)。スライダーの左右の端はグラフの
                      描画範囲に合わせ(ChartAgeCursor.alignSlider)、開いている間はグラフ内に選んだ年齢の縦線を引く -->
@@ -460,7 +461,7 @@
             </div>
 
             <div class="card input-card" data-section="inheritance">
-                <div class="section-title">5. 相続税(任意)</div>
+                <div class="section-title">相続税(任意)</div>
                 <!-- 検討していないときは開閉せず、見込み(額・前提・減らせる額)と「検討する」のボタンを常に出す(docs/lifeplan/decisions/0077)。
                      検討を始めた後は他のセクションと同じく畳める(docs/lifeplan/decisions/0095) -->
                 <div id="inheritance_intro">
@@ -472,10 +473,10 @@
                 <div id="inheritance_fields" style="display:none;">
                     <div class="section-title-sub">ステップ1: 相続税の総額<button type="button" class="help-btn help-btn-info" data-help="info" aria-label="解説" aria-expanded="false" tabindex="-1"></button><template class="help-content"><p>相続財産は、死亡年齢の時点の被相続人名義の資産(現金・預金・有価証券等)と、下の不動産です。</p><p>相続税の総額は、相続人が法定相続分どおりに相続したものとして計算します(実際にどう分けても総額は変わりません)。</p></template></div>
                     <div class="form-grid">
-                        <!-- 被相続人は世帯主・配偶者のうち先に亡くなる人、死亡年齢は「4. シミュレーション結果」の死亡予測年齢(docs/lifeplan/decisions/0053
+                        <!-- 被相続人は世帯主・配偶者のうち先に亡くなる人、死亡年齢は「④ 結果」の死亡予測年齢(docs/lifeplan/decisions/0053
                              第2段階)。以前はここで選んでいた -->
                         <div class="form-field">
-                            <label>被相続人(先に亡くなる人)<button type="button" class="help-btn help-btn-info" data-help="info" aria-label="解説" aria-expanded="false" tabindex="-1"></button><template class="help-content"><p>世帯主・配偶者のうち、死亡予測年齢で先に亡くなる人です。死亡予測年齢は「4. シミュレーション結果」で変えられます。</p><p>被相続人名義の資産(現金・預金は世帯主名義)を相続財産とします。</p></template></label>
+                            <label>被相続人(先に亡くなる人)<button type="button" class="help-btn help-btn-info" data-help="info" aria-label="解説" aria-expanded="false" tabindex="-1"></button><template class="help-content"><p>世帯主・配偶者のうち、死亡予測年齢で先に亡くなる人です。死亡予測年齢は「④ 結果」で変えられます。</p><p>被相続人名義の資産(現金・預金は世帯主名義)を相続財産とします。</p></template></label>
                             <p class="inheritance-spouse-status" id="inheritance_decedent_status"></p>
                         </div>
                         <!-- 法定相続人は配偶者(世帯の人物から自動判定)と子のみを扱う(MEMO.md 2026/9/27コメント2-(2)、ADR 0030) -->
@@ -755,7 +756,7 @@
                         <select id="gift_wizard_years"></select>
                     </div>
                 </div>
-                <p class="field-note">子1人あたりの年間贈与額を変えて、贈与税と相続税の合計が最小になる額を探します。<button type="button" class="help-btn help-btn-info" data-help="info" aria-label="解説" aria-expanded="false" tabindex="-1"></button><template class="help-content"><p>子1人あたりの年間贈与額を0円〜1,000万円で変え、暦年課税・相続時精算課税のそれぞれについて、贈与税の合計と相続税(被相続人: 世帯主、死亡年齢はステップ1と同じ)の合計が最小になる額を探します。</p><p>贈与は現金・預金から出ます。死亡年齢までに現金・預金が足りなくなる案は候補から外します。教育資金・住宅取得資金などの非課税の特例は考えません。</p><p><strong>配偶者への贈与は対象外です。</strong>配偶者は相続時に税額軽減(<span data-help-value="INHERITANCE_SPOUSE_TAX_REDUCTION_MIN" data-format="yen"></span>または法定相続分まで非課税)を受けられるため、生前に贈与しても相続税はあまり減らず、配偶者が亡くなったとき(二次相続)の相続税がかえって増えることもあります。配偶者名義のNISAで世帯の非課税枠を広げたい場合は、「2. 資産」の配偶者のNISAタブで「積立資金の出し手」を「世帯主からの贈与」にしてください(年<span data-help-value="GIFT_TAX_BASIC_EXEMPTION" data-format="yen"></span>を超えると贈与税がかかります)。</p></template></p>
+                <p class="field-note">子1人あたりの年間贈与額を変えて、贈与税と相続税の合計が最小になる額を探します。<button type="button" class="help-btn help-btn-info" data-help="info" aria-label="解説" aria-expanded="false" tabindex="-1"></button><template class="help-content"><p>子1人あたりの年間贈与額を0円〜1,000万円で変え、暦年課税・相続時精算課税のそれぞれについて、贈与税の合計と相続税(被相続人: 世帯主、死亡年齢はステップ1と同じ)の合計が最小になる額を探します。</p><p>贈与は現金・預金から出ます。死亡年齢までに現金・預金が足りなくなる案は候補から外します。教育資金・住宅取得資金などの非課税の特例は考えません。</p><p><strong>配偶者への贈与は対象外です。</strong>配偶者は相続時に税額軽減(<span data-help-value="INHERITANCE_SPOUSE_TAX_REDUCTION_MIN" data-format="yen"></span>または法定相続分まで非課税)を受けられるため、生前に贈与しても相続税はあまり減らず、配偶者が亡くなったとき(二次相続)の相続税がかえって増えることもあります。配偶者名義のNISAで世帯の非課税枠を広げたい場合は、「② 資産」の配偶者のNISAタブで「積立資金の出し手」を「世帯主からの贈与」にしてください(年<span data-help-value="GIFT_TAX_BASIC_EXEMPTION" data-format="yen"></span>を超えると贈与税がかかります)。</p></template></p>
                 <div class="button-row modal-actions">
                     <button type="button" id="btn_gift_wizard_cancel" class="btn btn-link">キャンセル</button>
                     <button type="button" id="btn_gift_wizard_search" class="btn btn-primary">探索する</button>
@@ -770,7 +771,7 @@
                         <tbody></tbody>
                     </table>
                 </div>
-                <p class="field-note">「この案にする」を押すと、「3. 支出」の「生前贈与(世帯外)」に子の人数分の行を追加します。<button type="button" class="help-btn help-btn-info" data-help="info" aria-label="解説" aria-expanded="false" tabindex="-1"></button><template class="help-content"><p>同居の子への贈与も、ここでは世帯外の行として扱います。</p></template></p>
+                <p class="field-note">「この案にする」を押すと、「③ 支出」の「生前贈与(世帯外)」に子の人数分の行を追加します。<button type="button" class="help-btn help-btn-info" data-help="info" aria-label="解説" aria-expanded="false" tabindex="-1"></button><template class="help-content"><p>同居の子への贈与も、ここでは世帯外の行として扱います。</p></template></p>
                 <div class="button-row modal-actions">
                     <button type="button" id="btn_gift_wizard_back" class="btn btn-link">条件を変える</button>
                 </div>
@@ -972,7 +973,7 @@
     <script src="storage.32b904e7a4.js"></script>
     <script src="constants.75b5dd8ce0.js"></script>
     <script src="shared/pattern-builders.69e8d86930.js"></script>
-    <script src="shared/calculator.cf890733da.js"></script>
+    <script src="shared/calculator.951e7b81c9.js"></script>
     <!-- 生涯合計の集計(全プラン比較・各ウィザード・ideco-bridge.js等が使う、docs/shared/decisions/0007参照) -->
     <script src="shared/lifetime-totals.9bfe3e8b42.js"></script>
     <!-- ideco→lifeplanへのデータ引き継ぎ(model.jsのcheckIdecoHandoff/importHandoffPatternが
@@ -993,7 +994,7 @@
     <script src="shared/kenpo-bridge.7d737454fb.js"></script>
     <script src="shared/chart-age-cursor.c469c782db.js"></script>
     <script src="shared/age-stepper.4675826299.js"></script>
-    <script src="shared/parameter-catalog.0f19951f80.js"></script>
+    <script src="shared/parameter-catalog.6bdc6abaf1.js"></script>
     <script src="shared/revisit.434ba99c64.js"></script>
     <script src="shared/rebalance-reader.4b62dedb3b.js"></script>
     <script src="shared/kakeibo-reader.01c3ecbfa5.js"></script>
@@ -1007,7 +1008,7 @@
     <!-- ホーム画面に追加するときのデータの移し替え(docs/shared/decisions/0020)。アプリが最初の保存をする前に取り込むかを決めるため、先に読む -->
     <script src="shared/carry-over.5fd1417a13.js"></script>
     <script src="vendor/qrcode.daa0b4dffa.js"></script>
-    <script src="model.48607c1442.js"></script>
+    <script src="model.039786169f.js"></script>
     <script src="auth.cc293ef58f.js"></script>
     <script src="consent.8e68c64ec9.js"></script>
     <!-- 利用状況の計測(GA4、docs/shared/decisions/0019)。同意の後にタグを読み込む -->
@@ -1015,16 +1016,16 @@
     <script src="resize-notifier.78f4ef90ec.js"></script>
     <script src="vendor/chart.977b0f7ae7.js"></script>
     <script src="shared/busy-indicator.04b69a90fa.js"></script>
-    <script src="ui-helpers.3dad6aa401.js"></script>
-    <script src="ui-records.82886b460f.js"></script>
-    <script src="ui-person-form.6ead5961f5.js"></script>
-    <script src="ui-asset-expense-form.9338af6036.js"></script>
-    <script src="ui-results.85f7ecb8b9.js"></script>
-    <script src="ui-inheritance.11865e0646.js"></script>
+    <script src="ui-helpers.33054aeb73.js"></script>
+    <script src="ui-records.a9eab4f18c.js"></script>
+    <script src="ui-person-form.941bd6be94.js"></script>
+    <script src="ui-asset-expense-form.e517e388eb.js"></script>
+    <script src="ui-results.3db20cd84b.js"></script>
+    <script src="ui-inheritance.e96ecf6cda.js"></script>
     <script src="ui-compare.f378f8afb3.js"></script>
-    <script src="ui-revisit.bfed55fe62.js"></script>
-    <script src="ui-documents.1758493eba.js"></script>
-    <script src="ui.5e2fb370b8.js"></script>
+    <script src="ui-revisit.b4c7fd5e4c.js"></script>
+    <script src="ui-documents.c0c7a8a5b9.js"></script>
+    <script src="ui.6c209a7744.js"></script>
     <script>
         CarryOver.init();
         CarryOver.moveFromOldEmbed();
