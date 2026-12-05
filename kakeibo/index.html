@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex">
     <title>ライフプランシミュレーター 〜支出のふりかえり〜</title>
-    <link rel="stylesheet" href="style.defed8cdd0.css">
+    <link rel="stylesheet" href="style.fadb85100a.css">
     <!-- 待っている間の表示(回る輪+文字)の見た目は全アプリで共通(docs/shared/decisions/0017)。起動時の表示より先に読む -->
     <link rel="stylesheet" href="shared/busy-indicator.6fbf9e1ca8.css">
     <!-- uttate.comに埋め込まれているときは中のタイトルを出さない・認証画面を描画の前から隠す(ほかのアプリと同じ、kakeibo ADR 0024) -->
@@ -59,11 +59,23 @@
         </header>
 
         <!-- 貼り付けは全部の年に共通のため、年のタブの上に置く(kakeibo ADR 0003) -->
-        <section class="card" id="paste_card">
-            <textarea id="paste_input" rows="3" placeholder="マネーフォワードの「月次推移」の表を選んでコピーし、ここに貼り付けてください" aria-label="マネーフォワードの月次推移の貼り付け"></textarea>
-            <!-- 明細のCSVはほかの家計簿アプリ・銀行の明細向けの実験版(kakeibo ADR 0027)。ファイルはブラウザの中だけで読む -->
-            <p class="csv-row"><button type="button" class="btn btn-secondary" id="btn_csv_open">📄 CSVファイルを読む(実験版)</button>
-                <input type="file" id="csv_file" accept=".csv,.txt,text/csv" hidden></p>
+        <!-- 取り込み方(マネーフォワードの貼り付け・明細のCSV)は並列のためタブで切り替える(kakeibo ADR 0027)。最後に使ったタブを覚える -->
+        <section id="import_area">
+            <div class="tabs-bar import-tabs" role="tablist" aria-label="取り込み方">
+                <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-import-tab="paste">📋 マネーフォワードの月次推移を貼る</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-import-tab="csv">📄 明細のCSVを読む(実験版)</button>
+            </div>
+            <div class="tab-panel import-panel">
+            <div id="import_paste_pane">
+                <textarea id="paste_input" rows="3" placeholder="マネーフォワードの「月次推移」の表を選んでコピーし、ここに貼り付けてください" aria-label="マネーフォワードの月次推移の貼り付け"></textarea>
+            </div>
+            <!-- 明細のCSVはほかの家計簿アプリ・銀行の明細向けの実験版。ファイルはブラウザの中だけで読む -->
+            <div id="import_csv_pane" hidden>
+                <p class="note">家計簿アプリ・銀行などが書き出した明細のCSV(1行が1件の支出)を、月・分類ごとに足して読みます。ファイルはこのブラウザの中だけで読み、どこにも送りません。</p>
+                <p class="note warn">⚠️ 実験版です。実際の各アプリのCSVでは確かめていないため、読み違えることがあります。</p>
+                <p><button type="button" class="btn btn-secondary" id="btn_csv_open">📄 CSVファイルを選ぶ</button>
+                    <input type="file" id="csv_file" accept=".csv,.txt,text/csv" hidden></p>
+            </div>
             <p id="paste_result" class="note" aria-live="polite"></p>
             <!-- 初めての人への貼り付け方の案内。データが無いときは開いて出し、後は「貼り付け方」で開く(kakeibo ADR 0008)。
                  マネーフォワードの画面そのものではなく、架空の数字の表を簡単に描いたアニメーション(実際の画面は家計の金額が写るため) -->
@@ -88,6 +100,7 @@
                 </div>
                 <p class="note">数字は例です。マネーフォワードの画面の見た目は、これと少し違います。</p>
             </details>
+            </div>
         </section>
 
         <!-- 年(暦年)のタブ。古い年から並べ、入りきらなければ「その他(n)」にまとめる(src/shared/tab-overflow.js) -->
@@ -158,12 +171,12 @@
         </section>
 
         <div id="year_workspace">
-        <!-- その年のお金の流れ(マネーフォワードの額 → 仕分け → 毎月の支出・毎月以外の支出 → ライフプランシミュレーター)。箱を押すとそのセクションへ(kakeibo ADR 0011) -->
+        <!-- その年のお金の流れ(取り込んだ額 → 仕分け → 毎月の支出・毎月以外の支出 → ライフプランシミュレーター)。箱を押すとそのセクションへ(kakeibo ADR 0011) -->
         <section class="card flow-card" id="flow_card" aria-label="お金の流れ"></section>
         <section class="card" id="section_raw" data-section="raw">
-            <button type="button" class="section-toggle" data-section-toggle="raw" aria-expanded="true" aria-controls="section_body_raw"><span class="section-toggle-icon" aria-hidden="true"></span><span class="section-title">1. マネーフォワードの額</span><span class="section-summary" id="summary_raw"></span></button>
+            <button type="button" class="section-toggle" data-section-toggle="raw" aria-expanded="true" aria-controls="section_body_raw"><span class="section-toggle-icon" aria-hidden="true"></span><span class="section-title">1. 取り込んだ額</span><span class="section-summary" id="summary_raw"></span></button>
             <div class="section-body" id="section_body_raw">
-            <p class="note">マネーフォワードの額のままです。金額を押すと、その下で仕分けできます。月の🗑️で、その月を消せます。</p>
+            <p class="note">取り込んだ額のままです。金額を押すと、その下で仕分けできます。月の🗑️で、その月を消せます。</p>
             <div class="table-wrap" id="raw_table"></div>
             </div>
         </section>
@@ -172,7 +185,7 @@
         <section class="card sw-card" id="section_adjust" data-section="adjust">
             <button type="button" class="section-toggle" data-section-toggle="adjust" aria-expanded="true" aria-controls="section_body_adjust"><span class="section-toggle-icon" aria-hidden="true"></span><span class="section-title">2. 仕分け</span><span class="section-summary" id="summary_adjust"></span></button>
             <div class="section-body" id="section_body_adjust">
-            <p class="note">マネーフォワードの額を、ライフプランシミュレーターの支出の欄ごとに分けます。種類のタブを選んで一番上の行に入れ、「追加」を押します。「1. マネーフォワードの額」「3. 生活費(月額)」の金額を押しても、その場で仕分けできます。</p>
+            <p class="note">取り込んだ額を、ライフプランシミュレーターの支出の欄ごとに分けます。種類のタブを選んで一番上の行に入れ、「追加」を押します。「1. 取り込んだ額」「3. 生活費(月額)」の金額を押しても、その場で仕分けできます。</p>
             <div class="sw-filters" id="sw_filters"></div>
             <p class="sw-calc-line" id="sw_calc" hidden></p>
             <div id="sw_list"></div>
@@ -198,7 +211,7 @@
             </details>
             <details id="map_details">
                 <summary>項目をまとめる(任意)</summary>
-                <p class="note">まとめ先の名前が同じ項目を、生活費の表の1行にまとめます(例: 食費と日用品を「生活必需品」に)。空欄ならマネーフォワードの項目のままです。全部の年に効きます。</p>
+                <p class="note">まとめ先の名前が同じ項目を、生活費の表の1行にまとめます(例: 食費と日用品を「生活必需品」に)。空欄なら取り込んだ項目のままです。全部の年に効きます。</p>
                 <div id="category_map"></div>
             </details>
             </div>
@@ -207,15 +220,15 @@
         <section class="card" id="section_other" data-section="other">
             <button type="button" class="section-toggle" data-section-toggle="other" aria-expanded="true" aria-controls="section_body_other"><span class="section-toggle-icon" aria-hidden="true"></span><span class="section-title">4. 生活費(毎月以外の支出)</span><span class="section-summary" id="summary_other"></span></button>
             <div class="section-body" id="section_body_other">
-            <p class="note">「3. 生活費(月額)」から分けた毎年の支出と、マネーフォワードに無い年払いなどの支出です。ライフプランシミュレーターの生活費のタブの「毎月以外の支出」(年額)に入れます。「毎年(中身は変わる)」は旅行・冠婚葬祭・帰省など毎年何かしらあるが中身は年ごとに違う支出、「毎年(決まったもの)」は年払いの保険・自動車税など同じものが毎年ある支出です。数年おきの支出は「5.」に、一度きりの支出(結婚式・リフォームなど)は下の「一度きり(計画に入れない)」に出ます。</p>
-            <!-- 毎月の支出から分けた支出と、マネーフォワードに無い支出を、それぞれ畳める欄にする(kakeibo ADR 0014) -->
+            <p class="note">「3. 生活費(月額)」から分けた毎年の支出と、家計簿に無い年払いなどの支出です。ライフプランシミュレーターの生活費のタブの「毎月以外の支出」(年額)に入れます。「毎年(中身は変わる)」は旅行・冠婚葬祭・帰省など毎年何かしらあるが中身は年ごとに違う支出、「毎年(決まったもの)」は年払いの保険・自動車税など同じものが毎年ある支出です。数年おきの支出は「5.」に、一度きりの支出(結婚式・リフォームなど)は下の「一度きり(計画に入れない)」に出ます。</p>
+            <!-- 毎月の支出から分けた支出と、家計簿に無い支出を、それぞれ畳める欄にする(kakeibo ADR 0014) -->
             <details id="split_details" open>
                 <summary id="split_summary">生活費から分けた支出</summary>
                 <div class="table-wrap" id="other_table"></div>
             </details>
-            <!-- マネーフォワードに無い支出は、ここで直す(kakeibo ADR 0005) -->
+            <!-- 家計簿に無い支出は、ここで直す(kakeibo ADR 0005) -->
             <details id="manual_details">
-                <summary id="manual_summary">マネーフォワードに無い支出</summary>
+                <summary id="manual_summary">家計簿に無い支出</summary>
                 <div class="table-wrap" id="manual_list"></div>
                 <button type="button" class="btn btn-small" id="btn_add_manual">➕ 足す</button>
                 <button type="button" class="btn btn-small" id="btn_copy_manual" hidden></button>
@@ -233,7 +246,7 @@
         <section class="card" id="section_multi" data-section="multi">
             <button type="button" class="section-toggle" data-section-toggle="multi" aria-expanded="true" aria-controls="section_body_multi"><span class="section-toggle-icon" aria-hidden="true"></span><span class="section-title">5. 数年おきの支出</span><span class="section-summary" id="summary_multi"></span></button>
             <div class="section-body" id="section_body_multi">
-            <p class="note">車検・家電の買い替えなど、数年おきの支出です。ライフプランシミュレーターの数年おきの支出のタブに、項目ごとに入れます(支出した年と何年おきから、次にかかる年を計算します)。何年おきは「2. 仕分け」か、「4.」のマネーフォワードに無い支出で選びます。</p>
+            <p class="note">車検・家電の買い替えなど、数年おきの支出です。ライフプランシミュレーターの数年おきの支出のタブに、項目ごとに入れます(支出した年と何年おきから、次にかかる年を計算します)。何年おきは「2. 仕分け」か、「4.」の家計簿に無い支出で選びます。</p>
             <div class="table-wrap" id="multi_table"></div>
             </div>
         </section>
@@ -266,6 +279,6 @@
     <script src="vendor/chart.fd03b93c8f.js"></script>
     <script src="model.22d2cf9e8c.js"></script>
     <script src="chart-view.eee0f364cf.js"></script>
-    <script src="ui.22a3a591bc.js"></script>
+    <script src="ui.098c6e6816.js"></script>
 </body>
 </html>
