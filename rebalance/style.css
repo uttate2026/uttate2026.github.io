@@ -1565,3 +1565,7 @@ th:has(> .asset-name-short.expanded) {
     .analysis-group-controls > #btn_analysis_manage_classes { order: -1; flex-basis: 100%; text-align: right; }
     .analysis-group-controls > .analysis-control:first-child { flex-basis: 100%; }
 }
+/* 分析の履歴表は表の中で縦にスクロールし、見出し(保存日・資産名)を上に残す。ダイアログ全体が動くと切り替えと見出しが
+   見えなくなるため。埋め込み時はiframeが中身の高さに伸びて60vhも伸びるので、520pxでも止める */
+#analysis_table_view .table-scroll-area { max-height: min(60vh, 520px); overflow: auto; }
+#analysis_table_view thead th { position: sticky; top: 0; z-index: 1; background: var(--bg-card); }
