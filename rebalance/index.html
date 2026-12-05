@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>資産リバランスシミュレーター</title>
-    <link rel="stylesheet" href="style.f431ac4bea.css">
+    <link rel="stylesheet" href="style.ace69207af.css">
     <!-- 待っている間の表示(回る輪+文字)の見た目は4アプリで共通(docs/shared/decisions/0017)。起動時の表示より先に読む -->
     <link rel="stylesheet" href="shared/busy-indicator.6fbf9e1ca8.css">
     <!-- uttate.comに埋め込まれているとき(iframeの外にページの見出しがある)は、中のタイトルを出さない(MEMO.md 2026/9/30コメント1-(12))。
@@ -472,26 +472,21 @@
                         <button type="button" id="btn_analysis_tab_table" class="subtab-btn">履歴表</button>
                         <button type="button" id="btn_analysis_tab_chart" class="subtab-btn">履歴グラフ</button>
                     </div>
-                    <div class="tabs-row small-tabs">
-                        <button type="button" id="btn_analysis_group_asset" class="subtab-btn">資産項目別</button>
-                        <button type="button" id="btn_analysis_group_class" class="subtab-btn">アセットクラス別</button>
-                        <button type="button" id="btn_analysis_manage_classes" class="btn btn-link" style="display: none;">⚙️ 管理</button>
-                    </div>
                 </div>
 
+                <!-- 履歴表・履歴グラフが切り替える範囲の枠(タブと地続き、docs/shared/decisions/0023)。表とグラフの両方に効くまとめ方は枠の一番上に置く -->
+                <div class="merge-panel analysis-panel">
+                <div class="analysis-controls analysis-group-controls">
+                    <span class="analysis-control"><span>まとめ方:</span><span class="seg-switch" role="group" aria-label="まとめ方"><button type="button" id="btn_analysis_group_asset" class="subtab-btn">資産項目別</button><button type="button" id="btn_analysis_group_class" class="subtab-btn">アセットクラス別</button></span></span>
+                        <button type="button" id="btn_analysis_manage_classes" class="btn btn-link" style="display: none;">⚙️ 管理</button>
+                </div>
                 <div id="analysis_sort_controls" class="analysis-controls">
-                    <span>保存日:</span>
-                    <button type="button" id="btn_analysis_sort_asc" class="subtab-btn">昇順</button>
-                    <button type="button" id="btn_analysis_sort_desc" class="subtab-btn">降順</button>
-                    <span>変化:</span>
-                    <button type="button" id="btn_analysis_diff_off" class="subtab-btn">非表示</button>
-                    <button type="button" id="btn_analysis_diff_on" class="subtab-btn">表示</button>
+                    <span class="analysis-control"><span>保存日:</span><span class="seg-switch" role="group" aria-label="保存日の並び"><button type="button" id="btn_analysis_sort_asc" class="subtab-btn">昇順</button><button type="button" id="btn_analysis_sort_desc" class="subtab-btn">降順</button></span></span>
+                    <span class="analysis-control"><span>変化:</span><span class="seg-switch" role="group" aria-label="変化"><button type="button" id="btn_analysis_diff_off" class="subtab-btn">非表示</button><button type="button" id="btn_analysis_diff_on" class="subtab-btn">表示</button></span></span>
                 </div>
 
                 <div id="analysis_unit_controls" class="analysis-controls" style="display: none;">
-                    <span>表示単位:</span>
-                    <button type="button" id="btn_analysis_unit_absolute" class="subtab-btn">絶対値</button>
-                    <button type="button" id="btn_analysis_unit_ratio" class="subtab-btn">比率</button>
+                    <span class="analysis-control"><span>表示単位:</span><span class="seg-switch" role="group" aria-label="表示単位"><button type="button" id="btn_analysis_unit_absolute" class="subtab-btn">絶対値</button><button type="button" id="btn_analysis_unit_ratio" class="subtab-btn">比率</button></span></span>
                 </div>
 
                 <div id="analysis_table_view">
@@ -506,6 +501,7 @@
                 <div id="analysis_chart_view" style="display: none;">
                     <canvas id="analysis_chart_canvas"></canvas>
                     <p id="analysis_chart_error" class="alert-text" style="display: none;">グラフを表示できませんでした。履歴表でご確認ください。</p>
+                </div>
                 </div>
             </div>
 

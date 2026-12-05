@@ -1553,3 +1553,17 @@ th:has(> .asset-name-short.expanded) {
 .merge-panel table { background: transparent; }
 /* 狭い画面ではタブが見出しの下の左端に折り返すため、左上を角にする */
 @media (max-width: 600px) { .merge-panel { border-radius: 0 8px 8px 8px; } }
+
+/* 分析の履歴表・履歴グラフのタブは左端にあるので、枠の左上を角にする */
+.merge-panel.analysis-panel { border-radius: 0 8px 8px 8px; }
+/* グラフは色の地では見づらいため、白いカードに載せる */
+.analysis-panel #analysis_chart_view { background: #fff; border-radius: 6px; padding: 8px; }
+/* 表示の仕方だけを変える切り替えは、中身を入れ替えるタブと区別して、つながったボタンの形にする(docs/shared/decisions/0023) */
+.seg-switch { display: inline-flex; }
+.seg-switch .subtab-btn { border-radius: 0; margin-left: -1px; border-color: var(--border-strong); }
+.seg-switch .subtab-btn:first-child { border-radius: 8px 0 0 8px; margin-left: 0; }
+.seg-switch .subtab-btn:last-child { border-radius: 0 8px 8px 0; }
+.seg-switch .subtab-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; position: relative; z-index: 1; }
+.seg-switch .subtab-btn { white-space: nowrap; }
+.analysis-controls { flex-wrap: wrap; }
+.analysis-control { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
