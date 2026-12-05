@@ -2541,7 +2541,7 @@ th, td {
     min-width: 0;
 }
 .person-head-grid > .form-field:first-child {
-    flex: 0 0 auto;
+    flex: 0 1 auto;
 }
 /* 世帯主のタブでは生年月日の横に並べる(lifeplan ADR 0101) */
 .household-setting.in-person-grid {
@@ -3456,9 +3456,10 @@ th .help-btn {
 .kakeibo-actual-diff.is-big { color: var(--danger); font-weight: bold; }
 
 /* プラン以外のタブ(人物・収入・資産・支出・書類から更新の人物)も、切り替える範囲を枠(.sub-tab-panel)で囲み、選んでいるタブと
-   枠を同じ色の地続きにする(docs/shared/decisions/0023)。枠の中の枠(収入の種類)は白にして段を分ける */
+   枠を同じ色の地続きにする。枠の中のまとまりは白いカードにする。2段目のタブ(収入の種類)は、選んでいるタブと枠を白にし、
+   選んでいないタブは半透明の白と縁取りで浮かせる(docs/shared/decisions/0023) */
 :root { --sub-tab-panel-bg: var(--primary-tint); }
-.sub-tab-panel .sub-panel { --sub-tab-panel-bg: #fff; background: none; border: 0; padding: 0; }
+.sub-tab-panel .sub-panel { --sub-tab-panel-bg: #fff; background: none; border: 0; padding: 0; margin-bottom: 0; }
 .sub-tabs-bar.tabs-attached { margin-bottom: -1px; position: relative; z-index: 1; align-items: flex-end; }
 .sub-tabs-bar.tabs-attached .sub-tabs-scroll { align-items: flex-end; }
 .sub-tabs-bar.tabs-attached .tabs-bar-action { align-self: center; }
@@ -3466,7 +3467,17 @@ th .help-btn {
 .sub-tabs-bar.tabs-attached .sub-tab-btn.active { background: var(--sub-tab-panel-bg); border-bottom-color: var(--sub-tab-panel-bg); }
 .sub-tabs-bar.tabs-attached .sub-tab-btn.active::before, .sub-tabs-bar.tabs-attached .sub-tab-btn.active::after { display: none; }
 .sub-tabs-bar.tabs-attached .sub-tab-add { border-bottom: 1px solid var(--primary); border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
-.sub-tab-panel { border: 1px solid var(--primary); border-radius: 0 8px 8px 8px; background: var(--sub-tab-panel-bg); padding: 12px; margin-bottom: 16px; }
+.sub-tab-panel { border: 1px solid var(--primary); border-radius: 0 8px 8px 8px; background: var(--sub-tab-panel-bg); padding: 8px; margin-bottom: 16px; }
+.sub-tab-panel > :not(.section-toolbar):not(#person_form_container):not(.sub-panel),
+#person_form_container > :not(.sub-panel) { background: #fff; border-radius: 6px; padding: 4px 12px; margin-bottom: 8px; }
+.sub-panel .sub-tab-panel { padding: 4px 12px; margin-bottom: 0; }
+.sub-tab-panel > .section-toolbar { margin-bottom: 0; }
+@media (max-width: 600px) {
+    .sub-tab-panel > :not(.section-toolbar):not(#person_form_container):not(.sub-panel), #person_form_container > :not(.sub-panel) { padding: 4px 8px; }
+    .sub-panel .sub-tab-panel { padding: 4px 8px; }
+}
+.sub-panel .sub-tab-panel > :not(.sub-panel) { background: none; border-radius: 0; padding: 0; margin-bottom: 0; }
+.sub-panel .tabs-attached .sub-tab-btn:not(.active) { background: rgba(255, 255, 255, 0.55); border-color: #7fb3c0; border-bottom-color: var(--primary); color: var(--primary); }
 .sub-tab-panel:empty { display: none; }
 /* 中身の無い操作の行(名前を変更が出ていない)は、枠の上に余白を作らない */
 .sub-tab-panel > .section-toolbar:not(:has(> :not([style*="display:none"]):not([style*="display: none"]))) { display: none; }
