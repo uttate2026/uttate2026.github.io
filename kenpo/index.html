@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>任意継続・国保シミュレーター</title>
-    <link rel="stylesheet" href="style.8c5e3dabd5.css">
+    <link rel="stylesheet" href="style.0391b0883f.css">
     <!-- 待っている間の表示(回る輪+文字)の見た目は全アプリで共通(docs/shared/decisions/0017)。起動時の表示より先に読む -->
     <link rel="stylesheet" href="shared/busy-indicator.6fbf9e1ca8.css">
     <!-- uttate.comに埋め込まれているときは中のタイトルを出さない・認証画面を描画の前から隠す(ねんきんプランナーと同じ) -->
@@ -277,10 +277,10 @@
     </div>
 
     <div id="parameter_modal" class="modal-overlay" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="parameter_modal_title">
-        <div class="card modal-card modal-card-wide">
+        <div class="card modal-card modal-card-wide modal-card-scroll">
             <button type="button" id="btn_parameter_modal_close" class="modal-close" aria-label="閉じる">×</button>
             <div class="section-title" id="parameter_modal_title">計算の前提(制度の値と仮定)</div>
-            <div id="parameter_modal_body"></div>
+            <div id="parameter_modal_body" class="modal-scroll-body"></div>
         </div>
     </div>
 
