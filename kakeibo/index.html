@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex">
     <title>ライフプランシミュレーター 〜支出のふりかえり〜</title>
-    <link rel="stylesheet" href="style.fadb85100a.css">
+    <link rel="stylesheet" href="style.d849b19a13.css">
     <!-- 待っている間の表示(回る輪+文字)の見た目は全アプリで共通(docs/shared/decisions/0017)。起動時の表示より先に読む -->
     <link rel="stylesheet" href="shared/busy-indicator.6fbf9e1ca8.css">
     <!-- uttate.comに埋め込まれているときは中のタイトルを出さない・認証画面を描画の前から隠す(ほかのアプリと同じ、kakeibo ADR 0024) -->
@@ -139,9 +139,10 @@
 
         <!-- 明細のCSVを読むダイアログ(kakeibo ADR 0027) -->
         <div class="modal-overlay" id="csv_modal" hidden>
-            <div class="modal" role="dialog" aria-modal="true" aria-labelledby="csv_modal_title">
+            <div class="modal modal-card-scroll" role="dialog" aria-modal="true" aria-labelledby="csv_modal_title">
                 <button type="button" class="modal-close" id="btn_csv_close" aria-label="閉じる">×</button>
                 <h2 id="csv_modal_title" class="modal-title">CSVファイルを読む(実験版)</h2>
+                <div class="modal-scroll-body">
                 <p class="note warn">⚠️ 実験版です。家計簿アプリ・銀行などが書き出した明細のCSV(1行が1件の支出)を読みますが、実際の各アプリのCSVでは確かめていないため、読み違えることがあります。読めたら、月ごとの合計を元のアプリの画面と見比べてください。</p>
                 <p class="note" id="csv_file_name"></p>
                 <div class="csv-fields">
@@ -155,6 +156,7 @@
                 </div>
                 <p class="note" id="csv_summary" aria-live="polite"></p>
                 <div class="table-wrap" id="csv_preview"></div>
+                </div>
                 <div class="button-row"><button type="button" class="btn btn-secondary" id="btn_csv_cancel">やめる</button> <button type="button" class="btn btn-primary" id="btn_csv_import" data-track="import_csv">読み込む</button></div>
             </div>
         </div>

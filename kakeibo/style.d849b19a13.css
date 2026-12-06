@@ -158,6 +158,7 @@ table.grid { border-collapse: collapse; width: 100%; font-size: 14px; font-varia
 /* 選んでいるタブだけ枠の上の線に1px重ねて線を隠し、枠と地続きにする(ほかのタブの下には線が見える) */
 .tabs-bar .tab-btn.active { margin-bottom: -1px; position: relative; z-index: 1; }
 .tabs-bar .tab-btn.active { background: var(--primary-wash); color: var(--primary); border-color: var(--primary); padding-bottom: 9px; }
+/* 枠(overflow: hidden)の下を1px広げ、選んでいるタブが枠の上の線に重なる1pxが切れないようにする */
 .tabs-bar .year-tabs { padding-top: 2px; }
 .tab-panel { border: 1px solid var(--primary); border-radius: 0 8px 8px 8px; background: var(--primary-wash); padding: 10px 12px 2px; margin-bottom: 16px; }
 .tab-panel.is-trend { border-radius: 8px 0 8px 8px; }
@@ -189,7 +190,7 @@ table.grid { border-collapse: collapse; width: 100%; font-size: 14px; font-varia
 
 /* 年のタブ(入りきらなければ「その他(n)」)と、その右の「年ごとの推移」のタブ。その下の行に機能のボタン(右端にバックアップ) */
 .tabs-bar { display: flex; align-items: flex-end; gap: 6px; margin-bottom: 0; }
-.tabs-bar .year-tabs { flex: 1 1 auto; min-width: 0; margin-bottom: 0; align-items: flex-end; }
+.tabs-bar .year-tabs { flex: 1 1 auto; min-width: 0; margin-bottom: -1px; padding-bottom: 1px; align-items: flex-end; }
 .tabs-bar #trend_tab { flex: 0 0 auto; }
 .toolbar { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
 .toolbar .toolbar-end { margin-left: auto; }
@@ -507,3 +508,34 @@ tr.sw-flash td { animation: sw-flash 1.5s; }
 .sw-table td { white-space: nowrap; }
 .sw-table td.sw-name { width: 100%; }
 .sw-table td.sw-name .name-input { width: 100%; min-width: 10em; box-sizing: border-box; }
+
+/* 仕分けの枠の中は、選んでいる種類のタブと同じ色にして地続きに見せる(docs/shared/decisions/0023、kakeibo ADR 0026) */
+.sw-panel.sw-panel-remove { background: var(--flow-other-tint); }
+.sw-panel.sw-panel-add, .sw-panel.sw-panel-move { background: var(--flow-monthly-tint); }
+.sw-panel.sw-panel-ignore, .sw-panel.sw-panel-separate { background: #f1f5f9; }
+.sw-panel .sw-table tr.sw-new td { background: inherit; }
+.sw-panel .sw-table tr.sw-new { background: inherit; }
+.sw-panel .sw-table { background: transparent; }
+/* 明細のCSVを読む(実験版、kakeibo ADR 0027) */
+.import-tabs .tab-btn { flex: 0 1 auto; min-width: 0; white-space: normal; }
+.import-panel { padding: 10px 12px; }
+.import-panel textarea { box-sizing: border-box; width: 100%; }
+.import-panel .note, .import-panel p { margin: 6px 0; }
+.csv-fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px 16px; margin: 12px 0; }
+.csv-fields label { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.csv-fields select { max-width: 12em; }
+.csv-fields .csv-hint { grid-column: 1 / -1; margin: 0; }
+#csv_preview { max-height: min(40vh, 320px); overflow: auto; }
+#csv_exclude_value { width: 4em; }
+.csv-table { border-collapse: collapse; }
+.csv-table th, .csv-table td { padding: 3px 12px 3px 0; white-space: nowrap; border-bottom: 1px solid var(--border, #e2e8f0); }
+.csv-table .num { text-align: right; }
+#csv_modal .button-row { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+
+/* 中身が長いダイアログは、見出しと下のボタンを残して中身(.modal-scroll-body)だけを縦にスクロールする。ダイアログ全体が
+   スクロールすると、見出し・ボタンが見えなくなり、表の横のスクロールバーにも届きにくいため(shared ADR 0026) */
+.modal-card-scroll { display: flex; flex-direction: column; overflow: hidden; }
+.modal-card-scroll > * { flex-shrink: 0; }
+.modal-card-scroll > .modal-close { position: absolute; top: 12px; right: 12px; margin: 0; float: none; }
+.modal-card-scroll > .section-title, .modal-card-scroll > .modal-title { padding-right: 40px; }
+.modal-card-scroll > .modal-scroll-body { flex: 0 1 auto; min-height: 0; overflow-y: auto; }
