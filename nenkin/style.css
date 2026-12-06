@@ -1265,3 +1265,11 @@ select {
     text-decoration: underline;
     cursor: pointer;
 }
+
+/* 中身が長いダイアログは、見出しと下のボタンを残して中身(.modal-scroll-body)だけを縦にスクロールする。ダイアログ全体が
+   スクロールすると、見出し・ボタンが見えなくなり、表の横のスクロールバーにも届きにくいため(shared ADR 0026) */
+.modal-card-scroll { display: flex; flex-direction: column; overflow: hidden; }
+.modal-card-scroll > * { flex-shrink: 0; }
+.modal-card-scroll > .modal-close { position: absolute; top: 12px; right: 12px; margin: 0; float: none; }
+.modal-card-scroll > .section-title, .modal-card-scroll > .modal-title { padding-right: 40px; }
+.modal-card-scroll > .modal-scroll-body { flex: 0 1 auto; min-height: 0; overflow-y: auto; }
