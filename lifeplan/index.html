@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ライフプランシミュレーター</title>
-    <link rel="stylesheet" href="style.e602b2d60f.css">
+    <link rel="stylesheet" href="style.6db59a4572.css">
     <!-- 待っている間の表示(回る輪+文字)の見た目は4アプリで共通(docs/shared/decisions/0017)。起動時の表示より先に読む -->
     <link rel="stylesheet" href="shared/busy-indicator.6fbf9e1ca8.css">
     <!-- uttate.comに埋め込まれているとき(iframeの外にページの見出しがある)は、中のタイトルを出さない(MEMO.md 2026/9/30コメント1-(12))。
@@ -65,19 +65,24 @@
 
         <!-- プランはタブではなくドロップダウンにし、プランの操作と同じ行に置く(lifeplan ADR 0111) -->
         <div class="plan-bar" id="plan_bar">
-            <div class="plan-select-row" id="pattern_tabs_row" aria-label="プラン"></div>
-            <div id="compare_tab_slot"></div>
-            <div class="account-toolbar">
-                <button type="button" id="btn_toggle_pattern_properties" class="btn btn-link">🏷️ プラン名を変更</button>
-                <!-- プランをURLに書き出す(lifeplan ADR 0063「2026-10-24改訂」)。結果のカードの同じボタンまで下がらなくても、開いているプランを書き出せるように -->
-                <button type="button" id="btn_share_link_toolbar" class="btn btn-link" data-track="create_share_link" hidden>🔗 URLに書き出す</button>
+            <!-- 1行目: プランを選ぶ・足す・比べる、保存データ全体のバックアップ -->
+            <div class="account-toolbar plan-bar-main">
+                <div class="plan-select-row" id="pattern_tabs_row" aria-label="プラン"></div>
+                <div id="compare_tab_slot"></div>
                 <!-- バックアップ(ファイルへの書き出し・読み込み、ADR 0038)。保存データ全体に対する操作のため、資産リバランスシミュレーターの
-                     「📦 バックアップ」と同じくツールバーの右端に、同じアイコン・見た目で置く(MEMO.md 2026/10/2コメント2-(3)) -->
+                     「📦 バックアップ」と同じく右端に、同じアイコン・見た目で置く -->
                 <div class="record-menu-wrap toolbar-end">
                     <button type="button" id="btn_backup_menu" class="btn btn-secondary" aria-haspopup="true" aria-expanded="false">📦 バックアップ ▼</button>
                     <div id="backup_menu" class="record-menu" hidden></div>
                     <input type="file" id="backup_file_input" accept=".json,application/json" hidden>
                 </div>
+            </div>
+            <!-- 2行目: 開いているプランだけへの操作。全プランへの操作と同じ行だと誤解されるため分ける(lifeplan ADR 0111) -->
+            <div class="plan-actions" id="plan_actions">
+                <button type="button" id="btn_toggle_pattern_properties" class="btn btn-link">🏷️ プラン名を変更</button>
+                <!-- プランをURLに書き出す(lifeplan ADR 0063「2026-10-24改訂」)。結果のカードの同じボタンまで下がらなくても、開いているプランを書き出せるように -->
+                <button type="button" id="btn_share_link_toolbar" class="btn btn-link" data-track="create_share_link" hidden>🔗 URLに書き出す</button>
+                <span id="plan_delete_slot"></span>
             </div>
         </div>
         <div class="plan-panel" id="tab_panel">
@@ -1020,12 +1025,12 @@
     <script src="ui-records.a9eab4f18c.js"></script>
     <script src="ui-person-form.941bd6be94.js"></script>
     <script src="ui-asset-expense-form.e517e388eb.js"></script>
-    <script src="ui-results.3db20cd84b.js"></script>
+    <script src="ui-results.68e8e40175.js"></script>
     <script src="ui-inheritance.e96ecf6cda.js"></script>
     <script src="ui-compare.f378f8afb3.js"></script>
     <script src="ui-revisit.b4c7fd5e4c.js"></script>
     <script src="ui-documents.c0c7a8a5b9.js"></script>
-    <script src="ui.6c209a7744.js"></script>
+    <script src="ui.7bd75f96f2.js"></script>
     <script>
         CarryOver.init();
         CarryOver.moveFromOldEmbed();

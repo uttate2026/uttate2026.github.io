@@ -3425,7 +3425,10 @@ th .help-btn {
 .plan-bar .btn-link { white-space: nowrap; }
 #compare_tab_slot .tab-btn-compare { border: 1px solid var(--primary); border-radius: 6px; background: var(--bg-card); color: var(--primary); padding: 5px 10px; font-size: 14px; white-space: nowrap; }
 #compare_tab_slot .tab-btn-compare.active { background: var(--primary); color: #fff; }
-.plan-bar > .account-toolbar { flex: 1 1 auto; margin: 0; padding: 0; border: 0; gap: 14px; }
+.plan-bar { display: block; }
+.plan-bar > .plan-bar-main { margin: 0; padding: 0; border: 0; gap: 6px 14px; }
+.plan-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 16px; margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--border); font-size: 14px; }
+.plan-actions[hidden] { display: none; }
 .plan-panel > .account-properties-panel { margin: 0 0 10px; }
 
 /* 手順の並び(lifeplan ADR 0111)。タブではなく、番号の丸を線でつないだ進み具合の形にする */
@@ -3537,5 +3540,8 @@ th .help-btn {
 @media (max-width: 600px) {
     .plan-bar { gap: 6px 10px; padding: 8px 10px; }
     #pattern_select { flex: 1 1 auto; min-width: 0; }
-    .plan-bar > .account-toolbar { gap: 10px; }
+    .plan-bar > .plan-bar-main { gap: 6px 10px; }
 }
+/* 各手順の推移のグラフは畳まずに常に出し、見出しは開閉の印を付けない小見出しにする(lifeplan ADR 0111) */
+.detail-toggle.is-always-open > summary { cursor: default; list-style: none; color: var(--text-main); }
+.detail-toggle.is-always-open > summary::-webkit-details-marker { display: none; }
