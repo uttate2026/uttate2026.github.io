@@ -3478,6 +3478,8 @@ th .help-btn {
 .kakeibo-actual-table th, .kakeibo-actual-table td { padding: 6px 4px; border-top: 1px solid var(--border); text-align: left; vertical-align: top; }
 .kakeibo-actual-table th { white-space: nowrap; font-weight: normal; color: var(--text-secondary); }
 .kakeibo-actual-multi { margin: 0; padding-left: 1.2em; }
+.kakeibo-actual-multi li + li { margin-top: 4px; }
+.kakeibo-actual-sub-inline { margin-left: 4px; font-size: 12px; color: var(--text-muted); }
 .kakeibo-actual-done { font-size: 12px; color: var(--success); white-space: nowrap; }
 @media (max-width: 600px) {
     .kakeibo-actual-table th { display: block; border-top: 1px solid var(--border); }
