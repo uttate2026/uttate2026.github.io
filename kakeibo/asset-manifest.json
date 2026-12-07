@@ -1,30 +1,6 @@
 {
   "deploys": [
     {
-      "deployedAt": "2026-12-05T01:39:53.732Z",
-      "files": [
-        "auth.d0b92838b8.js",
-        "chart-view.eee0f364cf.js",
-        "consent.5041aeda49.js",
-        "model.22fadea779.js",
-        "resize-notifier.d95c6b4402.js",
-        "shared/analytics.294f5adc23.js",
-        "shared/busy-indicator.688f03bda4.js",
-        "shared/busy-indicator.6fbf9e1ca8.css",
-        "shared/carry-over.919e076b9c.js",
-        "shared/dialog-enter.7fd908e8f6.js",
-        "shared/embed-overlay.d020f1cdc2.js",
-        "shared/help-popover.9cbc5148a5.js",
-        "shared/numeric-input-select.b91dcfe8f0.js",
-        "shared/plan-share-link.d18663bc8d.js",
-        "shared/tab-overflow.7c19184bd1.js",
-        "storage.e08b72da20.js",
-        "style.91901d05d7.css",
-        "ui.42257f5b09.js",
-        "vendor/chart.fd03b93c8f.js"
-      ]
-    },
-    {
       "deployedAt": "2026-12-05T22:01:35.560Z",
       "files": [
         "auth.d0b92838b8.js",
@@ -116,6 +92,30 @@
         "shared/tab-overflow.7c19184bd1.js",
         "storage.e08b72da20.js",
         "style.d849b19a13.css",
+        "ui.098c6e6816.js",
+        "vendor/chart.fd03b93c8f.js"
+      ]
+    },
+    {
+      "deployedAt": "2026-12-07T20:30:52.629Z",
+      "files": [
+        "auth.d0b92838b8.js",
+        "chart-view.eee0f364cf.js",
+        "consent.4a50a90216.js",
+        "model.22d2cf9e8c.js",
+        "resize-notifier.ed4b36a57b.js",
+        "shared/analytics.294f5adc23.js",
+        "shared/busy-indicator.688f03bda4.js",
+        "shared/busy-indicator.6fbf9e1ca8.css",
+        "shared/carry-over.919e076b9c.js",
+        "shared/dialog-enter.7fd908e8f6.js",
+        "shared/embed-overlay.d020f1cdc2.js",
+        "shared/help-popover.9cbc5148a5.js",
+        "shared/numeric-input-select.b91dcfe8f0.js",
+        "shared/plan-share-link.d18663bc8d.js",
+        "shared/tab-overflow.7c19184bd1.js",
+        "storage.e08b72da20.js",
+        "style.f72ac562bd.css",
         "ui.098c6e6816.js",
         "vendor/chart.fd03b93c8f.js"
       ]
