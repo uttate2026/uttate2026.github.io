@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex">
     <title>ライフプランシミュレーター 〜支出のふりかえり〜</title>
-    <link rel="stylesheet" href="style.f72ac562bd.css">
+    <link rel="stylesheet" href="style.709ae759ad.css">
     <!-- 待っている間の表示(回る輪+文字)の見た目は全アプリで共通(docs/shared/decisions/0017)。起動時の表示より先に読む -->
     <link rel="stylesheet" href="shared/busy-indicator.6fbf9e1ca8.css">
     <!-- uttate.comに埋め込まれているときは中のタイトルを出さない・認証画面を描画の前から隠す(ほかのアプリと同じ、kakeibo ADR 0024) -->
@@ -120,6 +120,7 @@
                 <div id="backup_menu" class="record-menu" hidden>
                     <button type="button" class="record-menu-item" data-action="backup-export">ファイルに書き出す</button>
                     <button type="button" class="record-menu-item" data-action="backup-import">ファイルから読み込む</button>
+                    <div id="storage_usage"></div>
                     <p class="record-menu-note" id="backup_note"></p>
                 </div>
                 <input type="file" id="import_file" accept="application/json,.json" hidden>
@@ -261,7 +262,7 @@
         <span class="busy-spinner" aria-hidden="true"></span><span id="app_loading_text">読み込んでいます…</span>
     </div>
 
-    <script src="storage.e08b72da20.js"></script>
+    <script src="storage.3ec01cf0d3.js"></script>
     <script src="auth.d0b92838b8.js"></script>
     <script src="consent.4a50a90216.js"></script>
     <!-- 利用状況の計測(GA4、docs/shared/decisions/0019)。同意の後にタグを読み込む -->
@@ -273,14 +274,16 @@
     <script src="shared/numeric-input-select.b91dcfe8f0.js"></script>
     <!-- ダイアログの入力欄でEnterを押すと色の付いたボタンを押す(docs/shared/decisions/0025) -->
     <script src="shared/dialog-enter.7fd908e8f6.js"></script>
-    <script src="shared/tab-overflow.7c19184bd1.js"></script>
+    <!-- 保存データの使用量(docs/shared/decisions/0028) -->
+    <script src="shared/storage-usage.2fbfd2ed5e.js"></script>
+    <script src="shared/tab-overflow.f55580218c.js"></script>
     <script src="shared/plan-share-link.d18663bc8d.js"></script>
     <!-- ホーム画面に追加するときのデータの移し替え(docs/shared/decisions/0020) -->
     <script src="shared/carry-over.919e076b9c.js"></script>
     <script src="shared/help-popover.9cbc5148a5.js"></script>
-    <script src="vendor/chart.fd03b93c8f.js"></script>
+    <script src="vendor/chart.5a8a0a369c.js"></script>
     <script src="model.22d2cf9e8c.js"></script>
     <script src="chart-view.eee0f364cf.js"></script>
-    <script src="ui.098c6e6816.js"></script>
+    <script src="ui.e01fe815e0.js"></script>
 </body>
 </html>
