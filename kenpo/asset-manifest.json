@@ -1,33 +1,6 @@
 {
   "deploys": [
     {
-      "deployedAt": "2026-12-02T21:08:45.336Z",
-      "files": [
-        "auth.cfd77754c1.js",
-        "consent.22426c859b.js",
-        "model.4748e0e377.js",
-        "resize-notifier.86c53e68d8.js",
-        "shared/analytics.294f5adc23.js",
-        "shared/busy-indicator.688f03bda4.js",
-        "shared/busy-indicator.6fbf9e1ca8.css",
-        "shared/calculator.51517b676c.js",
-        "shared/carry-over.b8022607f7.js",
-        "shared/embed-overlay.ce406a292d.js",
-        "shared/help-popover.e3930f8888.js",
-        "shared/kenpo-bridge.a7ca3183fd.js",
-        "shared/lifeplan-constants.d7b5ee06be.js",
-        "shared/lifeplan-link.b748fca029.js",
-        "shared/numeric-input-select.6cfd6cc5b0.js",
-        "shared/parameter-catalog.d970a35895.js",
-        "shared/pattern-builders.ef7ae9e118.js",
-        "shared/plan-share-link.37d8e24e7f.js",
-        "shared/step-history.f03f8c1db2.js",
-        "storage.9768e1a5de.js",
-        "style.8c5e3dabd5.css",
-        "ui.2e263a1099.js"
-      ]
-    },
-    {
       "deployedAt": "2026-12-03T21:58:08.100Z",
       "files": [
         "auth.cfd77754c1.js",
@@ -118,6 +91,34 @@
         "consent.22426c859b.js",
         "model.4748e0e377.js",
         "resize-notifier.86c53e68d8.js",
+        "shared/analytics.294f5adc23.js",
+        "shared/busy-indicator.688f03bda4.js",
+        "shared/busy-indicator.6fbf9e1ca8.css",
+        "shared/calculator.654b137269.js",
+        "shared/carry-over.b8022607f7.js",
+        "shared/dialog-enter.8e181cd8dc.js",
+        "shared/embed-overlay.991ec63cf8.js",
+        "shared/help-popover.2aeadf6d37.js",
+        "shared/kenpo-bridge.637a6c475f.js",
+        "shared/lifeplan-constants.41ffe870aa.js",
+        "shared/lifeplan-link.a87044082d.js",
+        "shared/numeric-input-select.5deba8c169.js",
+        "shared/parameter-catalog.59763d6475.js",
+        "shared/pattern-builders.69e8d86930.js",
+        "shared/plan-share-link.555a254680.js",
+        "shared/step-history.8cc2c96213.js",
+        "storage.0b3941df07.js",
+        "style.0391b0883f.css",
+        "ui.6e3ef0922b.js"
+      ]
+    },
+    {
+      "deployedAt": "2026-12-07T20:04:40.090Z",
+      "files": [
+        "auth.cfd77754c1.js",
+        "consent.22426c859b.js",
+        "model.4748e0e377.js",
+        "resize-notifier.0a5a838dca.js",
         "shared/analytics.294f5adc23.js",
         "shared/busy-indicator.688f03bda4.js",
         "shared/busy-indicator.6fbf9e1ca8.css",
