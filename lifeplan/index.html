@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ライフプランシミュレーター</title>
-    <link rel="stylesheet" href="style.43bcc8da8e.css">
+    <link rel="stylesheet" href="style.978f9b63e3.css">
     <!-- 待っている間の表示(回る輪+文字)の見た目は4アプリで共通(docs/shared/decisions/0017)。起動時の表示より先に読む -->
     <link rel="stylesheet" href="shared/busy-indicator.6fbf9e1ca8.css">
     <!-- uttate.comに埋め込まれているとき(iframeの外にページの見出しがある)は、中のタイトルを出さない(MEMO.md 2026/9/30コメント1-(12))。
@@ -975,7 +975,7 @@
         <span class="busy-spinner" aria-hidden="true"></span><span id="app_loading_text">読み込んでいます…</span>
     </div>
 
-    <script src="storage.32b904e7a4.js"></script>
+    <script src="storage.96888675e3.js"></script>
     <script src="constants.75b5dd8ce0.js"></script>
     <script src="shared/pattern-builders.69e8d86930.js"></script>
     <script src="shared/calculator.951e7b81c9.js"></script>
@@ -999,7 +999,7 @@
     <script src="shared/kenpo-bridge.7d737454fb.js"></script>
     <script src="shared/chart-age-cursor.c469c782db.js"></script>
     <script src="shared/age-stepper.4675826299.js"></script>
-    <script src="shared/parameter-catalog.59763d6475.js"></script>
+    <script src="shared/parameter-catalog.9bad139a02.js"></script>
     <script src="shared/revisit.434ba99c64.js"></script>
     <script src="shared/rebalance-reader.4b62dedb3b.js"></script>
     <script src="shared/kakeibo-reader.01c3ecbfa5.js"></script>
@@ -1007,30 +1007,32 @@
     <script src="shared/numeric-input-select.5deba8c169.js"></script>
     <!-- ダイアログの入力欄でEnterを押すと色の付いたボタンを押す(docs/shared/decisions/0025) -->
     <script src="shared/dialog-enter.b28aae055b.js"></script>
+    <!-- 保存データの使用量(docs/shared/decisions/0028) -->
+    <script src="shared/storage-usage.0a1d71c17e.js"></script>
     <script src="shared/help-popover.22251c6bde.js"></script>
-    <script src="shared/tab-overflow.26c4781049.js"></script>
+    <script src="shared/tab-overflow.7587504f64.js"></script>
     <script src="shared/plan-share-link.555a254680.js"></script>
     <!-- ホーム画面に追加するときのデータの移し替え(docs/shared/decisions/0020)。アプリが最初の保存をする前に取り込むかを決めるため、先に読む -->
     <script src="shared/carry-over.5fd1417a13.js"></script>
-    <script src="vendor/qrcode.daa0b4dffa.js"></script>
+    <script src="vendor/qrcode.93ed503b40.js"></script>
     <script src="model.3dd85fe98a.js"></script>
     <script src="auth.cc293ef58f.js"></script>
     <script src="consent.8e68c64ec9.js"></script>
     <!-- 利用状況の計測(GA4、docs/shared/decisions/0019)。同意の後にタグを読み込む -->
     <script src="shared/analytics.90f68aefa8.js" data-app="lifeplan"></script>
     <script src="resize-notifier.51ac947f9e.js"></script>
-    <script src="vendor/chart.977b0f7ae7.js"></script>
+    <script src="vendor/chart.991908d54b.js"></script>
     <script src="shared/busy-indicator.04b69a90fa.js"></script>
-    <script src="ui-helpers.33054aeb73.js"></script>
-    <script src="ui-records.a9eab4f18c.js"></script>
-    <script src="ui-person-form.941bd6be94.js"></script>
-    <script src="ui-asset-expense-form.3b668bd38d.js"></script>
-    <script src="ui-results.68e8e40175.js"></script>
-    <script src="ui-inheritance.e96ecf6cda.js"></script>
-    <script src="ui-compare.f378f8afb3.js"></script>
-    <script src="ui-revisit.b4c7fd5e4c.js"></script>
-    <script src="ui-documents.c0c7a8a5b9.js"></script>
-    <script src="ui.096ac2bb96.js"></script>
+    <script src="ui-helpers.ca1aec15cd.js"></script>
+    <script src="ui-records.11b905a8d5.js"></script>
+    <script src="ui-person-form.6e7f6849fb.js"></script>
+    <script src="ui-asset-expense-form.ac92456282.js"></script>
+    <script src="ui-results.aa2b5c8f69.js"></script>
+    <script src="ui-inheritance.41e0f21620.js"></script>
+    <script src="ui-compare.3a9d9309e7.js"></script>
+    <script src="ui-revisit.1ab188b5eb.js"></script>
+    <script src="ui-documents.82c628fabe.js"></script>
+    <script src="ui.57243c3265.js"></script>
     <script>
         CarryOver.init();
         CarryOver.moveFromOldEmbed();
