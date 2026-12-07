@@ -1,30 +1,6 @@
 {
   "deploys": [
     {
-      "deployedAt": "2026-12-05T01:55:47.624Z",
-      "files": [
-        "auth.e9c7bdce47.js",
-        "consent.14893ce4ef.js",
-        "model.1827c0b593.js",
-        "ocr.c5c248784d.js",
-        "resize-notifier.21d983df00.js",
-        "shared/analytics.294f5adc23.js",
-        "shared/busy-indicator.688f03bda4.js",
-        "shared/busy-indicator.6fbf9e1ca8.css",
-        "shared/carry-over.919e076b9c.js",
-        "shared/dialog-enter.7fd908e8f6.js",
-        "shared/embed-overlay.d020f1cdc2.js",
-        "shared/numeric-input-select.32ed46e392.js",
-        "shared/plan-share-link.98811ba71a.js",
-        "shared/tab-overflow.b272914da8.js",
-        "solver.253bb2d4dc.js",
-        "storage.7e34ff356f.js",
-        "style.d23efbdbac.css",
-        "ui.bc5933b351.js",
-        "vendor/chart.fd03b93c8f.js"
-      ]
-    },
-    {
       "deployedAt": "2026-12-05T02:05:59.338Z",
       "files": [
         "auth.e9c7bdce47.js",
@@ -116,6 +92,30 @@
         "solver.253bb2d4dc.js",
         "storage.7e34ff356f.js",
         "style.36a14b4d86.css",
+        "ui.b8724b6478.js",
+        "vendor/chart.fd03b93c8f.js"
+      ]
+    },
+    {
+      "deployedAt": "2026-12-07T20:30:54.347Z",
+      "files": [
+        "auth.e9c7bdce47.js",
+        "consent.14893ce4ef.js",
+        "model.1827c0b593.js",
+        "ocr.c5c248784d.js",
+        "resize-notifier.09cea0d507.js",
+        "shared/analytics.294f5adc23.js",
+        "shared/busy-indicator.688f03bda4.js",
+        "shared/busy-indicator.6fbf9e1ca8.css",
+        "shared/carry-over.919e076b9c.js",
+        "shared/dialog-enter.7fd908e8f6.js",
+        "shared/embed-overlay.d020f1cdc2.js",
+        "shared/numeric-input-select.32ed46e392.js",
+        "shared/plan-share-link.98811ba71a.js",
+        "shared/tab-overflow.b272914da8.js",
+        "solver.253bb2d4dc.js",
+        "storage.7e34ff356f.js",
+        "style.7c734073ea.css",
         "ui.b8724b6478.js",
         "vendor/chart.fd03b93c8f.js"
       ]
