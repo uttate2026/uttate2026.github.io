@@ -115,14 +115,8 @@
         <div class="toolbar">
             <!-- 開いている年のデータをURLに書き出す(lifeplanと同じく行の左端、kakeibo ADR 0007)。年ごとの推移では押せない -->
             <button type="button" class="btn btn-link" id="btn_share_link" hidden>🔗 URLに書き出す</button>
-            <div class="menu-wrap toolbar-end">
-                <button type="button" id="btn_backup_menu" class="btn btn-secondary" aria-haspopup="true" aria-expanded="false">📦 バックアップ ▼</button>
-                <div id="backup_menu" class="record-menu" hidden>
-                    <button type="button" class="record-menu-item" data-action="backup-export">ファイルに書き出す</button>
-                    <button type="button" class="record-menu-item" data-action="backup-import">ファイルから読み込む</button>
-                    <div id="storage_usage"></div>
-                    <p class="record-menu-note" id="backup_note"></p>
-                </div>
+            <div class="toolbar-end">
+                <button type="button" id="btn_backup_menu" class="btn btn-secondary" aria-haspopup="dialog">📦 バックアップ</button>
                 <input type="file" id="import_file" accept="application/json,.json" hidden>
             </div>
         </div>
@@ -139,6 +133,19 @@
         </div>
 
         <!-- 明細のCSVを読むダイアログ(kakeibo ADR 0027) -->
+        <!-- バックアップ。中身が増えたためメニューからダイアログにした(docs/shared/decisions/0029) -->
+        <div class="modal-overlay" id="backup_modal" hidden>
+            <div class="modal modal-card-scroll" role="dialog" aria-modal="true" aria-labelledby="backup_modal_title">
+                <button type="button" class="modal-close" id="btn_backup_close" aria-label="閉じる">×</button>
+                <h2 id="backup_modal_title" class="modal-title">バックアップ</h2>
+                <div id="backup_menu" class="modal-scroll-body">
+                    <button type="button" class="record-menu-item" data-action="backup-export">ファイルに書き出す</button>
+                    <button type="button" class="record-menu-item" data-action="backup-import">ファイルから読み込む</button>
+                    <div id="storage_usage"></div>
+                    <p class="record-menu-note" id="backup_note"></p>
+                </div>
+            </div>
+        </div>
         <div class="modal-overlay" id="csv_modal" hidden>
             <div class="modal modal-card-scroll" role="dialog" aria-modal="true" aria-labelledby="csv_modal_title">
                 <button type="button" class="modal-close" id="btn_csv_close" aria-label="閉じる">×</button>
@@ -284,6 +291,6 @@
     <script src="vendor/chart.5a8a0a369c.js"></script>
     <script src="model.22d2cf9e8c.js"></script>
     <script src="chart-view.eee0f364cf.js"></script>
-    <script src="ui.e01fe815e0.js"></script>
+    <script src="ui.5dc61388ee.js"></script>
 </body>
 </html>
