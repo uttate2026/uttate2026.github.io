@@ -1592,3 +1592,12 @@ th:has(> .asset-name-short.expanded) {
    中のスクロールバーは出さない(高さの端数でスクロールしないバーが出ることがあった。shared ADR 0027) */
 html.is-embedded, html.is-embedded body { overflow-y: hidden; }
 .is-embedded .app-container { padding-bottom: 8px; }
+
+/* 保存データの使用量(docs/shared/decisions/0028)。バックアップのメニュー・ダイアログの中で開く */
+.storage-usage { margin: 6px 0; font-size: 13px; }
+.storage-usage > summary { cursor: pointer; color: var(--primary); padding: 4px 0; }
+.storage-usage-note { margin: 4px 0; font-size: 12px; color: var(--text-muted, #64748b); }
+.storage-usage-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.storage-usage-table td { padding: 2px 4px; border-bottom: 1px solid var(--border, #e2e8f0); }
+.storage-usage-num { text-align: right; white-space: nowrap; }
+.storage-usage-warn { margin: 6px 0 0; font-size: 12px; color: #b91c1c; }

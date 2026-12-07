@@ -1568,4 +1568,36 @@ th:has(> .asset-name-short.expanded) {
 /* 分析の履歴表は表の中で縦にスクロールし、見出し(保存日・資産名)を上に残す。ダイアログ全体が動くと切り替えと見出しが
    見えなくなるため。埋め込み時はiframeが中身の高さに伸びて60vhも伸びるので、520pxでも止める */
 #analysis_table_view .table-scroll-area { max-height: min(60vh, 520px); overflow: auto; }
+/* ダイアログは画面の高さ(90vh)に収め、余りの高さを履歴表に回す。中身がダイアログより高くなってダイアログ自体に縦の
+   スクロールバーが出ると、表の横のスクロールバーがダイアログをスクロールしないと届かなくなるため */
+#analysis_modal .modal-card { display: flex; flex-direction: column; overflow-y: auto; }
+#analysis_modal .modal-card > * { flex-shrink: 0; }
+#analysis_modal #analysis_content { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+#analysis_content > * { flex-shrink: 0; }
+#analysis_content > #analysis_table_view { flex: 0 1 auto; min-height: 120px; display: flex; flex-direction: column; }
+#analysis_table_view > *, #analysis_table_view .table-responsive, #analysis_table_view .table-shadow-box { min-height: 0; display: flex; flex-direction: column; }
+#analysis_table_view .table-scroll-area { flex: 0 1 auto; min-height: 0; }
 #analysis_table_view thead th { position: sticky; top: 0; z-index: 1; background: var(--bg-card); }
+#analysis_modal .modal-close { align-self: flex-end; margin-bottom: -28px; }
+
+/* 中身が長いダイアログは、見出しと下のボタンを残して中身(.modal-scroll-body)だけを縦にスクロールする。ダイアログ全体が
+   スクロールすると、見出し・ボタンが見えなくなり、表の横のスクロールバーにも届きにくいため(shared ADR 0026) */
+.modal-card-scroll { display: flex; flex-direction: column; overflow: hidden; }
+.modal-card-scroll > * { flex-shrink: 0; }
+.modal-card-scroll > .modal-close { position: absolute; top: 12px; right: 12px; margin: 0; float: none; }
+.modal-card-scroll > .section-title, .modal-card-scroll > .modal-title { padding-right: 40px; }
+.modal-card-scroll > .modal-scroll-body { flex: 0 1 auto; min-height: 0; overflow-y: auto; }
+
+/* uttate.comに埋め込んでいるときは、下の余白を詰める(iframeのすぐ外にページが続くため)。iframeは中身の高さに合わせるため、
+   中のスクロールバーは出さない(高さの端数でスクロールしないバーが出ることがあった。shared ADR 0027) */
+html.is-embedded, html.is-embedded body { overflow-y: hidden; }
+.is-embedded .app-container { padding-bottom: 8px; }
+
+/* 保存データの使用量(docs/shared/decisions/0028)。バックアップのメニュー・ダイアログの中で開く */
+.storage-usage { margin: 6px 0; font-size: 13px; }
+.storage-usage > summary { cursor: pointer; color: var(--primary); padding: 4px 0; }
+.storage-usage-note { margin: 4px 0; font-size: 12px; color: var(--text-muted, #64748b); }
+.storage-usage-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.storage-usage-table td { padding: 2px 4px; border-bottom: 1px solid var(--border, #e2e8f0); }
+.storage-usage-num { text-align: right; white-space: nowrap; }
+.storage-usage-warn { margin: 6px 0 0; font-size: 12px; color: #b91c1c; }

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>資産リバランスシミュレーター</title>
-    <link rel="stylesheet" href="style.7c734073ea.css">
+    <link rel="stylesheet" href="style.1ee5a3a83a.css">
     <!-- 待っている間の表示(回る輪+文字)の見た目は4アプリで共通(docs/shared/decisions/0017)。起動時の表示より先に読む -->
     <link rel="stylesheet" href="shared/busy-indicator.6fbf9e1ca8.css">
     <!-- uttate.comに埋め込まれているとき(iframeの外にページの見出しがある)は、中のタイトルを出さない(MEMO.md 2026/9/30コメント1-(12))。
@@ -532,6 +532,7 @@
                     <button type="button" id="btn_backup_import_trigger" class="btn btn-secondary">📥 ファイルを選択</button>
                     <input type="file" id="backup_import_file_input" accept=".csv" style="display: none;">
                 </div>
+                <div id="storage_usage"></div>
             </div>
 
             <div id="backup_stage_confirm" style="display: none;">
@@ -557,9 +558,9 @@
         <span class="busy-spinner" aria-hidden="true"></span><span id="app_loading_text">読み込んでいます…</span>
     </div>
 
-    <script src="storage.7e34ff356f.js"></script>
+    <script src="storage.0966f9d197.js"></script>
     <script src="model.1827c0b593.js"></script>
-    <script src="solver.253bb2d4dc.js"></script>
+    <script src="solver.38a3afe620.js"></script>
     <script src="ocr.c5c248784d.js"></script>
     <script src="auth.e9c7bdce47.js"></script>
     <script src="consent.14893ce4ef.js"></script>
@@ -573,10 +574,12 @@
     <script src="shared/numeric-input-select.32ed46e392.js"></script>
     <!-- ダイアログの入力欄でEnterを押すと色の付いたボタンを押す(docs/shared/decisions/0025) -->
     <script src="shared/dialog-enter.7fd908e8f6.js"></script>
-    <script src="shared/tab-overflow.b272914da8.js"></script>
-    <script src="vendor/chart.fd03b93c8f.js"></script>
+    <!-- 保存データの使用量(docs/shared/decisions/0028) -->
+    <script src="shared/storage-usage.1bc2b87116.js"></script>
+    <script src="shared/tab-overflow.7c19184bd1.js"></script>
+    <script src="vendor/chart.5a8a0a369c.js"></script>
     <script src="shared/busy-indicator.688f03bda4.js"></script>
-    <script src="ui.b8724b6478.js"></script>
+    <script src="ui.e2ca14d7e4.js"></script>
     <script>
         CarryOver.init();
         CarryOver.moveFromOldEmbed();
