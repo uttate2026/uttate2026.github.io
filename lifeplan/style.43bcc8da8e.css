@@ -3478,6 +3478,8 @@ th .help-btn {
 .kakeibo-actual-table th, .kakeibo-actual-table td { padding: 6px 4px; border-top: 1px solid var(--border); text-align: left; vertical-align: top; }
 .kakeibo-actual-table th { white-space: nowrap; font-weight: normal; color: var(--text-secondary); }
 .kakeibo-actual-multi { margin: 0; padding-left: 1.2em; }
+.kakeibo-actual-multi li + li { margin-top: 4px; }
+.kakeibo-actual-sub-inline { margin-left: 4px; font-size: 12px; color: var(--text-muted); }
 .kakeibo-actual-done { font-size: 12px; color: var(--success); white-space: nowrap; }
 @media (max-width: 600px) {
     .kakeibo-actual-table th { display: block; border-top: 1px solid var(--border); }
@@ -3545,3 +3547,16 @@ th .help-btn {
 /* 各手順の推移のグラフは畳まずに常に出し、見出しは開閉の印を付けない小見出しにする(lifeplan ADR 0111) */
 .detail-toggle.is-always-open > summary { cursor: default; list-style: none; color: var(--text-main); }
 .detail-toggle.is-always-open > summary::-webkit-details-marker { display: none; }
+
+/* 中身が長いダイアログは、見出しと下のボタンを残して中身(.modal-scroll-body)だけを縦にスクロールする。ダイアログ全体が
+   スクロールすると、見出し・ボタンが見えなくなり、表の横のスクロールバーにも届きにくいため(shared ADR 0026) */
+.modal-card-scroll { display: flex; flex-direction: column; overflow: hidden; }
+.modal-card-scroll > * { flex-shrink: 0; }
+.modal-card-scroll > .modal-close { position: absolute; top: 12px; right: 12px; margin: 0; float: none; }
+.modal-card-scroll > .section-title, .modal-card-scroll > .modal-title { padding-right: 40px; }
+.modal-card-scroll > .modal-scroll-body { flex: 0 1 auto; min-height: 0; overflow-y: auto; }
+
+/* uttate.comに埋め込んでいるときは、下の余白を詰める(iframeのすぐ外にページが続くため)。iframeは中身の高さに合わせるため、
+   中のスクロールバーは出さない(高さの端数でスクロールしないバーが出ることがあった。shared ADR 0027) */
+html.is-embedded, html.is-embedded body { overflow-y: hidden; }
+.is-embedded .app-container { padding-bottom: 8px; }
