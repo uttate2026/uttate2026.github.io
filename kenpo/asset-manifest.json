@@ -1,34 +1,6 @@
 {
   "deploys": [
     {
-      "deployedAt": "2026-12-03T21:58:08.100Z",
-      "files": [
-        "auth.cfd77754c1.js",
-        "consent.22426c859b.js",
-        "model.4748e0e377.js",
-        "resize-notifier.86c53e68d8.js",
-        "shared/analytics.294f5adc23.js",
-        "shared/busy-indicator.688f03bda4.js",
-        "shared/busy-indicator.6fbf9e1ca8.css",
-        "shared/calculator.51517b676c.js",
-        "shared/carry-over.b8022607f7.js",
-        "shared/dialog-enter.8e181cd8dc.js",
-        "shared/embed-overlay.991ec63cf8.js",
-        "shared/help-popover.2aeadf6d37.js",
-        "shared/kenpo-bridge.637a6c475f.js",
-        "shared/lifeplan-constants.41ffe870aa.js",
-        "shared/lifeplan-link.a87044082d.js",
-        "shared/numeric-input-select.5deba8c169.js",
-        "shared/parameter-catalog.0f19951f80.js",
-        "shared/pattern-builders.69e8d86930.js",
-        "shared/plan-share-link.555a254680.js",
-        "shared/step-history.8cc2c96213.js",
-        "storage.0b3941df07.js",
-        "style.8c5e3dabd5.css",
-        "ui.6e3ef0922b.js"
-      ]
-    },
-    {
       "deployedAt": "2026-12-05T23:39:24.374Z",
       "files": [
         "auth.cfd77754c1.js",
@@ -137,6 +109,34 @@
         "shared/step-history.8cc2c96213.js",
         "storage.0b3941df07.js",
         "style.0391b0883f.css",
+        "ui.6e3ef0922b.js"
+      ]
+    },
+    {
+      "deployedAt": "2026-12-07T20:30:48.305Z",
+      "files": [
+        "auth.cfd77754c1.js",
+        "consent.22426c859b.js",
+        "model.4748e0e377.js",
+        "resize-notifier.0a5a838dca.js",
+        "shared/analytics.294f5adc23.js",
+        "shared/busy-indicator.688f03bda4.js",
+        "shared/busy-indicator.6fbf9e1ca8.css",
+        "shared/calculator.654b137269.js",
+        "shared/carry-over.b8022607f7.js",
+        "shared/dialog-enter.8e181cd8dc.js",
+        "shared/embed-overlay.991ec63cf8.js",
+        "shared/help-popover.2aeadf6d37.js",
+        "shared/kenpo-bridge.637a6c475f.js",
+        "shared/lifeplan-constants.41ffe870aa.js",
+        "shared/lifeplan-link.a87044082d.js",
+        "shared/numeric-input-select.5deba8c169.js",
+        "shared/parameter-catalog.59763d6475.js",
+        "shared/pattern-builders.69e8d86930.js",
+        "shared/plan-share-link.555a254680.js",
+        "shared/step-history.8cc2c96213.js",
+        "storage.0b3941df07.js",
+        "style.e53c363dfb.css",
         "ui.6e3ef0922b.js"
       ]
     }

@@ -1293,3 +1293,8 @@ select {
 .modal-card-scroll > .modal-close { position: absolute; top: 12px; right: 12px; margin: 0; float: none; }
 .modal-card-scroll > .section-title, .modal-card-scroll > .modal-title { padding-right: 40px; }
 .modal-card-scroll > .modal-scroll-body { flex: 0 1 auto; min-height: 0; overflow-y: auto; }
+
+/* uttate.comに埋め込んでいるときは、下の余白を詰める(iframeのすぐ外にページが続くため)。iframeは中身の高さに合わせるため、
+   中のスクロールバーは出さない(高さの端数でスクロールしないバーが出ることがあった。shared ADR 0027) */
+html.is-embedded, html.is-embedded body { overflow-y: hidden; }
+.is-embedded .app-container { padding-bottom: 8px; }
