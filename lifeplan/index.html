@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ライフプランシミュレーター</title>
-    <link rel="stylesheet" href="style.978f9b63e3.css">
+    <link rel="stylesheet" href="style.46d7e7f20f.css">
     <!-- 待っている間の表示(回る輪+文字)の見た目は4アプリで共通(docs/shared/decisions/0017)。起動時の表示より先に読む -->
     <link rel="stylesheet" href="shared/busy-indicator.6fbf9e1ca8.css">
     <!-- uttate.comに埋め込まれているとき(iframeの外にページの見出しがある)は、中のタイトルを出さない(MEMO.md 2026/9/30コメント1-(12))。
@@ -195,6 +195,8 @@
                      「+ 生活費の変化を追加」で「○歳から」の行を何行でも足せる。毎月以外の支出は、毎月ではない支出を月額に換算せずに
                      入れる欄(MEMO.md 2026/9/30コメント1-(4))。数年おきの支出は「数年おきの支出」 -->
                 <div id="expense_living_panel">
+                    <!-- 生活費が入る前だけ、支出のふりかえりへ誘う1行(lifeplan ADR 0112)。生活費を入れる人が必ず見る位置に置く -->
+                    <p id="kakeibo_living_hint" class="kakeibo-living-hint" hidden></p>
                     <div class="table-responsive">
                         <table class="dynamic-list-table living-cost-table">
                             <thead>
@@ -1011,7 +1013,7 @@
     <script src="shared/revisit.434ba99c64.js"></script>
     <script src="shared/rebalance-reader.4b62dedb3b.js"></script>
     <script src="shared/kakeibo-reader.01c3ecbfa5.js"></script>
-    <script src="shared/embed-overlay.5565e403ad.js"></script>
+    <script src="shared/embed-overlay.5d2f5cecc4.js"></script>
     <script src="shared/numeric-input-select.5deba8c169.js"></script>
     <!-- ダイアログの入力欄でEnterを押すと色の付いたボタンを押す(docs/shared/decisions/0025) -->
     <script src="shared/dialog-enter.b28aae055b.js"></script>
@@ -1034,7 +1036,7 @@
     <script src="ui-helpers.ca1aec15cd.js"></script>
     <script src="ui-records.ecb772e4d1.js"></script>
     <script src="ui-person-form.6e7f6849fb.js"></script>
-    <script src="ui-asset-expense-form.ac92456282.js"></script>
+    <script src="ui-asset-expense-form.a23be8b042.js"></script>
     <script src="ui-results.aa2b5c8f69.js"></script>
     <script src="ui-inheritance.41e0f21620.js"></script>
     <script src="ui-compare.3a9d9309e7.js"></script>

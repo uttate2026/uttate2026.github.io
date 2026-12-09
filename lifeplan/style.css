@@ -3481,6 +3481,21 @@ th .help-btn {
 .kakeibo-actual-multi li + li { margin-top: 4px; }
 .kakeibo-actual-sub-inline { margin-left: 4px; font-size: 12px; color: var(--text-muted); }
 .kakeibo-actual-done { font-size: 12px; color: var(--success); white-space: nowrap; }
+.kakeibo-actual.is-intro { border: none; padding: 0; }
+.kakeibo-intro-card { display: flex; align-items: center; gap: 14px; padding: 12px 14px; background: var(--primary-wash, #ecfeff); border: 1px solid var(--primary); border-radius: 10px; }
+.kakeibo-intro-icon { font-size: 28px; line-height: 1; }
+.kakeibo-intro-body { flex: 1; min-width: 0; }
+.kakeibo-intro-title { margin: 0; font-weight: bold; font-size: 15px; color: var(--primary); }
+.kakeibo-intro-text { margin: 4px 0 0; font-size: 13px; color: var(--text-main); }
+.kakeibo-intro-btn { white-space: nowrap; text-decoration: none; }
+/* 狭い画面では、ボタンを文の下に回す */
+@media (max-width: 600px) {
+    .kakeibo-intro-card { flex-wrap: wrap; }
+    .kakeibo-intro-icon { display: none; }
+    .kakeibo-intro-btn { width: 100%; text-align: center; }
+}
+.kakeibo-living-hint { display: inline-block; margin: 0 0 8px; padding: 4px 10px; background: #fff7ed; border: 1px solid #fdba74; border-radius: 6px; font-size: 13px; }
+.kakeibo-living-hint[hidden] { display: none; }
 @media (max-width: 600px) {
     .kakeibo-actual-table th { display: block; border-top: 1px solid var(--border); }
     .kakeibo-actual-table td { display: block; border-top: 0; }
