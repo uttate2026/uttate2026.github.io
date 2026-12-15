@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>資産リバランスシミュレーター</title>
-    <link rel="stylesheet" href="style.82f87f7ebb.css">
+    <link rel="stylesheet" href="style.b3f904cae6.css">
     <!-- 待っている間の表示(回る輪+文字)の見た目は4アプリで共通(docs/shared/decisions/0017)。起動時の表示より先に読む -->
     <link rel="stylesheet" href="shared/busy-indicator.6fbf9e1ca8.css">
     <!-- uttate.comに埋め込まれているとき(iframeの外にページの見出しがある)は、中のタイトルを出さない(MEMO.md 2026/9/30コメント1-(12))。
@@ -351,9 +351,9 @@
                          (空欄なら枠を考えずに計算する)。年をまたぐと戻るため、口座の性質ではなく計算の条件としてここに置く -->
                     <div id="nisa_remaining_container" class="policy-amount-container" style="display: none;">
                         <label for="nisa_remaining_input">今年NISAで買える残りの額(任意):</label>
-                        <input type="text" id="nisa_remaining_input" class="policy-amount-input" value="" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="空欄なら枠を考えない">
+                        <input type="text" id="nisa_remaining_input" class="policy-amount-input" value="" inputmode="numeric" autocomplete="off" spellcheck="false">
                         <span class="unit">円</span>
-                        <button type="button" class="help-btn help-btn-hint" data-help="hint" aria-label="入力のヒント" aria-expanded="false" tabindex="-1"></button><template class="help-content"><p>NISAで買えるのは、1年に<span data-help-value="NISA_LIMITS.annual" data-format="yen"></span>(つみたて投資枠<span data-help-value="NISA_LIMITS.tsumitate" data-format="yen"></span>と成長投資枠<span data-help-value="NISA_LIMITS.growth" data-format="yen"></span>)まで、生涯で<span data-help-value="NISA_LIMITS.lifetime" data-format="yen"></span>(買った値段の合計)までです。次の2つのうち、小さいほうを入れてください。</p><ul><li>年間の残り: <span data-help-value="NISA_LIMITS.annual" data-format="yen"></span>から、今年もう買った額を引いた額</li><li>生涯の残り: <span data-help-value="NISA_LIMITS.lifetime" data-format="yen"></span>から、今持っている分の買った値段の合計を引いた額</li></ul><p>今年売った分の枠は来年に戻るため、今年の残りの額には足しません。つみたて投資枠で買えないファンドは、成長投資枠(<span data-help-value="NISA_LIMITS.growth" data-format="yen"></span>)までです。</p><p>買う額の合計がこの額を超えると、売買をすべて同じ割合で小さくして、この額に収めます。残りは来年、枠が戻ってから計算し直してください。</p></template>
+                        <button type="button" class="help-btn help-btn-hint" data-help="hint" aria-label="入力のヒント" aria-expanded="false" tabindex="-1"></button><template class="help-content"><p>NISAで買えるのは、1年に<span data-help-value="NISA_LIMITS.annual" data-format="yen"></span>(つみたて投資枠<span data-help-value="NISA_LIMITS.tsumitate" data-format="yen"></span>と成長投資枠<span data-help-value="NISA_LIMITS.growth" data-format="yen"></span>)まで、生涯で<span data-help-value="NISA_LIMITS.lifetime" data-format="yen"></span>(買った値段の合計)までです。次の2つのうち、小さいほうを入れてください。</p><ul><li>年間の残り: <span data-help-value="NISA_LIMITS.annual" data-format="yen"></span>から、今年もう買った額を引いた額</li><li>生涯の残り: <span data-help-value="NISA_LIMITS.lifetime" data-format="yen"></span>から、今持っている分の買った値段の合計を引いた額</li></ul><p>今年売った分の枠は来年に戻るため、今年の残りの額には足しません。つみたて投資枠で買えないファンドは、成長投資枠(<span data-help-value="NISA_LIMITS.growth" data-format="yen"></span>)までです。</p><p>買う額の合計がこの額を超えると、売買をすべて同じ割合で小さくして、この額に収めます。残りは来年、枠が戻ってから計算し直してください。</p><p>空欄なら、枠を考えずに計算します。</p></template>
                     </div>
 
                     <div id="withdrawal_amount_container" class="policy-amount-container" style="display: none;">
@@ -600,7 +600,7 @@
     <script src="shared/help-popover.9cbc5148a5.js"></script>
     <script src="vendor/chart.a99aa4a5ff.js"></script>
     <script src="shared/busy-indicator.688f03bda4.js"></script>
-    <script src="ui.0c4c2ad3d2.js"></script>
+    <script src="ui.f00afc56bd.js"></script>
     <script>
         CarryOver.init();
         CarryOver.moveFromOldEmbed();

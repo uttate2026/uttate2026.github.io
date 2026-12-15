@@ -374,13 +374,11 @@ html.auth-skip #auth_overlay {
     border-bottom-color: var(--bg-main);
 }
 
-/* 口座プロパティ・履歴参照・履歴保存は、いずれも口座タブに付随するツール的な機能として
-   同じ段に並べる(頻度の低い口座プロパティの変更操作はさらにその下へ畳む)。
-   段の中は、適用スコープの違い(口座全体 / 現在表示中の時点のみ)が伝わるよう、
-   区切り線を挟んで2グループに分けて配置する(MEMO.md 8/27コメント5)。 */
-.account-toolbar.is-dashboard .history-select-group,
-.account-toolbar.is-dashboard #toolbar_action_history,
-.account-toolbar.is-dashboard #btn_toggle_account_properties {
+/* 口座の行(ADR 0016)。左から口座の種類・口座名の変更、続けて過去の履歴・分析、右端にバックアップ。口座名の変更と過去の履歴は、
+   押すと下に1行開く切り替えのボタンで、開けるのはどちらか1つ(押している方を塗る)。全口座合算ダッシュボードでは、口座ごとの
+   操作(種類・口座名・履歴)を出さない(MEMO.md 2026/11/7コメント1-(1)) */
+.account-toolbar.is-dashboard .toolbar-group,
+.account-toolbar.is-dashboard #btn_toggle_history {
     display: none !important;
 }
 
@@ -388,7 +386,7 @@ html.auth-skip #auth_overlay {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 16px;
+    gap: 10px;
     margin-top: 8px;
     padding-top: 8px;
     border-top: 1px dashed var(--border);
@@ -398,11 +396,137 @@ html.auth-skip #auth_overlay {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 16px;
+    gap: 10px;
 }
 
-.toolbar-group-end {
+.toolbar-ops {
+    display: contents;
+}
+
+.toolbar-end {
     margin-left: auto;
+}
+
+.account-type-field {
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+#account_type_select {
+    font-size: 15px;
+    font-weight: bold;
+    padding: 5px 30px 5px 10px;
+    border: 2px solid var(--primary);
+    border-radius: 8px;
+    color: var(--primary);
+    background-color: var(--bg-card);
+    background-position: right 8px center;
+}
+
+.toolbar-toggle[aria-pressed="true"] {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+}
+
+/* 開いた行は、押したボタンと同じ色の枠で囲み、つながって見せる */
+.toolbar-panel {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    background: var(--primary-wash);
+    border: 1.5px solid var(--primary);
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.toolbar-panel[hidden] {
+    display: none;
+}
+
+/* 選んだ履歴の操作(編集・削除)が出ても行の高さが変わらないよう、ボタンと同じ高さにする */
+#account_history_select,
+#history_panel .button-row > button {
+    box-sizing: border-box;
+    height: 38px;
+}
+
+#history_panel .button-row {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#history_panel .btn-delete {
+    padding: 0 14px;
+    border-radius: 8px;
+    background: var(--bg-card);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+#account_history_select {
+    padding: 0 28px 0 8px;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    font-size: 14px;
+    max-width: 100%;
+}
+
+@media (max-width: 600px) {
+    .toolbar-ops {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        width: 100%;
+    }
+    .toolbar-ops .btn {
+        width: 100%;
+        margin: 0;
+        padding: 8px 2px;
+        justify-content: center;
+        text-align: center;
+        font-size: 13px;
+        white-space: nowrap;
+        letter-spacing: -0.3px;
+    }
+    .toolbar-end {
+        margin-left: 0;
+    }
+    .toolbar-label-long {
+        display: none;
+    }
+    #account_history_select {
+        flex: 1 1 100%;
+    }
+    /* 1行目: 種類と口座名の変更を1行に収める(種類の欄を縮める) */
+    .toolbar-group {
+        flex-wrap: nowrap;
+        width: 100%;
+        gap: 8px;
+    }
+    .account-type-field {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+    #account_type_select {
+        flex: 1 1 auto;
+        min-width: 0;
+        width: 100%;
+    }
+    #btn_toggle_account_properties {
+        white-space: nowrap;
+        padding: 8px 10px;
+    }
 }
 
 .toolbar-divider {
@@ -436,7 +560,7 @@ html.auth-skip #auth_overlay {
 /* 口座名は現在のタブ表示で常に見えているため、変更操作自体は使用頻度が低い。
    普段は畳んでおき、「🏷️ 口座プロパティ」で開く(今後の属性追加の受け皿)。 */
 .account-properties-panel {
-    margin-top: 8px;
+    margin-top: 0;
 }
 
 .account-name-group {
@@ -454,12 +578,6 @@ html.auth-skip #auth_overlay {
     min-width: 160px;
 }
 
-.history-select-group {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 13px;
-}
 
 /* 方針・取り崩し */
 /* 選択肢と金額欄を横並びにし、画面が狭い場合は自然に折り返す(画面設計0-1節と同じ
@@ -1537,6 +1655,7 @@ th:has(> .asset-name-short.expanded) {
 .result-filter-fields[hidden] { display: none; }
 .result-filter input[type="text"] { width: 6em; text-align: right; padding: 4px 6px; }
 .result-filter select { width: auto; min-width: 8.5em; padding: 4px 6px; }
+.result-filter select.result-filter-splits { min-width: 4em; }
 .result-filter-note { margin: 6px 0; font-size: 13px; color: var(--text-secondary); }
 .result-none-row td { color: var(--text-secondary); font-size: 14px; }
 .result-hidden-note { margin-left: 6px; font-size: 12px; color: var(--text-secondary); }
@@ -1587,3 +1706,142 @@ th:has(> .asset-name-short.expanded) {
 .modal-card-scroll > .modal-close { position: absolute; top: 12px; right: 12px; margin: 0; float: none; }
 .modal-card-scroll > .section-title, .modal-card-scroll > .modal-title { padding-right: 40px; }
 .modal-card-scroll > .modal-scroll-body { flex: 0 1 auto; min-height: 0; overflow-y: auto; }
+
+/* uttate.comに埋め込んでいるときは、下の余白を詰める(iframeのすぐ外にページが続くため)。iframeは中身の高さに合わせるため、
+   中のスクロールバーは出さない(高さの端数でスクロールしないバーが出ることがあった。shared ADR 0027) */
+html.is-embedded, html.is-embedded body { overflow-y: hidden; }
+.is-embedded .app-container { padding-bottom: 8px; }
+
+/* 保存データの使用量(docs/shared/decisions/0028)。バックアップのメニュー・ダイアログの中で開く */
+.storage-usage { margin: 6px 0; font-size: 13px; }
+.storage-usage > summary { cursor: pointer; color: var(--primary); padding: 4px 0; }
+.storage-usage-note { margin: 4px 0; font-size: 12px; color: var(--text-muted, #64748b); }
+.storage-usage-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.storage-usage-table td { padding: 2px 4px; border-bottom: 1px solid var(--border, #e2e8f0); }
+.storage-usage-num { text-align: right; white-space: nowrap; }
+.storage-usage-warn { margin: 6px 0 0; font-size: 12px; color: #b91c1c; }
+
+/* NISAの枠(ADR 0016)。枠に収めるため売買を小さくしたときの注意と、口座の種類・残りの額の案内 */
+.nisa-limit-note {
+    background: #fff7ed;
+    border: 1px solid #fdba74;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 8px 0 12px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.nisa-hint {
+    margin: 8px 0 12px;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+/* 補足のアイコンとポップアップ(MEMO.md 2026/10/15コメント2-(1)、lifeplan ADR 0056、src/shared/help-popover.js)。
+   「解説」(i)は落ち着いた色、「入力のヒント」(?)は緑で見分ける。押しやすいよう見た目より広く押せる */
+.help-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    margin: 0 0 0 4px;
+    padding: 0;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+    background: var(--bg-card);
+    font: bold 12px/1 Georgia, "Times New Roman", serif;
+    vertical-align: text-bottom;
+    cursor: pointer;
+    position: relative;
+}
+.help-btn::after {
+    content: "";
+    position: absolute;
+    inset: -8px;
+}
+.help-btn-info {
+    color: var(--primary);
+    font-style: italic;
+}
+.help-btn-hint {
+    color: var(--success);
+    font-family: inherit;
+}
+.help-btn-info::before {
+    content: "i";
+}
+.help-btn-hint::before {
+    content: "?";
+}
+.help-btn[aria-expanded="true"] {
+    color: var(--bg-card);
+    background: var(--primary);
+    border-color: var(--primary);
+}
+.help-btn-hint[aria-expanded="true"] {
+    background: var(--success);
+    border-color: var(--success);
+}
+.help-popover {
+    position: absolute;
+    /* ダイアログ(z-index 9998)の中のアイコンからも前面に出す */
+    z-index: 10000;
+    width: max-content;
+    max-width: min(380px, calc(100vw - 16px));
+    background: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    border-top: 3px solid var(--primary);
+    border-radius: 8px;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.18);
+    padding: 8px 12px 10px;
+    font-size: 13px;
+    font-weight: normal;
+    line-height: 1.6;
+    color: var(--text-main);
+    text-align: left;
+}
+.help-popover[data-kind="hint"] {
+    border-top-color: var(--success);
+}
+.help-popover-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+.help-popover-title {
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--primary);
+}
+.help-popover[data-kind="hint"] .help-popover-title {
+    color: var(--success);
+}
+.help-popover-close {
+    border: none;
+    background: none;
+    font-size: 18px;
+    line-height: 1;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 0 2px;
+}
+.help-popover-body p,
+.help-popover-body ul {
+    margin: 0 0 6px;
+}
+.help-popover-body ul {
+    padding-left: 18px;
+}
+.help-popover-body > :last-child {
+    margin-bottom: 0;
+}
+/* 見出し(.section-title-sub等)の横に置くアイコンは、見出しの文字の大きさに合わせない */
+.section-title-sub .help-btn,
+.section-title .help-btn,
+summary .help-btn,
+th .help-btn {
+    font-size: 12px;
