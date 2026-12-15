@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>資産リバランスシミュレーター</title>
-    <link rel="stylesheet" href="style.1ee5a3a83a.css">
+    <link rel="stylesheet" href="style.82f87f7ebb.css">
     <!-- 待っている間の表示(回る輪+文字)の見た目は4アプリで共通(docs/shared/decisions/0017)。起動時の表示より先に読む -->
     <link rel="stylesheet" href="shared/busy-indicator.6fbf9e1ca8.css">
     <!-- uttate.comに埋め込まれているとき(iframeの外にページの見出しがある)は、中のタイトルを出さない(MEMO.md 2026/9/30コメント1-(12))。
@@ -161,29 +161,40 @@
         <!-- タブが切り替える範囲(機能のボタンの行から下)を、選んでいるタブと地続きの枠で囲む(kakeiboと同じ見せ方、docs/shared/decisions/0023) -->
         <div class="tab-panel" id="tab_panel">
 
-            <!-- ツールバー: 左は表示中の口座(全口座合算ダッシュボードでは全口座)に対する操作、右は保存データ全体に対する操作
-                 (MEMO.md 2026/9/30コメント2-(3)。履歴の保存は資産項目のカードの下に移した、コメント2-(2)) -->
+            <!-- ツールバー: 口座の種類(最も大事な口座の性質のため左端)・口座名の変更・過去の履歴は、表示中の口座に対する操作。分析・
+                 バックアップは右に寄せる(ADR 0016)。口座名の変更と過去の履歴は、押すと下に1行開く切り替えのボタンで、開けるのはいつも
+                 どちらか1つ(押している方を塗って示す)。スマホでは1行目に種類と口座名、2行目に履歴・分析・バックアップを同じ幅で並べる -->
             <div class="account-toolbar">
                 <div class="toolbar-group">
-                    <div class="history-select-group">
-                        <label for="account_history_select">📁 この口座の過去履歴:</label>
-                        <select id="account_history_select">
-                            <option value="latest">最新の入力状態(自動保持)</option>
+                    <label class="account-type-field">種類:
+                        <select id="account_type_select">
+                            <option value="">指定しない</option>
+                            <option value="nisa">NISA</option>
+                            <option value="ideco">iDeCo</option>
+                            <option value="corporateDc">企業型DC</option>
+                            <option value="brokerage">特定口座・一般口座</option>
+                            <option value="cash">銀行・預金</option>
                         </select>
-                    </div>
-                    <!-- 選んだ過去の履歴に対する操作は、選択欄のすぐ隣に出す(MEMO.md 2026/10/1コメント1-(5)。一時期カードの下に
-                         置いていたところ、履歴を選ぶ場所から離れていて見つけられなかった) -->
-                    <div id="toolbar_action_history" class="button-row" style="display: none;">
-                        <button type="button" id="btn_toggle_history_edit" class="btn btn-secondary" title="この履歴を編集">✏️ 編集</button>
-                        <button type="button" id="btn_delete_snapshot" class="btn-delete" title="この履歴を削除">🗑️ 削除</button>
-                    </div>
-                    <button type="button" id="btn_open_analysis" class="btn btn-secondary">📈 分析</button>
-                    <!-- 開くパネルの中身は口座名だけのため、lifeplanの「🏷️ プラン名を変更」と同じく何をするかで呼ぶ(MEMO.md 2026/10/2コメント1-(11)) -->
-                    <button type="button" id="btn_toggle_account_properties" class="btn btn-link">🏷️ 口座名を変更</button>
+                    </label>
+                    <button type="button" id="btn_toggle_account_properties" class="btn btn-secondary toolbar-toggle" aria-pressed="false" aria-controls="account_properties_panel">🏷️ 口座名を変更</button>
                 </div>
-                <!-- 保存データ全体に対する操作は右端に寄せる(MEMO.md 2026/10/1コメント1-(6)) -->
-                <div class="toolbar-group toolbar-group-end">
-                    <button type="button" id="btn_open_backup" class="btn btn-secondary">📦 バックアップ</button>
+                <div class="toolbar-ops">
+                    <button type="button" id="btn_toggle_history" class="btn btn-secondary toolbar-toggle" aria-pressed="false" aria-controls="history_panel">📁 <span class="toolbar-label-long">過去の</span>履歴(<span id="history_count">0</span>)</button>
+                    <button type="button" id="btn_open_analysis" class="btn btn-secondary">📈 分析</button>
+                    <!-- 保存データ全体に対する操作は右端に寄せる(MEMO.md 2026/10/1コメント1-(6)) -->
+                    <button type="button" id="btn_open_backup" class="btn btn-secondary toolbar-end">📦 バックアップ</button>
+                </div>
+            </div>
+            <!-- 過去の履歴の行。履歴を見ている間は閉じない(最新に戻ると閉じる)。選んだ履歴に対する操作は選択欄のすぐ隣に出す
+                 (MEMO.md 2026/10/1コメント1-(5)) -->
+            <div id="history_panel" class="toolbar-panel" hidden>
+                <select id="account_history_select" aria-label="過去の履歴">
+                    <option value="latest">最新の入力状態(自動保持)</option>
+                </select>
+                <div id="toolbar_action_history" class="button-row" style="display: none;">
+                    <button type="button" id="btn_toggle_history_edit" class="btn btn-secondary" title="この履歴を編集">✏️ 編集</button>
+                    <button type="button" id="btn_delete_snapshot" class="btn-delete" title="この履歴を削除">🗑️ 削除</button>
+                    <button type="button" id="btn_history_back_latest" class="btn btn-link">最新の入力状態に戻る</button>
                 </div>
             </div>
             <div id="delete_snapshot_confirm" class="delete-confirm-banner" style="display: none;">
@@ -194,7 +205,7 @@
                 </div>
             </div>
 
-            <div id="account_properties_panel" class="account-properties-panel" style="display: none;">
+            <div id="account_properties_panel" class="account-properties-panel toolbar-panel" style="display: none;">
                 <div class="account-name-group">
                     <label for="account_name_input">口座名:</label>
                     <input type="text" id="account_name_input">
@@ -334,6 +345,15 @@
                         <label for="additional_investment_amount">追加投資額(任意):</label>
                         <input type="text" id="additional_investment_amount" class="policy-amount-input" value="0" inputmode="numeric" autocomplete="off" spellcheck="false">
                         <span class="unit">円</span>
+                    </div>
+
+                    <!-- 今年NISAで買える残りの額(ADR 0016)。口座の種類がNISAで、方針が「通常」「ノーセル」のときだけ出す。入れなくてもよい
+                         (空欄なら枠を考えずに計算する)。年をまたぐと戻るため、口座の性質ではなく計算の条件としてここに置く -->
+                    <div id="nisa_remaining_container" class="policy-amount-container" style="display: none;">
+                        <label for="nisa_remaining_input">今年NISAで買える残りの額(任意):</label>
+                        <input type="text" id="nisa_remaining_input" class="policy-amount-input" value="" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="空欄なら枠を考えない">
+                        <span class="unit">円</span>
+                        <button type="button" class="help-btn help-btn-hint" data-help="hint" aria-label="入力のヒント" aria-expanded="false" tabindex="-1"></button><template class="help-content"><p>NISAで買えるのは、1年に<span data-help-value="NISA_LIMITS.annual" data-format="yen"></span>(つみたて投資枠<span data-help-value="NISA_LIMITS.tsumitate" data-format="yen"></span>と成長投資枠<span data-help-value="NISA_LIMITS.growth" data-format="yen"></span>)まで、生涯で<span data-help-value="NISA_LIMITS.lifetime" data-format="yen"></span>(買った値段の合計)までです。次の2つのうち、小さいほうを入れてください。</p><ul><li>年間の残り: <span data-help-value="NISA_LIMITS.annual" data-format="yen"></span>から、今年もう買った額を引いた額</li><li>生涯の残り: <span data-help-value="NISA_LIMITS.lifetime" data-format="yen"></span>から、今持っている分の買った値段の合計を引いた額</li></ul><p>今年売った分の枠は来年に戻るため、今年の残りの額には足しません。つみたて投資枠で買えないファンドは、成長投資枠(<span data-help-value="NISA_LIMITS.growth" data-format="yen"></span>)までです。</p><p>買う額の合計がこの額を超えると、売買をすべて同じ割合で小さくして、この額に収めます。残りは来年、枠が戻ってから計算し直してください。</p></template>
                     </div>
 
                     <div id="withdrawal_amount_container" class="policy-amount-container" style="display: none;">
@@ -558,9 +578,9 @@
         <span class="busy-spinner" aria-hidden="true"></span><span id="app_loading_text">読み込んでいます…</span>
     </div>
 
-    <script src="storage.0966f9d197.js"></script>
-    <script src="model.1827c0b593.js"></script>
-    <script src="solver.38a3afe620.js"></script>
+    <script src="storage.be5a498a6a.js"></script>
+    <script src="model.31ecf2362a.js"></script>
+    <script src="solver.7a438fb1df.js"></script>
     <script src="ocr.c5c248784d.js"></script>
     <script src="auth.e9c7bdce47.js"></script>
     <script src="consent.14893ce4ef.js"></script>
@@ -568,18 +588,19 @@
     <script src="shared/analytics.294f5adc23.js" data-app="rebalance"></script>
     <script src="resize-notifier.09cea0d507.js"></script>
     <!-- ホーム画面に追加するときのデータの移し替え(docs/shared/decisions/0020)。アプリが最初の保存をする前に取り込むかを決めるため、先に読む -->
-    <script src="shared/plan-share-link.98811ba71a.js"></script>
+    <script src="shared/plan-share-link.d18663bc8d.js"></script>
     <script src="shared/carry-over.919e076b9c.js"></script>
     <script src="shared/embed-overlay.4b57b7a779.js"></script>
-    <script src="shared/numeric-input-select.32ed46e392.js"></script>
+    <script src="shared/numeric-input-select.b91dcfe8f0.js"></script>
     <!-- ダイアログの入力欄でEnterを押すと色の付いたボタンを押す(docs/shared/decisions/0025) -->
     <script src="shared/dialog-enter.7fd908e8f6.js"></script>
     <!-- 保存データの使用量(docs/shared/decisions/0028) -->
-    <script src="shared/storage-usage.1bc2b87116.js"></script>
-    <script src="shared/tab-overflow.7c19184bd1.js"></script>
-    <script src="vendor/chart.5a8a0a369c.js"></script>
+    <script src="shared/storage-usage.2fbfd2ed5e.js"></script>
+    <script src="shared/tab-overflow.f55580218c.js"></script>
+    <script src="shared/help-popover.9cbc5148a5.js"></script>
+    <script src="vendor/chart.a99aa4a5ff.js"></script>
     <script src="shared/busy-indicator.688f03bda4.js"></script>
-    <script src="ui.e2ca14d7e4.js"></script>
+    <script src="ui.0c4c2ad3d2.js"></script>
     <script>
         CarryOver.init();
         CarryOver.moveFromOldEmbed();
