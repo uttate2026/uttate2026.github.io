@@ -3176,6 +3176,24 @@ th .help-btn {
     font-size: 14px;
     line-height: 1.6;
 }
+/* 年齢で株式の割合を変えた効果のグラフ(lifeplan ADR 0113「2026-12-18改訂」) */
+.stock-ratio-effect-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+}
+.stock-ratio-effect-controls select {
+    width: auto;
+    max-width: 100%;
+    padding-top: 4px;
+    padding-bottom: 4px;
+}
+.stock-ratio-effect-chart {
+    position: relative;
+    height: 180px;
+    margin: 6px 0;
+}
 .ideco-impact-sub {
     color: var(--text-secondary);
     font-size: 13px;
