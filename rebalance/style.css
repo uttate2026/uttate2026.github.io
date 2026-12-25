@@ -861,6 +861,12 @@ input[type="text"]:disabled, input[type="number"]:disabled, select:disabled {
     margin: 0 0 16px;
 }
 
+/* 抽出の失敗: LLMサーバーからの理由(英語の長い文のことが多い)を2行目に出す */
+#ocr_extract_error {
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
 /* 計算結果 */
 .result-placeholder {
     color: var(--text-secondary);
