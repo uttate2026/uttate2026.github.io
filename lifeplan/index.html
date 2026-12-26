@@ -883,6 +883,19 @@
         </div>
     </div>
 
+    <!-- プランを追加(lifeplan ADR 0115): 複製・新しく作る・人を分けて作る・つないだ世帯と一緒にして作る。中身はui-person-form.jsが描く -->
+    <div id="plan_add_modal" class="modal-overlay" style="display: none;">
+        <div class="card modal-card">
+            <button type="button" id="btn_plan_add_modal_close" class="modal-close" aria-label="閉じる">×</button>
+            <div class="section-title">プランを追加</div>
+            <div id="plan_add_body"></div>
+            <div class="button-row modal-actions">
+                <button type="button" id="btn_plan_add_cancel" class="btn btn-link">キャンセル</button>
+                <button type="button" id="btn_plan_add_confirm" class="btn btn-primary">追加する</button>
+            </div>
+        </div>
+    </div>
+
     <!-- rebalanceの口座の取り込み・対応づけ(ADR 0039) -->
     <!-- ideco・ねんきんプランナーからの引き継ぎ(入力のあるときだけ出す。初めて使うときは今のプランにそのまま反映する、
          MEMO.md 2026/10/1コメント1-(8)) -->
@@ -1016,7 +1029,7 @@
     <script src="storage.96888675e3.js"></script>
     <script src="constants.b7edaa9df8.js"></script>
     <script src="shared/pattern-builders.69e8d86930.js"></script>
-    <script src="shared/calculator.e47a7cdfd4.js"></script>
+    <script src="shared/calculator.c61ea3e089.js"></script>
     <!-- 生涯合計の集計(全プラン比較・各ウィザード・ideco-bridge.js等が使う、docs/shared/decisions/0007参照) -->
     <script src="shared/lifetime-totals.0782b3a0f7.js"></script>
     <!-- ideco→lifeplanへのデータ引き継ぎ(model.jsのcheckIdecoHandoff/importHandoffPatternが
@@ -1037,7 +1050,7 @@
     <script src="shared/kenpo-bridge.7d737454fb.js"></script>
     <script src="shared/chart-age-cursor.c469c782db.js"></script>
     <script src="shared/age-stepper.4675826299.js"></script>
-    <script src="shared/parameter-catalog.e1841dc7ef.js"></script>
+    <script src="shared/parameter-catalog.42b90c114e.js"></script>
     <script src="shared/revisit.434ba99c64.js"></script>
     <script src="shared/rebalance-reader.2b61e63780.js"></script>
     <script src="shared/kakeibo-reader.01c3ecbfa5.js"></script>
@@ -1053,7 +1066,7 @@
     <!-- ホーム画面に追加するときのデータの移し替え(docs/shared/decisions/0020)。アプリが最初の保存をする前に取り込むかを決めるため、先に読む -->
     <script src="shared/carry-over.5fd1417a13.js"></script>
     <script src="vendor/qrcode.93ed503b40.js"></script>
-    <script src="model.f2ee297952.js"></script>
+    <script src="model.2359f76b8f.js"></script>
     <script src="auth.cc293ef58f.js"></script>
     <script src="consent.8e68c64ec9.js"></script>
     <!-- 利用状況の計測(GA4、docs/shared/decisions/0019)。同意の後にタグを読み込む -->
@@ -1063,14 +1076,14 @@
     <script src="shared/busy-indicator.04b69a90fa.js"></script>
     <script src="ui-helpers.ca1aec15cd.js"></script>
     <script src="ui-records.ecb772e4d1.js"></script>
-    <script src="ui-person-form.c1e0170cdc.js"></script>
+    <script src="ui-person-form.9cb61f88e4.js"></script>
     <script src="ui-asset-expense-form.4e021329e8.js"></script>
     <script src="ui-results.75082f36a2.js"></script>
     <script src="ui-inheritance.41e0f21620.js"></script>
     <script src="ui-compare.335657d5ba.js"></script>
     <script src="ui-revisit.1ab188b5eb.js"></script>
     <script src="ui-documents.82c628fabe.js"></script>
-    <script src="ui.b1ecb27ec6.js"></script>
+    <script src="ui.d8d316103f.js"></script>
     <script>
         CarryOver.init();
         CarryOver.moveFromOldEmbed();
