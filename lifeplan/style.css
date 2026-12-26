@@ -3637,3 +3637,12 @@ html.is-embedded, html.is-embedded body { overflow-y: hidden; }
 .linked-household-table th { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border-strong); font-size: 13px; color: var(--text-secondary); white-space: nowrap; }
 .linked-household-table td { padding: 6px 8px; border-bottom: 1px solid var(--border); white-space: nowrap; }
 .linked-household-table select { width: auto; }
+
+/* 試算専用のプラン(lifeplan ADR 0116)。プランの枠を黄色の点線にし、札と説明を出す。スマホは札を出さない(ドロップダウンが狭くなるため) */
+.plan-bar.is-trial { border: 2px dashed #f59e0b; background: #fffbeb; }
+.plan-trial-badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 999px; background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; font-size: 13px; font-weight: bold; white-space: nowrap; }
+.plan-trial-note { flex-basis: 100%; margin: 6px 0 0; font-size: 13px; color: #92400e; }
+.plan-trial-note[hidden] { display: none; }
+@media (max-width: 600px) {
+    .plan-trial-badge { display: none; }
+}

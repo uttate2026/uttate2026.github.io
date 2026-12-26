@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ライフプランシミュレーター</title>
-    <link rel="stylesheet" href="style.2abfa607e6.css">
+    <link rel="stylesheet" href="style.0308725686.css">
     <!-- 待っている間の表示(回る輪+文字)の見た目は4アプリで共通(docs/shared/decisions/0017)。起動時の表示より先に読む -->
     <link rel="stylesheet" href="shared/busy-indicator.6fbf9e1ca8.css">
     <!-- uttate.comに埋め込まれているとき(iframeの外にページの見出しがある)は、中のタイトルを出さない(MEMO.md 2026/9/30コメント1-(12))。
@@ -83,6 +83,8 @@
                 <button type="button" id="btn_share_link_toolbar" class="btn btn-link" data-track="create_share_link" hidden>🔗 URLに書き出す</button>
                 <span id="plan_delete_slot"></span>
             </div>
+            <!-- 試算専用のプラン(lifeplan ADR 0116)を開いているときだけ出す -->
+            <p class="plan-trial-note" id="plan_trial_note" hidden>試算専用のプランです。残高はこのプランで入れ、実績(残高の記録)には残しません。別の世帯や、世帯を分けた・同居した場合を比べるためのプランです。</p>
         </div>
         <div class="plan-panel" id="tab_panel">
             <div id="pattern_properties_panel" class="account-properties-panel" style="display: none;">
@@ -1050,7 +1052,7 @@
     <script src="shared/kenpo-bridge.7d737454fb.js"></script>
     <script src="shared/chart-age-cursor.c469c782db.js"></script>
     <script src="shared/age-stepper.4675826299.js"></script>
-    <script src="shared/parameter-catalog.42b90c114e.js"></script>
+    <script src="shared/parameter-catalog.173ca4c22c.js"></script>
     <script src="shared/revisit.434ba99c64.js"></script>
     <script src="shared/rebalance-reader.2b61e63780.js"></script>
     <script src="shared/kakeibo-reader.01c3ecbfa5.js"></script>
@@ -1066,7 +1068,7 @@
     <!-- ホーム画面に追加するときのデータの移し替え(docs/shared/decisions/0020)。アプリが最初の保存をする前に取り込むかを決めるため、先に読む -->
     <script src="shared/carry-over.5fd1417a13.js"></script>
     <script src="vendor/qrcode.93ed503b40.js"></script>
-    <script src="model.2359f76b8f.js"></script>
+    <script src="model.1ec22e1825.js"></script>
     <script src="auth.cc293ef58f.js"></script>
     <script src="consent.8e68c64ec9.js"></script>
     <!-- 利用状況の計測(GA4、docs/shared/decisions/0019)。同意の後にタグを読み込む -->
@@ -1076,14 +1078,14 @@
     <script src="shared/busy-indicator.04b69a90fa.js"></script>
     <script src="ui-helpers.ca1aec15cd.js"></script>
     <script src="ui-records.ecb772e4d1.js"></script>
-    <script src="ui-person-form.9cb61f88e4.js"></script>
+    <script src="ui-person-form.11c1b16ba0.js"></script>
     <script src="ui-asset-expense-form.4e021329e8.js"></script>
     <script src="ui-results.75082f36a2.js"></script>
     <script src="ui-inheritance.41e0f21620.js"></script>
-    <script src="ui-compare.335657d5ba.js"></script>
+    <script src="ui-compare.9a44938dca.js"></script>
     <script src="ui-revisit.1ab188b5eb.js"></script>
     <script src="ui-documents.82c628fabe.js"></script>
-    <script src="ui.d8d316103f.js"></script>
+    <script src="ui.ef4ad3853e.js"></script>
     <script>
         CarryOver.init();
         CarryOver.moveFromOldEmbed();
