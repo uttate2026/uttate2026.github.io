@@ -1315,6 +1315,17 @@ html.is-embedded, html.is-embedded body { overflow-y: hidden; }
     white-space: nowrap;
 }
 
+/* 列の見出しは数字と同じく右寄せにし、数字の上に来るようにする。行の名前と数字は上下の中央にそろえる */
+.setai-table th.setai-col {
+    text-align: right;
+    width: 30%;
+}
+
+.setai-table th,
+.setai-table td {
+    vertical-align: middle;
+}
+
 .setai-sub {
     font-size: 0.85em;
     color: var(--text-sub, #64748b);
@@ -1329,4 +1340,28 @@ html.is-embedded, html.is-embedded body { overflow-y: hidden; }
 .setai-total td {
     font-weight: bold;
     border-top: 2px solid #cbd5e1;
+}
+
+/* スマホの幅では、横にずらさなくても両方の列が見えるよう、セルの中で折り返す */
+@media (max-width: 600px) {
+    .setai-table td {
+        white-space: normal;
+    }
+
+    .setai-table th[scope="row"] {
+        width: 28%;
+    }
+
+    .setai-table th.setai-col {
+        width: 36%;
+    }
+
+    .setai-table {
+        table-layout: fixed;
+    }
+
+    .setai-sub {
+        font-size: 0.8em;
+        white-space: nowrap;
+    }
 }
