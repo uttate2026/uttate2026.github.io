@@ -1,0 +1,27 @@
+{
+  "deploys": [
+    {
+      "deployedAt": "2026-12-27T23:07:51.247Z",
+      "files": [
+        "auth.cfd77754c1.js",
+        "consent.6b32b57d72.js",
+        "model.d901197ab2.js",
+        "resize-notifier.0a5a838dca.js",
+        "shared/busy-indicator.688f03bda4.js",
+        "shared/busy-indicator.6fbf9e1ca8.css",
+        "shared/calculator.c95c3d23eb.js",
+        "shared/embed-overlay.df1d07f602.js",
+        "shared/help-popover.2aeadf6d37.js",
+        "shared/lifeplan-constants.32e4e54a5e.js",
+        "shared/lifeplan-link.a87044082d.js",
+        "shared/numeric-input-select.5deba8c169.js",
+        "shared/pattern-builders.69e8d86930.js",
+        "shared/setai-bridge.9e5b95389a.js",
+        "shared/step-history.83510827ba.js",
+        "storage.fc4ac3bac1.js",
+        "style.2a4886d6ae.css",
+        "ui.dbcf3bad88.js"
+      ]
+    }
+  ]
+}

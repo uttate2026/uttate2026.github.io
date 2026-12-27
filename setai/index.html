@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>世帯分離シミュレーター(試作)</title>
+    <!-- 試作の間は検索に載せない(docs/setai/decisions/0001) -->
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="stylesheet" href="style.2a4886d6ae.css">
+    <!-- 待っている間の表示(回る輪+文字)の見た目は全アプリで共通(docs/shared/decisions/0017)。起動時の表示より先に読む -->
+    <link rel="stylesheet" href="shared/busy-indicator.6fbf9e1ca8.css">
+    <!-- uttate.comに埋め込まれているときは中のタイトルを出さない・認証画面を描画の前から隠す(ねんきんプランナーと同じ) -->
+    <script>
+        try {
+            if (window.self !== window.top) document.documentElement.classList.add('is-embedded');
+        } catch (e) {
+            document.documentElement.classList.add('is-embedded');
+        }
+        try {
+            if (localStorage.getItem('app_auth_hash')
+                || (window.self !== window.top && document.referrer.indexOf('https://uttate.com') === 0)) {
+                document.documentElement.classList.add('auth-skip');
+            }
+        } catch (e) { /* 保存領域が使えないときは今までどおり認証画面を出す */ }
+    </script>
+</head>
+<body>
+
+    <div id="auth_overlay" class="auth-overlay">
+        <div class="card auth-card">
+            <div class="section-title">セキュリティ認証</div>
+            <p class="auth-desc">このツールにアクセスするには、専用のトークン(パスワード)を入力してください。</p>
+            <input type="password" id="token_input" placeholder="パスワードを入力">
+            <p id="auth_error" class="alert-text" style="display: none;">⚠️ パスワードが正しくありません。</p>
+            <button type="button" id="btn_auth" class="btn btn-primary">認証する</button>
+        </div>
+    </div>
+
+    <div id="consent_overlay" class="auth-overlay" style="display: none;">
+        <div class="card auth-card">
+            <div class="section-title">ご利用にあたって</div>
+            <ol class="consent-list">
+                <li>入力した金額や家族の情報は、お使いのブラウザの中にだけ保存し、どこにも送りません。</li>
+                <li>よく使われる機能を知るため、Googleアナリティクスで利用状況を集計しています(入力した値は含みません)。詳しくは<a href="https://uttate.com/page-197/" target="_blank" rel="noopener">プライバシーポリシー</a>をご覧ください。</li>
+                <li>本サービスの試算結果は、税務・社会保険の相談の代替にはなりません。保険料率等の「制度の値」は変更されることがあり、最新の制度と異なる場合があります。自己責任でご利用ください。</li>
+            </ol>
+            <button type="button" id="btn_consent_agree" class="btn btn-primary btn-large">同意して利用を開始する</button>
+        </div>
+    </div>
+
+    <div class="app-container" id="app_container" style="display: none;">
+
+        <!-- 2ページのウィザード((1)家族の情報→(2)比べた結果)。kenpoと同じ構成(試作、priorities.mdのD-20) -->
+        <header class="wizard-header">
+            <div class="site-name-row">
+                <div class="site-name">世帯分離シミュレーター(試作)</div>
+            </div>
+            <div class="wizard-header-top">
+                <button type="button" id="btn_nav_back" class="nav-back-btn" style="display: none;">
+                    <span aria-hidden="true">‹</span> 戻る
+                </button>
+                <h1 id="nav_page_title">ステップ1 家族の情報</h1>
+            </div>
+            <ol class="wizard-steps" id="wizard_steps" aria-hidden="true">
+                <li class="wizard-step wizard-step-active" data-step="1">
+                    <span class="wizard-step-num">1</span><span class="wizard-step-label">家族の情報</span>
+                </li>
+                <li class="wizard-step" data-step="2">
+                    <span class="wizard-step-num">2</span><span class="wizard-step-label">比べた結果</span>
+                </li>
+            </ol>
+        </header>
+
+        <div id="step_loading" class="busy-block" role="status" aria-live="polite" hidden>
+            <span class="busy-spinner" aria-hidden="true"></span><span>計算しています…</span>
+        </div>
+
+        <!-- (1) 家族の情報 -->
+        <div id="page1_input" class="wizard-page">
+            <p class="setai-lead">同居している親と住民票の世帯を分ける(世帯分離)と、親の保険料・医療費や介護の上限・あなたの税金がどう変わるかを比べます。</p>
+
+            <div class="card">
+                <div class="section-title">同居している親</div>
+                <div class="form-field">
+                    <select id="input_parents">
+                        <option value="both">父と母</option>
+                        <option value="father">父だけ</option>
+                        <option value="mother">母だけ</option>
+                    </select>
+                </div>
+                <div class="form-grid form-grid-pair" id="father_fields">
+                    <div class="form-field">
+                        <label for="input_father_age">父の年齢</label>
+                        <select id="input_father_age"></select>
+                    </div>
+                    <div class="form-field">
+                        <label for="input_father_pension">父の年金(年額)<button type="button" class="help-btn help-btn-hint" data-help="hint" aria-label="入力のヒント" aria-expanded="false" tabindex="-1"></button><template class="help-content"><p>年金額改定通知書・源泉徴収票の、税金・保険料が引かれる前の年金の額(老齢基礎年金と老齢厚生年金の合計)です。遺族年金・障害年金は入れません(税金がかからないため)。</p></template></label>
+                        <div class="field-with-unit">
+                            <input type="text" id="input_father_pension" inputmode="numeric" autocomplete="off" spellcheck="false">
+                            <span class="unit">円</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-grid form-grid-pair" id="mother_fields">
+                    <div class="form-field">
+                        <label for="input_mother_age">母の年齢</label>
+                        <select id="input_mother_age"></select>
+                    </div>
+                    <div class="form-field">
+                        <label for="input_mother_pension">母の年金(年額)</label>
+                        <div class="field-with-unit">
+                            <input type="text" id="input_mother_pension" inputmode="numeric" autocomplete="off" spellcheck="false">
+                            <span class="unit">円</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="section-title">あなたの世帯</div>
+                <div class="form-grid form-grid-pair">
+                    <div class="form-field">
+                        <label for="input_head_age">あなたの年齢</label>
+                        <select id="input_head_age"></select>
+                    </div>
+                    <div class="form-field">
+                        <label for="input_head_income">あなたの年収(給与)<button type="button" class="help-btn help-btn-hint" data-help="hint" aria-label="入力のヒント" aria-expanded="false" tabindex="-1"></button><template class="help-content"><p>源泉徴収票の「支払金額」(税金・社会保険料を引く前)です。勤め先の健康保険に入っているものとして計算します。</p></template></label>
+                        <div class="field-with-unit">
+                            <input type="text" id="input_head_income" inputmode="numeric" autocomplete="off" spellcheck="false">
+                            <span class="unit">円</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-field">
+                    <label class="checkbox-label"><input type="checkbox" id="input_has_spouse"> 配偶者がいる</label>
+                </div>
+                <div id="spouse_fields" class="form-grid form-grid-pair" style="display: none;">
+                    <div class="form-field">
+                        <label for="input_spouse_age">配偶者の年齢</label>
+                        <select id="input_spouse_age"></select>
+                    </div>
+                    <div class="form-field">
+                        <label for="input_spouse_income">配偶者の年収(給与)</label>
+                        <div class="field-with-unit">
+                            <input type="text" id="input_spouse_income" inputmode="numeric" autocomplete="off" spellcheck="false">
+                            <span class="unit">円</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-field">
+                    <label class="checkbox-label"><input type="checkbox" id="input_dependent"> 親を税の扶養に入れている(扶養控除)<button type="button" class="help-btn help-btn-hint" data-help="hint" aria-label="入力のヒント" aria-expanded="false" tabindex="-1"></button><template class="help-content"><p>年末調整・確定申告で、親を扶養親族にしているかです。扶養控除は住民票の世帯ではなく生計で決まるため、世帯を分けても、同居して生計が同じなら扶養に入れたままにできます。</p><p>親の所得が基準(合計所得58万円以下、65歳以上は年金だけなら年158万円以下)を超えると、扶養に入れられません。</p></template></label>
+                </div>
+                <div class="form-field">
+                    <label for="input_resident_tax_area_grade">お住まいの級地<button type="button" class="help-btn help-btn-hint" data-help="hint" aria-label="入力のヒント" aria-expanded="false" tabindex="-1"></button><template class="help-content"><p>住民税が非課税になるかの判定に使います。「(市区町村名) 級地」で検索すると分かります。分からなければ3級地のままで構いません。</p></template></label>
+                    <select id="input_resident_tax_area_grade">
+                        <option value="1">1級地(東京23区や多くの政令指定都市など)</option>
+                        <option value="2">2級地(一部の県庁所在市や大都市周辺の市など)</option>
+                        <option value="3">3級地(その他の市区町村、全国の約8割)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="card">
+                <button type="button" id="btn_show_results" class="btn btn-primary btn-large">世帯を分けた場合と比べる</button>
+                <p id="show_results_required_note" class="alert-text" style="display: none;">⚠️ 親の年金か、あなたの年収を入力すると、比べられます。</p>
+            </div>
+        </div>
+
+        <!-- (2) 比べた結果(docs/shared/decisions/0018の「答えを一番上に」) -->
+        <div id="page2_results" class="wizard-page" style="display: none;">
+            <section class="card answer-card" aria-labelledby="page2_answer_label">
+                <div class="answer-body">
+                    <div>
+                        <div class="answer-label" id="page2_answer_label">世帯を分けると</div>
+                        <p class="answer-how" id="page2_answer_how"></p>
+                    </div>
+                    <div class="answer-figure">
+                        <span class="answer-caption" id="page2_answer_caption"></span>
+                        <span class="answer-amount" id="page2_answer_amount"></span>
+                    </div>
+                    <p class="answer-basis" id="page2_answer_basis"></p>
+                </div>
+            </section>
+
+            <div class="card">
+                <div class="section-title">1年目の比べる表</div>
+                <div class="table-responsive">
+                    <table class="summary-table breakdown-table setai-table">
+                        <thead id="compare_head"></thead>
+                        <tbody id="compare_body"></tbody>
+                    </table>
+                </div>
+                <p class="field-note">保険料・税金は、国の標準の値で計算した1年分です(市区町村によって額は違います)。高額療養費は、医療費の自己負担がひと月にこの額を超えると戻る上限です。</p>
+            </div>
+
+            <details class="card conditions" id="care_card">
+                <summary>
+                    <span class="conditions-head"><span class="section-title">介護が始まったら？</span><span class="conditions-now" id="care_now"></span></span>
+                    <span class="conditions-toggle" aria-hidden="true"><span class="when-closed">開く ＋</span><span class="when-open">閉じる −</span></span>
+                </summary>
+                <div class="conditions-body">
+                    <div class="form-grid form-grid-pair">
+                        <div class="form-field" id="care_who_field">
+                            <label for="input_care_who">介護が要る人</label>
+                            <select id="input_care_who"><option value="father">父</option><option value="mother">母</option></select>
+                        </div>
+                        <div class="form-field">
+                            <label for="input_care_level">要介護度</label>
+                            <select id="input_care_level"></select>
+                        </div>
+                        <div class="form-field">
+                            <label for="input_care_place">場所</label>
+                            <select id="input_care_place">
+                                <option value="facility">特養などの介護保険施設</option>
+                                <option value="home">自宅</option>
+                                <option value="privateHome">有料老人ホーム</option>
+                            </select>
+                        </div>
+                        <div class="form-field" id="care_room_field">
+                            <label for="input_care_room">部屋</label>
+                            <select id="input_care_room"><option value="unit">個室(ユニット型)</option><option value="shared">多床室(相部屋)</option></select>
+                        </div>
+                        <div class="form-field">
+                            <label for="input_parent_savings">親の預貯金(夫婦の合計)<button type="button" class="help-btn help-btn-hint" data-help="hint" aria-label="入力のヒント" aria-expanded="false" tabindex="-1"></button><template class="help-content"><p>施設の食費・居住費の軽減(補足給付)は、預貯金が基準(段階により単身500万〜650万円、夫婦はそれに1,000万円を足した額)以下の人だけが受けられます。</p></template></label>
+                            <div class="field-with-unit">
+                                <input type="text" id="input_parent_savings" inputmode="numeric" autocomplete="off" spellcheck="false">
+                                <span class="unit">円</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="summary-table breakdown-table setai-table">
+                            <tbody id="care_body"></tbody>
+                        </table>
+                    </div>
+                    <p class="field-note" id="care_note"></p>
+                </div>
+            </details>
+
+            <div class="card">
+                <div class="section-title">世帯を分ける前に</div>
+                <ul class="kenpo-notes" id="page2_notes"></ul>
+            </div>
+
+            <div class="card lifeplan-cta">
+                <div class="section-title">次に: 一生の資産で比べる</div>
+                <p class="field-note">ライフプランシミュレーターで、同居のプランを作ってから「➕ プランを追加」の「今のプランの人を分けて作る」で分けると、仕送り・相続も入れて一生の資産で比べられます(試作では、引き継ぎはまだありません)。</p>
+                <a href="/lifeplan/" target="_blank" rel="noopener" class="btn btn-primary" data-lifeplan-link>ライフプランシミュレーターを開く</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="app_loading" class="busy-block" role="status" aria-live="polite">
+        <span class="busy-spinner" aria-hidden="true"></span><span id="app_loading_text">読み込んでいます…</span>
+    </div>
+
+    <script src="storage.fc4ac3bac1.js"></script>
+    <script src="model.d901197ab2.js"></script>
+    <script src="auth.cfd77754c1.js"></script>
+    <script src="consent.6b32b57d72.js"></script>
+    <script src="resize-notifier.0a5a838dca.js"></script>
+    <!-- lifeplanエンジンを使う共有モジュール(scripts/sync-shared.jsがsrc/shared/からコピーする。このディレクトリはGit管理対象外) -->
+    <script src="shared/lifeplan-constants.32e4e54a5e.js"></script>
+    <script src="shared/pattern-builders.69e8d86930.js"></script>
+    <script src="shared/calculator.c95c3d23eb.js"></script>
+    <script src="shared/setai-bridge.9e5b95389a.js"></script>
+    <script src="shared/lifeplan-link.a87044082d.js"></script>
+    <script src="shared/embed-overlay.df1d07f602.js"></script>
+    <script src="shared/numeric-input-select.5deba8c169.js"></script>
+    <script src="shared/help-popover.2aeadf6d37.js"></script>
+    <script src="shared/step-history.83510827ba.js"></script>
+    <script src="shared/busy-indicator.688f03bda4.js"></script>
+    <script src="ui.dbcf3bad88.js"></script>
+    <script>
+        window.model = new SetaiModel({ window: window, storage: AppStorage });
+        AppAuth.init();
+        AppConsent.init();
+        ResizeNotifier.init();
+        EmbedOverlay.init();
+        NumericInputSelect.init();
+        HelpPopover.init(document, LifeplanConstants);
+    </script>
+</body>
+</html>
