@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ライフプランシミュレーター</title>
-    <link rel="stylesheet" href="style.0308725686.css">
+    <link rel="stylesheet" href="style.c0838317fd.css">
     <!-- 待っている間の表示(回る輪+文字)の見た目は4アプリで共通(docs/shared/decisions/0017)。起動時の表示より先に読む -->
     <link rel="stylesheet" href="shared/busy-indicator.6fbf9e1ca8.css">
     <!-- uttate.comに埋め込まれているとき(iframeの外にページの見出しがある)は、中のタイトルを出さない(MEMO.md 2026/9/30コメント1-(12))。
@@ -82,9 +82,11 @@
                 <!-- プランをURLに書き出す(lifeplan ADR 0063「2026-10-24改訂」)。結果のカードの同じボタンまで下がらなくても、開いているプランを書き出せるように -->
                 <button type="button" id="btn_share_link_toolbar" class="btn btn-link" data-track="create_share_link" hidden>🔗 URLに書き出す</button>
                 <span id="plan_delete_slot"></span>
+                <!-- 基本プランにする(lifeplan ADR 0118)。基本プランでないプランを開いているときだけ出す -->
+                <button type="button" id="btn_plan_adopt" class="btn btn-link" hidden>⭐ 基本プランにする</button>
             </div>
             <!-- 試算専用のプラン(lifeplan ADR 0116)を開いているときだけ出す -->
-            <p class="plan-trial-note" id="plan_trial_note" hidden>試算専用のプランです。残高はこのプランで入れ、実績(残高の記録)には残しません。別の世帯や、世帯を分けた・同居した場合を比べるためのプランです。</p>
+            <p class="plan-trial-note" id="plan_trial_note" hidden>試算専用のプランです。残高はこのプランで入れ、実績(残高の記録)には残しません。別の世帯や、世帯を分けた・同居した場合を比べるためのプランです。実際にそうなったら、「⭐ 基本プランにする」で基本プランに格上げできます。</p>
         </div>
         <div class="plan-panel" id="tab_panel">
             <div id="pattern_properties_panel" class="account-properties-panel" style="display: none;">
@@ -898,6 +900,19 @@
         </div>
     </div>
 
+    <!-- 試算専用のプランを基本プランに格上げする(lifeplan ADR 0118) -->
+    <div id="plan_adopt_modal" class="modal-overlay" style="display: none;">
+        <div class="card modal-card">
+            <button type="button" id="btn_plan_adopt_modal_close" class="modal-close" aria-label="閉じる">×</button>
+            <div class="section-title">基本プランにする</div>
+            <div id="plan_adopt_body"></div>
+            <div class="button-row modal-actions">
+                <button type="button" id="btn_plan_adopt_cancel" class="btn btn-link">キャンセル</button>
+                <button type="button" id="btn_plan_adopt_confirm" class="btn btn-primary">基本プランにする</button>
+            </div>
+        </div>
+    </div>
+
     <!-- rebalanceの口座の取り込み・対応づけ(ADR 0039) -->
     <!-- ideco・ねんきんプランナーからの引き継ぎ(入力のあるときだけ出す。初めて使うときは今のプランにそのまま反映する、
          MEMO.md 2026/10/1コメント1-(8)) -->
@@ -1052,7 +1067,7 @@
     <script src="shared/kenpo-bridge.7d737454fb.js"></script>
     <script src="shared/chart-age-cursor.c469c782db.js"></script>
     <script src="shared/age-stepper.4675826299.js"></script>
-    <script src="shared/parameter-catalog.173ca4c22c.js"></script>
+    <script src="shared/parameter-catalog.ccae27c891.js"></script>
     <script src="shared/revisit.434ba99c64.js"></script>
     <script src="shared/rebalance-reader.2b61e63780.js"></script>
     <script src="shared/kakeibo-reader.01c3ecbfa5.js"></script>
@@ -1068,7 +1083,7 @@
     <!-- ホーム画面に追加するときのデータの移し替え(docs/shared/decisions/0020)。アプリが最初の保存をする前に取り込むかを決めるため、先に読む -->
     <script src="shared/carry-over.5fd1417a13.js"></script>
     <script src="vendor/qrcode.93ed503b40.js"></script>
-    <script src="model.b6d186b586.js"></script>
+    <script src="model.7142257c17.js"></script>
     <script src="auth.cc293ef58f.js"></script>
     <script src="consent.8e68c64ec9.js"></script>
     <!-- 利用状況の計測(GA4、docs/shared/decisions/0019)。同意の後にタグを読み込む -->
@@ -1078,14 +1093,14 @@
     <script src="shared/busy-indicator.04b69a90fa.js"></script>
     <script src="ui-helpers.ca1aec15cd.js"></script>
     <script src="ui-records.ecb772e4d1.js"></script>
-    <script src="ui-person-form.11c1b16ba0.js"></script>
+    <script src="ui-person-form.bd471b2db8.js"></script>
     <script src="ui-asset-expense-form.16568d0cb3.js"></script>
     <script src="ui-results.a4c01f8a89.js"></script>
     <script src="ui-inheritance.41e0f21620.js"></script>
     <script src="ui-compare.b55cf69021.js"></script>
     <script src="ui-revisit.1ab188b5eb.js"></script>
     <script src="ui-documents.82c628fabe.js"></script>
-    <script src="ui.625dddbc07.js"></script>
+    <script src="ui.7ba504ac44.js"></script>
     <script>
         CarryOver.init();
         CarryOver.moveFromOldEmbed();

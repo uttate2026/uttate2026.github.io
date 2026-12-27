@@ -3646,3 +3646,10 @@ html.is-embedded, html.is-embedded body { overflow-y: hidden; }
 @media (max-width: 600px) {
     .plan-trial-badge { display: none; }
 }
+
+/* 基本プランに格上げするダイアログの、ほかのプランの扱い(lifeplan ADR 0118) */
+.plan-adopt-table { width: 100%; border-collapse: collapse; margin-top: 4px; }
+.plan-adopt-table td { padding: 6px 4px; border-top: 1px solid var(--border); vertical-align: middle; }
+.plan-adopt-table td:last-child { text-align: right; }
+.plan-adopt-names { margin-top: 12px; }
+#plan_adopt_previous_field[hidden] { display: none; }
