@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ライフプランシミュレーター</title>
-    <link rel="stylesheet" href="style.c0838317fd.css">
+    <link rel="stylesheet" href="style.3dd3d2c6fd.css">
     <!-- 待っている間の表示(回る輪+文字)の見た目は4アプリで共通(docs/shared/decisions/0017)。起動時の表示より先に読む -->
     <link rel="stylesheet" href="shared/busy-indicator.6fbf9e1ca8.css">
     <!-- uttate.comに埋め込まれているとき(iframeの外にページの見出しがある)は、中のタイトルを出さない(MEMO.md 2026/9/30コメント1-(12))。
@@ -127,7 +127,6 @@
                     </div>
                 </div>
                 <!-- 子のプランからつながれている親の世帯のプランで、つながりを案内する(lifeplan ADR 0114) -->
-                <div id="linked_from_notice" class="linked-household-notice" hidden></div>
                 <div id="person_form_container"></div>
                 <!-- 世帯の設定: お住まいの級地(住民税の非課税の判定、ADR 0042)。世帯主のタブでは、人物の欄の生年月日の横(data-household-slot)へ移して縦を短くする(lifeplan ADR 0101) -->
                 <div class="form-field household-setting">
@@ -194,8 +193,6 @@
                     <button type="button" class="sub-tab-btn" data-expense-tab="durable">数年おきの支出</button>
                     <button type="button" class="sub-tab-btn" data-expense-tab="lifeEvent">ライフイベント</button>
                     <button type="button" class="sub-tab-btn" data-expense-tab="gift">生前贈与(世帯外)</button>
-                    <!-- つないだ世帯への仕送り(lifeplan ADR 0114)。つないだ世帯があるときだけ出す -->
-                    <button type="button" class="sub-tab-btn" data-expense-tab="support" hidden>仕送り</button>
                     </div>
                 </div>
                 <div class="sub-tab-panel">
@@ -283,11 +280,9 @@
                 </div>
                 <!-- 介護(lifeplan ADR 0070)。子以外の人ごとのカードは、ui-asset-expense-form.jsの_renderCarePlansで作る。親の介護・介護休業などは
                      計算に入れず、ここの補足で案内する -->
-                <!-- つないだ世帯への仕送り(lifeplan ADR 0114)。読むだけで、変えるのは世帯構成と収入のつないだ世帯のタブ -->
-                <div id="expense_support_panel" style="display:none;"><div id="support_overview"></div></div>
                 <div id="expense_care_panel" style="display:none;">
                     <p class="field-note">介護が要る人ごとに要介護度と場所を選ぶと、介護保険の自己負担(所得で1〜3割)と、施設の食費・居住費、保険外の費用をその年の支出に入れます。<button type="button" class="help-btn help-btn-info" data-help="info" aria-label="解説" aria-expanded="false" tabindex="-1"></button><template class="help-content"><p><strong>自己負担の割合</strong>: 65歳以上は、前年の所得で1割・2割・3割が決まります(本人の合計所得金額と、世帯の65歳以上の人の年金収入+その他の所得で判定)。住民税非課税なら1割です。2割負担の対象を広げる案は、2026年中に判断される予定です。</p><p><strong>高額介護サービス費</strong>: 介護サービスの自己負担は、世帯の所得に応じた月の上限(住民税非課税なら<span data-help-value="CARE_HIGH_COST_CAP_MONTHLY.exempt" data-format="yen"></span>、一般は<span data-help-value="CARE_HIGH_COST_CAP_MONTHLY.taxed" data-format="yen"></span>など)までになります。</p><p><strong>施設の食費・居住費の軽減</strong>: 特養などに入り、世帯全員が住民税非課税で、預貯金等が基準以下(単身<span data-help-value="CARE_SAVINGS_LIMITS.stage2.single" data-format="yen"></span>以下など。NISA・特定口座の残高も含めて判定します)なら、食費・居住費が下がります。有料老人ホームは対象外です。</p><p><strong>目安の額</strong>: 介護サービス費は厚生労働省「介護給付費等実態統計」(2024年12月審査分)の要介護度ごとの1人当たりの額、保険外の費用と一時費用は生命保険文化センター「生命保険に関する全国実態調査」(2024年度)、有料老人ホームの月額利用料は介護付きホームの平均(厚生労働省の老健事業の調査、2023年度)です。</p><p>施設に入ると、食費など生活費の一部が減ります。生活費の変化で減らせます。</p></template></p>
-                    <p class="field-note">親の介護: 親を世帯人(続柄「父母」)に入れると、親の介護もここで入れられます。別に暮らす親(住民票の世帯が別の親)は、親の世帯のプランを作って「➕ 家族を追加」からつなぐと、仕送り・扶養控除・相続を入れられます(親の介護は親のプランで入れます)。介護のために仕事を辞める・減らすときは給与収入の働き方で入れてください。<button type="button" class="help-btn help-btn-hint" data-help="hint" aria-label="入力のヒント" aria-expanded="false" tabindex="-1"></button><template class="help-content"><p><strong>介護休業給付金</strong>: 雇用保険に入っている人が家族の介護で休むと、休業前の賃金の67%が、対象の家族1人につき通算93日まで出ます(計算には入れていません)。</p><p><strong>扶養控除</strong>: 親の所得が少なければ、扶養控除を受けられます。世帯人に入れた父母は、扶養控除を自動で計算します(70歳以上は同居老親等)。つないだ世帯の人は、扶養に入れる人を選びます。</p><p>介護保険の制度・地域の支援は、お住まいの市区町村の地域包括支援センターで相談できます。</p></template></p>
+                    <p class="field-note">親の介護: 親を世帯人(続柄「父母」)に入れると、親の介護もここで入れられます。住民票の世帯を分けている親は、人物タブの「住民票の世帯」を「別の世帯」にすると、親の世帯で介護保険料・自己負担の割合・施設の食費・居住費の軽減を判定します。介護のために仕事を辞める・減らすときは給与収入の働き方で入れてください。<button type="button" class="help-btn help-btn-hint" data-help="hint" aria-label="入力のヒント" aria-expanded="false" tabindex="-1"></button><template class="help-content"><p><strong>介護休業給付金</strong>: 雇用保険に入っている人が家族の介護で休むと、休業前の賃金の67%が、対象の家族1人につき通算93日まで出ます(計算には入れていません)。</p><p><strong>扶養控除</strong>: 親の所得が少なければ、扶養控除を受けられます。世帯人に入れた父母は、扶養控除を自動で計算します(70歳以上は同居老親等)。</p><p>介護保険の制度・地域の支援は、お住まいの市区町村の地域包括支援センターで相談できます。</p></template></p>
                     <p class="field-note" id="care_life_event_note" hidden>⚠️ ライフイベントに介護の費用(入居一時金など)を入れていたら、二重に数えないよう外してください(入居一時金は、介護付き有料老人ホームを選ぶと出る欄に入れます)。</p>
                     <div id="care_list"></div>
                 </div>
@@ -847,28 +842,6 @@
         <div class="card modal-card">
             <button type="button" id="btn_person_add_modal_close" class="modal-close" aria-label="閉じる">×</button>
             <div class="section-title">家族を追加</div>
-            <!-- 別のプランの世帯(住民票の世帯を分けた親の世帯など)をつなぐこともできる(lifeplan ADR 0114)。つなげるプランが無ければ出さない -->
-            <div class="form-field" id="person_add_kind_field">
-                <label>何を足すか</label>
-                <label class="checkbox-label"><input type="radio" name="person_add_kind" value="person" checked> このプランの世帯に人を入れる</label>
-                <label class="checkbox-label"><input type="radio" name="person_add_kind" value="link"> 別のプランの世帯をつなぐ(住民票の世帯を分けた親の世帯、独立した子の世帯など)</label>
-            </div>
-            <div id="person_add_link_fields" hidden>
-                <div class="form-field">
-                    <label for="select_link_plan">つなぐプラン</label>
-                    <select id="select_link_plan"></select>
-                </div>
-                <div class="form-field">
-                    <label for="select_link_relation">つなぐ世帯との関係</label>
-                    <select id="select_link_relation">
-                        <option value="headParent">世帯主の親・祖父母</option>
-                        <option value="spouseParent">配偶者の親・祖父母</option>
-                        <option value="child">子・孫</option>
-                        <option value="other">そのほかの親族</option>
-                    </select>
-                    <p class="field-note">つないだプランの人の年金・預金・生活費・介護などは、そのプランで入れます。このプランでは、扶養・仕送り・相続の受け取りだけを決めます。</p>
-                </div>
-            </div>
             <div class="form-field" id="person_add_person_fields">
                 <label for="select_person_relationship">続柄</label>
                 <select id="select_person_relationship">
@@ -887,7 +860,7 @@
         </div>
     </div>
 
-    <!-- プランを追加(lifeplan ADR 0115): 複製・新しく作る・人を分けて作る・つないだ世帯と一緒にして作る。中身はui-person-form.jsが描く -->
+    <!-- プランを追加(lifeplan ADR 0115): 複製・新しく作る。中身はui-person-form.jsが描く -->
     <div id="plan_add_modal" class="modal-overlay" style="display: none;">
         <div class="card modal-card">
             <button type="button" id="btn_plan_add_modal_close" class="modal-close" aria-label="閉じる">×</button>
@@ -1046,9 +1019,9 @@
     <script src="storage.ce8cf79d78.js"></script>
     <script src="constants.8d2bea8210.js"></script>
     <script src="shared/pattern-builders.69e8d86930.js"></script>
-    <script src="shared/calculator.7b39d2fc86.js"></script>
+    <script src="shared/calculator.730b48d378.js"></script>
     <!-- 生涯合計の集計(全プラン比較・各ウィザード・ideco-bridge.js等が使う、docs/shared/decisions/0007参照) -->
-    <script src="shared/lifetime-totals.32033447fb.js"></script>
+    <script src="shared/lifetime-totals.bc9bebd672.js"></script>
     <!-- ideco→lifeplanへのデータ引き継ぎ(model.jsのcheckIdecoHandoff/importHandoffPatternが
          IdecoBridge.HANDOFF_STORAGE_KEYを参照する、docs/shared/decisions/0006参照) -->
     <script src="shared/ideco-bridge.290d79811e.js"></script>
@@ -1069,7 +1042,7 @@
     <script src="shared/setai-bridge.2f4d33ea43.js"></script>
     <script src="shared/chart-age-cursor.c469c782db.js"></script>
     <script src="shared/age-stepper.4675826299.js"></script>
-    <script src="shared/parameter-catalog.cf8f1b655d.js"></script>
+    <script src="shared/parameter-catalog.a074a5c068.js"></script>
     <script src="shared/revisit.434ba99c64.js"></script>
     <script src="shared/rebalance-reader.2b61e63780.js"></script>
     <script src="shared/kakeibo-reader.01c3ecbfa5.js"></script>
@@ -1085,7 +1058,7 @@
     <!-- ホーム画面に追加するときのデータの移し替え(docs/shared/decisions/0020)。アプリが最初の保存をする前に取り込むかを決めるため、先に読む -->
     <script src="shared/carry-over.5fd1417a13.js"></script>
     <script src="vendor/qrcode.ce94afa33d.js"></script>
-    <script src="model.d55452c7df.js"></script>
+    <script src="model.b2bfdb471e.js"></script>
     <script src="auth.cc293ef58f.js"></script>
     <script src="consent.8e68c64ec9.js"></script>
     <!-- 利用状況の計測(GA4、docs/shared/decisions/0019)。同意の後にタグを読み込む -->
@@ -1095,14 +1068,14 @@
     <script src="shared/busy-indicator.04b69a90fa.js"></script>
     <script src="ui-helpers.d593a496fc.js"></script>
     <script src="ui-records.f2b02004dd.js"></script>
-    <script src="ui-person-form.06b134ddfb.js"></script>
-    <script src="ui-asset-expense-form.df14c3624b.js"></script>
-    <script src="ui-results.9f39f77f0c.js"></script>
+    <script src="ui-person-form.99b8868da9.js"></script>
+    <script src="ui-asset-expense-form.b844ff44b1.js"></script>
+    <script src="ui-results.ccbdb43076.js"></script>
     <script src="ui-inheritance.df19196b83.js"></script>
-    <script src="ui-compare.84d49404d3.js"></script>
+    <script src="ui-compare.6f45fcf621.js"></script>
     <script src="ui-revisit.9d3c6c337a.js"></script>
     <script src="ui-documents.1486a9f16f.js"></script>
-    <script src="ui.0e2f6f8e2a.js"></script>
+    <script src="ui.5c58ad845a.js"></script>
     <script>
         CarryOver.init();
         CarryOver.moveFromOldEmbed();
