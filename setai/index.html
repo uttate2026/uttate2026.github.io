@@ -124,7 +124,7 @@
                         <select id="input_head_age"></select>
                     </div>
                     <div class="form-field">
-                        <label for="input_head_income">あなたの年収(給与)<button type="button" class="help-btn help-btn-hint" data-help="hint" aria-label="入力のヒント" aria-expanded="false" tabindex="-1"></button><template class="help-content"><p>源泉徴収票の「支払金額」(税金・社会保険料を引く前)です。勤め先の健康保険に入っているものとして計算します。</p></template></label>
+                        <label for="input_head_income">あなたの年収(給与)<button type="button" class="help-btn help-btn-hint" data-help="hint" aria-label="入力のヒント" aria-expanded="false" tabindex="-1"></button><template class="help-content"><p>源泉徴収票の「支払金額」(税金・社会保険料を引く前)です。</p><p>自営業などの人は、事業の所得(売上から経費を引いた額)を入れてください。国民健康保険の軽減は、世帯主が加入していなくても世帯主の所得で判定するため、親の保険料の結果は、勤め先の健康保険でも国民健康保険でも同じです。</p></template></label>
                         <div class="field-with-unit">
                             <input type="text" id="input_head_income" inputmode="numeric" autocomplete="off" spellcheck="false">
                             <span class="unit">円</span>
@@ -242,10 +242,17 @@
                 <ul class="kenpo-notes" id="page2_notes"></ul>
             </div>
 
+            <!-- ライフプランシミュレーターへの導線(docs/shared/decisions/0006)。クリック時に同居のプランを引き継ぎ用のone-shotキーへ
+                 書き出してから開く(setai ADR 0001) -->
             <div class="card lifeplan-cta">
-                <div class="section-title">次に: 一生の資産で比べる</div>
-                <p class="field-note">ライフプランシミュレーターで、同居のプランを作ってから「➕ プランを追加」の「今のプランの人を分けて作る」で分けると、仕送り・相続も入れて一生の資産で比べられます(試作では、引き継ぎはまだありません)。</p>
-                <a href="/lifeplan/" target="_blank" rel="noopener" class="btn btn-primary" data-lifeplan-link>ライフプランシミュレーターを開く</a>
+                <div class="section-title">次に: 親との暮らしを入れて、<wbr>資産が何歳まで枯渇しないか確かめる</div>
+                <dl class="lifeplan-cta-carry">
+                    <dt>引き継ぐ情報</dt>
+                    <dd>あなた・配偶者の年齢・年収、同居している親の年齢・年金・扶養、級地、親の介護(開いて入れたとき)。今の暮らしの「同居」のプランとして引き継ぎます</dd>
+                    <dt>ライフプランシミュレーターで入力する情報</dt>
+                    <dd>生活費・預貯金や投資などの資産(親の預貯金は、あなたの世帯のお金ではないため引き継ぎません)</dd>
+                </dl>
+                <a href="/lifeplan/" target="_blank" rel="noopener" class="btn btn-primary" id="btn_lifeplan_handoff" data-lifeplan-link>ライフプランシミュレーターに引き継ぐ</a>
             </div>
         </div>
     </div>
@@ -255,22 +262,22 @@
     </div>
 
     <script src="storage.fc4ac3bac1.js"></script>
-    <script src="model.d901197ab2.js"></script>
+    <script src="model.e6878e265a.js"></script>
     <script src="auth.cfd77754c1.js"></script>
     <script src="consent.6b32b57d72.js"></script>
     <script src="resize-notifier.0a5a838dca.js"></script>
     <!-- lifeplanエンジンを使う共有モジュール(scripts/sync-shared.jsがsrc/shared/からコピーする。このディレクトリはGit管理対象外) -->
     <script src="shared/lifeplan-constants.32e4e54a5e.js"></script>
     <script src="shared/pattern-builders.69e8d86930.js"></script>
-    <script src="shared/calculator.c95c3d23eb.js"></script>
-    <script src="shared/setai-bridge.9e5b95389a.js"></script>
+    <script src="shared/calculator.d14dbfd445.js"></script>
+    <script src="shared/setai-bridge.6d53d44cfc.js"></script>
     <script src="shared/lifeplan-link.a87044082d.js"></script>
     <script src="shared/embed-overlay.df1d07f602.js"></script>
     <script src="shared/numeric-input-select.5deba8c169.js"></script>
     <script src="shared/help-popover.2aeadf6d37.js"></script>
     <script src="shared/step-history.83510827ba.js"></script>
     <script src="shared/busy-indicator.688f03bda4.js"></script>
-    <script src="ui.ac6a80196d.js"></script>
+    <script src="ui.ee5009d8a2.js"></script>
     <script>
         window.model = new SetaiModel({ window: window, storage: AppStorage });
         AppAuth.init();
