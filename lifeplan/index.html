@@ -205,7 +205,7 @@
                     <div class="table-responsive">
                         <table class="dynamic-list-table living-cost-table">
                             <thead>
-                                <tr><th>年齢(世帯主)</th><th>毎月の生活費<button type="button" class="help-btn help-btn-hint" data-help="hint" aria-label="入力のヒント" aria-expanded="false" tabindex="-1"></button><template class="help-content"><p>家計簿や、口座の引き落とし・クレジットカードの明細から、1か月に使うおおよその額を入力します。家賃も含めます。</p><p>住宅ローンの返済は「住宅ローン」タブに入力します(ここにも含めると二重に数えます)。</p><p><strong>含めないもの</strong>: 税金・社会保険料(収入から別に計算します)、iDeCo・NISAの積立(「② 資産」で入力します)。</p><p>分からなければ、総務省の家計調査(2024年)が目安になります: 65歳以上の夫婦のみの無職世帯で月約26万円、65歳以上の単身の無職世帯で月約15万円(どちらも住宅ローンの返済は含みません)。</p></template></th><th>毎月以外の支出<button type="button" class="help-btn help-btn-hint" data-help="hint" aria-label="入力のヒント" aria-expanded="false" tabindex="-1"></button><template class="help-content"><p>毎月の生活費に入らない支出の1年分を入力します。例: 固定資産税・自動車税、保険料の年払い、帰省や旅行・ちょっとした贅沢、冠婚葬祭。</p><p>数年おきの支出(給湯器・車の買い替え・外壁塗装など)は「数年おきの支出」タブに入力します。</p></template></th><th class="text-right">年間</th><th></th></tr>
+                                <tr><th>あなたの年齢</th><th>毎月の生活費<button type="button" class="help-btn help-btn-hint" data-help="hint" aria-label="入力のヒント" aria-expanded="false" tabindex="-1"></button><template class="help-content"><p>家計簿や、口座の引き落とし・クレジットカードの明細から、1か月に使うおおよその額を入力します。家賃も含めます。</p><p>住宅ローンの返済は「住宅ローン」タブに入力します(ここにも含めると二重に数えます)。</p><p><strong>含めないもの</strong>: 税金・社会保険料(収入から別に計算します)、iDeCo・NISAの積立(「② 資産」で入力します)。</p><p>分からなければ、総務省の家計調査(2024年)が目安になります: 65歳以上の夫婦のみの無職世帯で月約26万円、65歳以上の単身の無職世帯で月約15万円(どちらも住宅ローンの返済は含みません)。</p></template></th><th>毎月以外の支出<button type="button" class="help-btn help-btn-hint" data-help="hint" aria-label="入力のヒント" aria-expanded="false" tabindex="-1"></button><template class="help-content"><p>毎月の生活費に入らない支出の1年分を入力します。例: 固定資産税・自動車税、保険料の年払い、帰省や旅行・ちょっとした贅沢、冠婚葬祭。</p><p>数年おきの支出(給湯器・車の買い替え・外壁塗装など)は「数年おきの支出」タブに入力します。</p></template></th><th class="text-right">年間</th><th></th></tr>
                             </thead>
                             <tbody>
                                 <tr>
@@ -225,7 +225,7 @@
                     <!-- 世帯主・配偶者の一方が亡くなった後の生活費の割合(docs/lifeplan/decisions/0053)。配偶者がいる場合だけ出す -->
                     <div id="living_cost_after_death_wrap" class="form-grid">
                         <div class="form-field">
-                            <label for="input_living_cost_after_death_rate">一方が亡くなった後の生活費<button type="button" class="help-btn help-btn-info" data-help="info" aria-label="解説" aria-expanded="false" tabindex="-1"></button><template class="help-content"><p>世帯主・配偶者のどちらかが死亡予測年齢(「④ 結果」で変えられます)を過ぎた翌年から、上の生活費にこの割合を掛けます。</p><p>65歳以上の単身の世帯の支出は、夫婦の世帯の約6割です(総務省 家計調査)。</p></template></label>
+                            <label for="input_living_cost_after_death_rate">一方が亡くなった後の生活費<button type="button" class="help-btn help-btn-info" data-help="info" aria-label="解説" aria-expanded="false" tabindex="-1"></button><template class="help-content"><p>あなた・配偶者のどちらかが死亡予測年齢(「④ 結果」で変えられます)を過ぎた翌年から、上の生活費にこの割合を掛けます。</p><p>65歳以上の単身の世帯の支出は、夫婦の世帯の約6割です(総務省 家計調査)。</p></template></label>
                             <div class="field-with-unit field-with-unit-narrow"><input type="text" id="input_living_cost_after_death_rate" inputmode="numeric" autocomplete="off" spellcheck="false"><span class="unit">%</span></div>
                         </div>
                     </div>
@@ -253,7 +253,7 @@
                     <div class="table-responsive">
                         <table class="dynamic-list-table">
                             <thead>
-                                <tr><th>項目<button type="button" class="help-btn help-btn-hint" data-help="hint" aria-label="入力のヒント" aria-expanded="false" tabindex="-1"></button><template class="help-content"><p>結婚・住宅購入・子の進学など、1回限りの大きな支出(任意、0件でも構いません)。定期的な修繕・買い替えは「数年おきの支出」タブに入力します。</p><p>候補から選ぶと、金額が空欄なら目安の金額が入ります。目安なので、ご自身の見込みに書き換えてください。候補にない名前も入力できます。</p></template></th><th>年齢(世帯主)<button type="button" class="help-btn help-btn-info" data-help="info" aria-label="解説" aria-expanded="false" tabindex="-1"></button><template class="help-content"><p>支出する年の世帯主の年齢です。その年の支出として、現金・預金から差し引きます。</p></template></th><th>金額</th><th></th></tr>
+                                <tr><th>項目<button type="button" class="help-btn help-btn-hint" data-help="hint" aria-label="入力のヒント" aria-expanded="false" tabindex="-1"></button><template class="help-content"><p>結婚・住宅購入・子の進学など、1回限りの大きな支出(任意、0件でも構いません)。定期的な修繕・買い替えは「数年おきの支出」タブに入力します。</p><p>候補から選ぶと、金額が空欄なら目安の金額が入ります。目安なので、ご自身の見込みに書き換えてください。候補にない名前も入力できます。</p></template></th><th>あなたの年齢<button type="button" class="help-btn help-btn-info" data-help="info" aria-label="解説" aria-expanded="false" tabindex="-1"></button><template class="help-content"><p>支出する年のあなたの年齢です。その年の支出として、現金・預金から差し引きます。</p></template></th><th>金額</th><th></th></tr>
                             </thead>
                             <tbody id="life_event_rows"></tbody>
                         </table>
@@ -301,7 +301,7 @@
                     <div class="table-responsive">
                         <table class="dynamic-list-table">
                             <thead>
-                                <tr><th>受贈者<button type="button" class="help-btn help-btn-hint" data-help="hint" aria-label="入力のヒント" aria-expanded="false" tabindex="-1"></button><template class="help-content"><p>世帯外(別世帯の子など)で贈与を受ける人の名前。</p><p>配偶者など世帯員への贈与は、ここではなく、受贈者名義の資産タブ(NISA・特定口座)の「積立資金の出し手」で「世帯主からの贈与」を選んでください。</p></template></th><th>年贈与額<button type="button" class="help-btn help-btn-info" data-help="info" aria-label="解説" aria-expanded="false" tabindex="-1"></button><template class="help-content"><p>毎年の贈与額。世帯の支出として、現金・預金から差し引きます。</p></template></th><th>開始年齢</th><th>期間(年)</th><th>子・孫(18歳以上)<button type="button" class="help-btn help-btn-info" data-help="info" aria-label="解説" aria-expanded="false" tabindex="-1"></button><template class="help-content"><p>子・孫(<span data-help-value="GIFT_TAX_SPECIAL_RATE_MIN_AGE"></span>歳以上)への贈与は、贈与税の特例税率で計算します。それ以外は一般税率です。</p></template></th><th>精算課税<span id="gift_accumulation_help"></span></th><th>受贈者の贈与税(概算)<button type="button" class="help-btn help-btn-info" data-help="info" aria-label="解説" aria-expanded="false" tabindex="-1"></button><template class="help-content"><p>受贈者が、受け取った贈与の中から払うものとして参考に出します。世帯の収支には含めません。</p></template></th><th></th></tr>
+                                <tr><th>受贈者<button type="button" class="help-btn help-btn-hint" data-help="hint" aria-label="入力のヒント" aria-expanded="false" tabindex="-1"></button><template class="help-content"><p>世帯外(別世帯の子など)で贈与を受ける人の名前。</p><p>配偶者など世帯員への贈与は、ここではなく、受贈者名義の資産タブ(NISA・特定口座)の「積立資金の出し手」で「あなたからの贈与」を選んでください。</p></template></th><th>年贈与額<button type="button" class="help-btn help-btn-info" data-help="info" aria-label="解説" aria-expanded="false" tabindex="-1"></button><template class="help-content"><p>毎年の贈与額。世帯の支出として、現金・預金から差し引きます。</p></template></th><th>開始年齢</th><th>期間(年)</th><th>子・孫(18歳以上)<button type="button" class="help-btn help-btn-info" data-help="info" aria-label="解説" aria-expanded="false" tabindex="-1"></button><template class="help-content"><p>子・孫(<span data-help-value="GIFT_TAX_SPECIAL_RATE_MIN_AGE"></span>歳以上)への贈与は、贈与税の特例税率で計算します。それ以外は一般税率です。</p></template></th><th>精算課税<span id="gift_accumulation_help"></span></th><th>受贈者の贈与税(概算)<button type="button" class="help-btn help-btn-info" data-help="info" aria-label="解説" aria-expanded="false" tabindex="-1"></button><template class="help-content"><p>受贈者が、受け取った贈与の中から払うものとして参考に出します。世帯の収支には含めません。</p></template></th><th></th></tr>
                             </thead>
                             <tbody id="gift_rows"></tbody>
                         </table>
@@ -413,7 +413,7 @@
                     <summary data-track="open_detail">明細を見る</summary>
                     <!-- 年齢の表示と▲▼ボタンはスライダーの上に置く(MEMO.md 2026/9/29コメント1-(2)、共通のAgeStepper) -->
                     <div class="age-slider-head">
-                        <label for="input_result_detail_age_slider">明細を表示したい年齢(世帯主の年齢)<!-- 前年の所得で決まる税・保険料(MEMO.md 2026/10/9、docs/lifeplan/decisions/0050) --><button type="button" class="help-btn help-btn-info" data-help="info" aria-label="解説" aria-expanded="false" tabindex="-1"></button><template class="help-content"><p>住民税・国保などの保険料・住民税非課税の判定は、実際の制度と同じく前年の所得で計算しています。引退した翌年は、前年の給与に対する住民税と保険料を払います。</p></template></label>
+                        <label for="input_result_detail_age_slider">明細を表示したい年齢(あなたの年齢)<!-- 前年の所得で決まる税・保険料(MEMO.md 2026/10/9、docs/lifeplan/decisions/0050) --><button type="button" class="help-btn help-btn-info" data-help="info" aria-label="解説" aria-expanded="false" tabindex="-1"></button><template class="help-content"><p>住民税・国保などの保険料・住民税非課税の判定は、実際の制度と同じく前年の所得で計算しています。引退した翌年は、前年の給与に対する住民税と保険料を払います。</p></template></label>
                         <div class="age-stepper" id="result_detail_age_stepper">
                             <span class="age-stepper-value" aria-live="polite"></span>
                             <button type="button" class="age-stepper-btn" data-step="-1" aria-label="1歳下げる">▼</button>
@@ -487,7 +487,7 @@
                         <!-- 被相続人は世帯主・配偶者のうち先に亡くなる人、死亡年齢は「④ 結果」の死亡予測年齢(docs/lifeplan/decisions/0053
                              第2段階)。以前はここで選んでいた -->
                         <div class="form-field">
-                            <label>被相続人(先に亡くなる人)<button type="button" class="help-btn help-btn-info" data-help="info" aria-label="解説" aria-expanded="false" tabindex="-1"></button><template class="help-content"><p>世帯主・配偶者のうち、死亡予測年齢で先に亡くなる人です。死亡予測年齢は「④ 結果」で変えられます。</p><p>被相続人名義の資産(現金・預金は世帯主名義)を相続財産とします。</p></template></label>
+                            <label>被相続人(先に亡くなる人)<button type="button" class="help-btn help-btn-info" data-help="info" aria-label="解説" aria-expanded="false" tabindex="-1"></button><template class="help-content"><p>あなた・配偶者のうち、死亡予測年齢で先に亡くなる人です。死亡予測年齢は「④ 結果」で変えられます。</p><p>被相続人名義の資産(現金・預金はあなた名義)を相続財産とします。</p></template></label>
                             <p class="inheritance-spouse-status" id="inheritance_decedent_status"></p>
                         </div>
                         <!-- 法定相続人は配偶者(世帯の人物から自動判定)と子のみを扱う(MEMO.md 2026/9/27コメント2-(2)、ADR 0030) -->
@@ -521,7 +521,7 @@
                          贈与者は世帯主のため、世帯主が被相続人の場合のみ使える -->
                     <div class="pension-wizard-button-row" id="gift_wizard_button_row">
                         <button type="button" id="btn_open_gift_wizard" class="btn btn-secondary">🔍 最適な生前贈与を探す</button>
-                        <p class="field-note" id="gift_wizard_unavailable_note" hidden>生前贈与の最適化は、被相続人が世帯主の場合に使えます(贈与者は世帯主のため)。</p>
+                        <p class="field-note" id="gift_wizard_unavailable_note" hidden>生前贈与の最適化は、被相続人があなたの場合に使えます(贈与者はあなたのため)。</p>
                     </div>
 
                     <details class="detail-toggle as-section-title-sub" id="inheritance_step2_toggle">
@@ -569,7 +569,7 @@
                 <details class="detail-toggle" id="compare_detail_toggle">
                     <summary>明細を見る(年齢ごと)</summary>
                     <div class="age-slider-head">
-                        <label for="input_compare_detail_age_slider">明細を表示したい年齢(世帯主の年齢)</label>
+                        <label for="input_compare_detail_age_slider">明細を表示したい年齢(あなたの年齢)</label>
                         <div class="age-stepper" id="compare_detail_age_stepper">
                             <span class="age-stepper-value" aria-live="polite"></span>
                             <button type="button" class="age-stepper-btn" data-step="-1" aria-label="1歳下げる">▼</button>
@@ -759,7 +759,7 @@
                         <select id="gift_wizard_child_count"></select>
                     </div>
                     <div class="form-field">
-                        <label for="gift_wizard_start_age">贈与を始める年齢(世帯主)</label>
+                        <label for="gift_wizard_start_age">贈与を始めるあなたの年齢</label>
                         <select id="gift_wizard_start_age"></select>
                     </div>
                     <div class="form-field">
@@ -767,7 +767,7 @@
                         <select id="gift_wizard_years"></select>
                     </div>
                 </div>
-                <p class="field-note">子1人あたりの年間贈与額を変えて、贈与税と相続税の合計が最小になる額を探します。<button type="button" class="help-btn help-btn-info" data-help="info" aria-label="解説" aria-expanded="false" tabindex="-1"></button><template class="help-content"><p>子1人あたりの年間贈与額を0円〜1,000万円で変え、暦年課税・相続時精算課税のそれぞれについて、贈与税の合計と相続税(被相続人: 世帯主、死亡年齢はステップ1と同じ)の合計が最小になる額を探します。</p><p>贈与は現金・預金から出ます。死亡年齢までに現金・預金が足りなくなる案は候補から外します。教育資金・住宅取得資金などの非課税の特例は考えません。</p><p><strong>配偶者への贈与は対象外です。</strong>配偶者は相続時に税額軽減(<span data-help-value="INHERITANCE_SPOUSE_TAX_REDUCTION_MIN" data-format="yen"></span>または法定相続分まで非課税)を受けられるため、生前に贈与しても相続税はあまり減らず、配偶者が亡くなったとき(二次相続)の相続税がかえって増えることもあります。配偶者名義のNISAで世帯の非課税枠を広げたい場合は、「② 資産」の配偶者のNISAタブで「積立資金の出し手」を「世帯主からの贈与」にしてください(年<span data-help-value="GIFT_TAX_BASIC_EXEMPTION" data-format="yen"></span>を超えると贈与税がかかります)。</p></template></p>
+                <p class="field-note">子1人あたりの年間贈与額を変えて、贈与税と相続税の合計が最小になる額を探します。<button type="button" class="help-btn help-btn-info" data-help="info" aria-label="解説" aria-expanded="false" tabindex="-1"></button><template class="help-content"><p>子1人あたりの年間贈与額を0円〜1,000万円で変え、暦年課税・相続時精算課税のそれぞれについて、贈与税の合計と相続税(被相続人: あなた、死亡年齢はステップ1と同じ)の合計が最小になる額を探します。</p><p>贈与は現金・預金から出ます。死亡年齢までに現金・預金が足りなくなる案は候補から外します。教育資金・住宅取得資金などの非課税の特例は考えません。</p><p><strong>配偶者への贈与は対象外です。</strong>配偶者は相続時に税額軽減(<span data-help-value="INHERITANCE_SPOUSE_TAX_REDUCTION_MIN" data-format="yen"></span>または法定相続分まで非課税)を受けられるため、生前に贈与しても相続税はあまり減らず、配偶者が亡くなったとき(二次相続)の相続税がかえって増えることもあります。配偶者名義のNISAで世帯の非課税枠を広げたい場合は、「② 資産」の配偶者のNISAタブで「積立資金の出し手」を「あなたからの贈与」にしてください(年<span data-help-value="GIFT_TAX_BASIC_EXEMPTION" data-format="yen"></span>を超えると贈与税がかかります)。</p></template></p>
                 <div class="button-row modal-actions">
                     <button type="button" id="btn_gift_wizard_cancel" class="btn btn-link">キャンセル</button>
                     <button type="button" id="btn_gift_wizard_search" class="btn btn-primary">探索する</button>
@@ -1017,7 +1017,7 @@
     </div>
 
     <script src="storage.ce8cf79d78.js"></script>
-    <script src="constants.8d2bea8210.js"></script>
+    <script src="constants.637fc4ea64.js"></script>
     <script src="shared/pattern-builders.69e8d86930.js"></script>
     <script src="shared/calculator.730b48d378.js"></script>
     <!-- 生涯合計の集計(全プラン比較・各ウィザード・ideco-bridge.js等が使う、docs/shared/decisions/0007参照) -->
@@ -1042,7 +1042,7 @@
     <script src="shared/setai-bridge.2f4d33ea43.js"></script>
     <script src="shared/chart-age-cursor.c469c782db.js"></script>
     <script src="shared/age-stepper.4675826299.js"></script>
-    <script src="shared/parameter-catalog.a074a5c068.js"></script>
+    <script src="shared/parameter-catalog.df9735de62.js"></script>
     <script src="shared/revisit.434ba99c64.js"></script>
     <script src="shared/rebalance-reader.2b61e63780.js"></script>
     <script src="shared/kakeibo-reader.01c3ecbfa5.js"></script>
@@ -1058,7 +1058,7 @@
     <!-- ホーム画面に追加するときのデータの移し替え(docs/shared/decisions/0020)。アプリが最初の保存をする前に取り込むかを決めるため、先に読む -->
     <script src="shared/carry-over.5fd1417a13.js"></script>
     <script src="vendor/qrcode.ce94afa33d.js"></script>
-    <script src="model.b2bfdb471e.js"></script>
+    <script src="model.c32f2e8bca.js"></script>
     <script src="auth.cc293ef58f.js"></script>
     <script src="consent.8e68c64ec9.js"></script>
     <!-- 利用状況の計測(GA4、docs/shared/decisions/0019)。同意の後にタグを読み込む -->
@@ -1066,16 +1066,16 @@
     <script src="resize-notifier.51ac947f9e.js"></script>
     <script src="vendor/chart.5440909714.js"></script>
     <script src="shared/busy-indicator.04b69a90fa.js"></script>
-    <script src="ui-helpers.d593a496fc.js"></script>
+    <script src="ui-helpers.5c1b5993b0.js"></script>
     <script src="ui-records.f2b02004dd.js"></script>
-    <script src="ui-person-form.99b8868da9.js"></script>
-    <script src="ui-asset-expense-form.b844ff44b1.js"></script>
-    <script src="ui-results.ccbdb43076.js"></script>
+    <script src="ui-person-form.8ca4879dd9.js"></script>
+    <script src="ui-asset-expense-form.98f4515df7.js"></script>
+    <script src="ui-results.96e1ec3cdd.js"></script>
     <script src="ui-inheritance.df19196b83.js"></script>
-    <script src="ui-compare.6f45fcf621.js"></script>
-    <script src="ui-revisit.9d3c6c337a.js"></script>
+    <script src="ui-compare.dc0c2b7ee8.js"></script>
+    <script src="ui-revisit.81520f44ea.js"></script>
     <script src="ui-documents.1486a9f16f.js"></script>
-    <script src="ui.5c58ad845a.js"></script>
+    <script src="ui.a2d3c6d9e2.js"></script>
     <script>
         CarryOver.init();
         CarryOver.moveFromOldEmbed();
