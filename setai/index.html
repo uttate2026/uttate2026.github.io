@@ -242,16 +242,22 @@
                 <ul class="kenpo-notes" id="page2_notes"></ul>
             </div>
 
-            <!-- ライフプランシミュレーターへの導線(docs/shared/decisions/0006)。クリック時に同居のプランを引き継ぎ用のone-shotキーへ
-                 書き出してから開く(setai ADR 0001) -->
+            <!-- ライフプランシミュレーターへの導線(docs/shared/decisions/0006)。クリック時に、選んだプラン(同居のまま・世帯を分ける)を
+                 引き継ぎ用のone-shotキーへ書き出してから開く。既定は保険料と税金が下がる方(setai ADR 0001) -->
             <div class="card lifeplan-cta">
                 <div class="section-title">次に: 親との暮らしを入れて、<wbr>資産が何歳まで枯渇しないか確かめる</div>
                 <dl class="lifeplan-cta-carry">
                     <dt>引き継ぐ情報</dt>
-                    <dd>あなた・配偶者の年齢・年収、同居している親の年齢・年金・扶養・預貯金、級地、親の介護(開いて入れたとき)。今の暮らしの「同居」のプランとして引き継ぎます</dd>
+                    <dd>あなた・配偶者の年齢・年収、同居している親の年齢・年金・扶養・預貯金、級地、親の介護(開いて入れたとき)</dd>
                     <dt>ライフプランシミュレーターで入力する情報</dt>
                     <dd>生活費・あなたの世帯の預貯金や投資などの資産</dd>
                 </dl>
+                <div class="form-field" id="handoff_kind_field">
+                    <label>引き継ぐ暮らし方</label>
+                    <label class="checkbox-label"><input type="radio" name="handoff_kind" value="together"> 同居のまま(1つの世帯)</label>
+                    <label class="checkbox-label"><input type="radio" name="handoff_kind" value="split"> 世帯を分ける(親の住民票の世帯を別にする)</label>
+                    <p class="field-note">ライフプランシミュレーターでも、親のタブの「住民票の世帯」で切り替えられます。</p>
+                </div>
                 <a href="/lifeplan/" target="_blank" rel="noopener" class="btn btn-primary" id="btn_lifeplan_handoff" data-lifeplan-link>ライフプランシミュレーターに引き継ぐ</a>
             </div>
         </div>
@@ -262,7 +268,7 @@
     </div>
 
     <script src="storage.fc4ac3bac1.js"></script>
-    <script src="model.e6878e265a.js"></script>
+    <script src="model.e5b3f74b50.js"></script>
     <script src="auth.cfd77754c1.js"></script>
     <script src="consent.6b32b57d72.js"></script>
     <script src="resize-notifier.0a5a838dca.js"></script>
@@ -270,14 +276,14 @@
     <script src="shared/lifeplan-constants.a8418c1e90.js"></script>
     <script src="shared/pattern-builders.69e8d86930.js"></script>
     <script src="shared/calculator.6a57786f35.js"></script>
-    <script src="shared/setai-bridge.2f4d33ea43.js"></script>
+    <script src="shared/setai-bridge.b0cfc3471d.js"></script>
     <script src="shared/lifeplan-link.a87044082d.js"></script>
     <script src="shared/embed-overlay.df1d07f602.js"></script>
     <script src="shared/numeric-input-select.5deba8c169.js"></script>
     <script src="shared/help-popover.2aeadf6d37.js"></script>
     <script src="shared/step-history.83510827ba.js"></script>
     <script src="shared/busy-indicator.688f03bda4.js"></script>
-    <script src="ui.ee5009d8a2.js"></script>
+    <script src="ui.ca8ff21eda.js"></script>
     <script>
         window.model = new SetaiModel({ window: window, storage: AppStorage });
         AppAuth.init();
