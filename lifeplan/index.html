@@ -101,10 +101,10 @@
             <!-- 入力の手順を開いている間は、手順の直下に今の答えを出す(結果の見出しの1文と額、lifeplan ADR 0111) -->
             <div class="step-answer" id="step_answer" role="status" hidden></div>
 
-        <div id="dashboard_workspace">
-
-            <!-- rebalanceから来たときの案内(取り込んだ直後の次の入力への誘導・データが見つからない場合、ADR 0039) -->
+            <!-- 一度だけの案内(引き継ぎ・取り込みの結果、データが見つからない場合など、ADR 0039)。全プラン比較でも出す -->
             <div id="rebalance_hint" class="rebalance-hint" hidden></div>
+
+        <div id="dashboard_workspace">
 
             <!-- 保存したプランを開いているときの帯(lifeplan ADR 0087) -->
             <div id="record_banner" class="record-banner" hidden></div>
@@ -1075,7 +1075,7 @@
     <script src="ui-compare.dc0c2b7ee8.js"></script>
     <script src="ui-revisit.81520f44ea.js"></script>
     <script src="ui-documents.1486a9f16f.js"></script>
-    <script src="ui.66ccbe13fc.js"></script>
+    <script src="ui.605ea95341.js"></script>
     <script>
         CarryOver.init();
         CarryOver.moveFromOldEmbed();
