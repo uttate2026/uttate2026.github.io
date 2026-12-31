@@ -3239,6 +3239,14 @@ th .help-btn {
     margin-bottom: 12px;
 }
 
+/* 教育費・介護の中身の枠。名前の行は枠の外に、入れていない人と同じ形で置く */
+.person-plan-box {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+}
+
 .housing-loan-card-head {
     display: flex;
     justify-content: space-between;
@@ -3263,11 +3271,13 @@ th .help-btn {
 }
 
 /* 繰上げ返済の表は、スマホ幅で選択欄が潰れないよう最小幅を持たせ、はみ出す分は横にスクロールする */
-.housing-loan-card .dynamic-list-table select {
+.housing-loan-card .dynamic-list-table select,
+.person-plan-box .dynamic-list-table select {
     min-width: 96px;
 }
 
-.housing-loan-card .dynamic-list-table input {
+.housing-loan-card .dynamic-list-table input,
+.person-plan-box .dynamic-list-table input {
     min-width: 120px;
 }
 
