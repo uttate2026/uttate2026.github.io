@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ライフプランシミュレーター</title>
-    <link rel="stylesheet" href="style.3b394eecf9.css">
+    <link rel="stylesheet" href="style.3dd3d2c6fd.css">
     <!-- 待っている間の表示(回る輪+文字)の見た目は4アプリで共通(docs/shared/decisions/0017)。起動時の表示より先に読む -->
     <link rel="stylesheet" href="shared/busy-indicator.6fbf9e1ca8.css">
     <!-- uttate.comに埋め込まれているとき(iframeの外にページの見出しがある)は、中のタイトルを出さない(MEMO.md 2026/9/30コメント1-(12))。
@@ -282,7 +282,7 @@
                      計算に入れず、ここの補足で案内する -->
                 <div id="expense_care_panel" style="display:none;">
                     <p class="field-note">介護が要る人ごとに要介護度と場所を選ぶと、介護保険の自己負担(所得で1〜3割)と、施設の食費・居住費、保険外の費用をその年の支出に入れます。<button type="button" class="help-btn help-btn-info" data-help="info" aria-label="解説" aria-expanded="false" tabindex="-1"></button><template class="help-content"><p><strong>自己負担の割合</strong>: 65歳以上は、前年の所得で1割・2割・3割が決まります(本人の合計所得金額と、世帯の65歳以上の人の年金収入+その他の所得で判定)。住民税非課税なら1割です。2割負担の対象を広げる案は、2026年中に判断される予定です。</p><p><strong>高額介護サービス費</strong>: 介護サービスの自己負担は、世帯の所得に応じた月の上限(住民税非課税なら<span data-help-value="CARE_HIGH_COST_CAP_MONTHLY.exempt" data-format="yen"></span>、一般は<span data-help-value="CARE_HIGH_COST_CAP_MONTHLY.taxed" data-format="yen"></span>など)までになります。</p><p><strong>施設の食費・居住費の軽減</strong>: 特養などに入り、世帯全員が住民税非課税で、預貯金等が基準以下(単身<span data-help-value="CARE_SAVINGS_LIMITS.stage2.single" data-format="yen"></span>以下など。NISA・特定口座の残高も含めて判定します)なら、食費・居住費が下がります。有料老人ホームは対象外です。</p><p><strong>目安の額</strong>: 介護サービス費は厚生労働省「介護給付費等実態統計」(2024年12月審査分)の要介護度ごとの1人当たりの額、保険外の費用と一時費用は生命保険文化センター「生命保険に関する全国実態調査」(2024年度)、有料老人ホームの月額利用料は介護付きホームの平均(厚生労働省の老健事業の調査、2023年度)です。</p><p>施設に入ると、食費など生活費の一部が減ります。生活費の変化で減らせます。</p></template></p>
-                    <p class="field-note">親の介護: 親を世帯人(続柄「父母」)に入れると、親の介護もここで入れられます。住民票の世帯を分けている親は、人物タブの「住民票の世帯」を「別の世帯」にすると、親の世帯で介護保険料・自己負担の割合・施設の食費・居住費の軽減を判定します。介護のために仕事を辞める・減らすときは給与収入の働き方で入れてください。<button type="button" class="help-btn help-btn-hint" data-help="hint" aria-label="入力のヒント" aria-expanded="false" tabindex="-1"></button><template class="help-content"><p><strong>介護休業給付金</strong>: 雇用保険に入っている人が家族の介護で休むと、休業前の賃金の67%が、対象の家族1人につき通算93日まで出ます(計算には入れていません)。</p><p><strong>扶養控除</strong>: 親の所得が少なければ、扶養控除を受けられます。世帯人に入れた父母は、扶養控除を自動で計算します(70歳以上は同居老親等)。</p><p>介護保険の制度・地域の支援は、お住まいの市区町村の地域包括支援センターで相談できます。</p></template></p>
+                    <p class="field-note">親の介護: 親を世帯人(続柄「父母」)に入れると、親の介護もここで入れられます。二世帯住宅で世帯が別の親や、施設に住民票を移した親は、人物タブの「住民票の世帯」を「別の世帯」にすると、親の世帯で介護保険料・自己負担の割合・施設の食費・居住費の軽減を判定します。介護のために仕事を辞める・減らすときは給与収入の働き方で入れてください。<button type="button" class="help-btn help-btn-hint" data-help="hint" aria-label="入力のヒント" aria-expanded="false" tabindex="-1"></button><template class="help-content"><p><strong>介護休業給付金</strong>: 雇用保険に入っている人が家族の介護で休むと、休業前の賃金の67%が、対象の家族1人につき通算93日まで出ます(計算には入れていません)。</p><p><strong>扶養控除</strong>: 親の所得が少なければ、扶養控除を受けられます。世帯人に入れた父母は、扶養控除を自動で計算します(70歳以上は同居老親等)。</p><p>介護保険の制度・地域の支援は、お住まいの市区町村の地域包括支援センターで相談できます。</p></template></p>
                     <p class="field-note" id="care_life_event_note" hidden>⚠️ ライフイベントに介護の費用(入居一時金など)を入れていたら、二重に数えないよう外してください(入居一時金は、介護付き有料老人ホームを選ぶと出る欄に入れます)。</p>
                     <div id="care_list"></div>
                 </div>
@@ -1042,7 +1042,7 @@
     <script src="shared/setai-bridge.b0cfc3471d.js"></script>
     <script src="shared/chart-age-cursor.c469c782db.js"></script>
     <script src="shared/age-stepper.4675826299.js"></script>
-    <script src="shared/parameter-catalog.f2ed88a2bb.js"></script>
+    <script src="shared/parameter-catalog.49a039e799.js"></script>
     <script src="shared/revisit.434ba99c64.js"></script>
     <script src="shared/rebalance-reader.2b61e63780.js"></script>
     <script src="shared/kakeibo-reader.01c3ecbfa5.js"></script>
@@ -1058,7 +1058,7 @@
     <!-- ホーム画面に追加するときのデータの移し替え(docs/shared/decisions/0020)。アプリが最初の保存をする前に取り込むかを決めるため、先に読む -->
     <script src="shared/carry-over.5fd1417a13.js"></script>
     <script src="vendor/qrcode.ce94afa33d.js"></script>
-    <script src="model.4f4f45f735.js"></script>
+    <script src="model.c8035a6834.js"></script>
     <script src="auth.cc293ef58f.js"></script>
     <script src="consent.8e68c64ec9.js"></script>
     <!-- 利用状況の計測(GA4、docs/shared/decisions/0019)。同意の後にタグを読み込む -->
@@ -1068,14 +1068,14 @@
     <script src="shared/busy-indicator.04b69a90fa.js"></script>
     <script src="ui-helpers.5c1b5993b0.js"></script>
     <script src="ui-records.f2b02004dd.js"></script>
-    <script src="ui-person-form.4318130359.js"></script>
+    <script src="ui-person-form.a26a3d33bb.js"></script>
     <script src="ui-asset-expense-form.98f4515df7.js"></script>
     <script src="ui-results.96e1ec3cdd.js"></script>
     <script src="ui-inheritance.df19196b83.js"></script>
     <script src="ui-compare.dc0c2b7ee8.js"></script>
     <script src="ui-revisit.81520f44ea.js"></script>
     <script src="ui-documents.1486a9f16f.js"></script>
-    <script src="ui.605ea95341.js"></script>
+    <script src="ui.f186869aea.js"></script>
     <script>
         CarryOver.init();
         CarryOver.moveFromOldEmbed();

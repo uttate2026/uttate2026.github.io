@@ -3643,8 +3643,3 @@ html.is-embedded, html.is-embedded body { overflow-y: hidden; }
 .plan-adopt-table td:last-child { text-align: right; }
 .plan-adopt-names { margin-top: 12px; }
 #plan_adopt_previous_field[hidden] { display: none; }
-
-/* 住民票の世帯を分けたときの差の案内(人物タブ、lifeplan ADR 0123) */
-.person-head-grid > .resident-split-hint { flex: 1 1 100%; }
-.resident-split-hint { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 8px 12px; border-radius: 6px; background: #ecfdf5; border: 1px solid #a7f3d0; font-size: 0.9em; }
-.resident-split-hint p { margin: 0; flex: 1 1 320px; }
