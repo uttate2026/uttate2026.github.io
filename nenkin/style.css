@@ -973,6 +973,12 @@ th .help-btn {
     font-size: 14px;
 }
 
+/* 非課税の基準まで余裕が少ない年の注意(lifeplan ADR 0125) */
+.exempt-summary .exempt-caution {
+    display: block;
+    margin-top: 6px;
+}
+
 /* ===== ステップ2「比較結果」(2026-10-22の作り直し、docs/shared/decisions/0018) =====
    答え(トピックA: 手取りが最も多い受け取り開始年齢、トピックB: 年金生活に入ってからの手取り)を一番上に大きく出し、
    結果の表は万円、条件の入力は閉じて下にまとめる。部品の見た目はiDeCoシミュレーターと同じ。
