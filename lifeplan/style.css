@@ -1023,6 +1023,11 @@ input[inputmode="numeric"], input[inputmode="decimal"] {
     margin-top: 12px;
 }
 
+/* 非課税の基準まで余裕が少ない年の注意(lifeplan ADR 0125) */
+.exempt-caution {
+    margin-top: 8px;
+}
+
 .result-summary-item {
     display: flex;
     flex-direction: column;

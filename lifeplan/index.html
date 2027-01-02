@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ライフプランシミュレーター</title>
-    <link rel="stylesheet" href="style.3fb1577d04.css">
+    <link rel="stylesheet" href="style.35b77aa929.css">
     <!-- 待っている間の表示(回る輪+文字)の見た目は4アプリで共通(docs/shared/decisions/0017)。起動時の表示より先に読む -->
     <link rel="stylesheet" href="shared/busy-indicator.6fbf9e1ca8.css">
     <!-- uttate.comに埋め込まれているとき(iframeの外にページの見出しがある)は、中のタイトルを出さない(MEMO.md 2026/9/30コメント1-(12))。
@@ -453,6 +453,8 @@
                         <span class="result-summary-value" id="summary_resident_tax_exempt">なし</span>
                     </div>
                 </div>
+                <!-- 非課税の基準まで余裕が少ない年の注意(lifeplan ADR 0125) -->
+                <p class="field-note exempt-caution" id="summary_resident_tax_exempt_caution" hidden></p>
 
                 <!-- 死亡予測年齢・性別は、閉じた「条件を変える」に入れ、閉じていても今の条件を1行で出す(docs/shared/decisions/0018) -->
                 <details class="conditions" id="result_conditions">
@@ -1017,11 +1019,11 @@
     </div>
 
     <script src="storage.ce8cf79d78.js"></script>
-    <script src="constants.637fc4ea64.js"></script>
+    <script src="constants.ccb9c7b0f0.js"></script>
     <script src="shared/pattern-builders.69e8d86930.js"></script>
-    <script src="shared/calculator.67e6fb569b.js"></script>
+    <script src="shared/calculator.1b18de33f2.js"></script>
     <!-- 生涯合計の集計(全プラン比較・各ウィザード・ideco-bridge.js等が使う、docs/shared/decisions/0007参照) -->
-    <script src="shared/lifetime-totals.bc9bebd672.js"></script>
+    <script src="shared/lifetime-totals.8a4196a1a0.js"></script>
     <!-- ideco→lifeplanへのデータ引き継ぎ(model.jsのcheckIdecoHandoff/importHandoffPatternが
          IdecoBridge.HANDOFF_STORAGE_KEYを参照する、docs/shared/decisions/0006参照) -->
     <script src="shared/ideco-bridge.290d79811e.js"></script>
@@ -1034,15 +1036,15 @@
          引き継ぎキーを読めない」不具合の再発防止のため、必ずmodel.jsより前に追加すること) -->
     <!-- 公的年金受給開始年齢のグリッド探索(nenkinトピックA・lifeplan「公的年金」タブのウィザードで共通、
          lifeplan ADR 0027参照)。nenkin-bridge.jsが参照するため、必ずその前に読み込む -->
-    <script src="shared/pension-claim-optimizer.0e9dd49db7.js"></script>
-    <script src="shared/nenkin-bridge.7eca64601f.js"></script>
+    <script src="shared/pension-claim-optimizer.493c471b74.js"></script>
+    <script src="shared/nenkin-bridge.92b582f896.js"></script>
     <!-- 任意継続・国保シミュレーター→lifeplanへのデータ引き継ぎ(model.jsのcheckKenpoHandoff、docs/kenpo/decisions/0001) -->
     <script src="shared/kenpo-bridge.7d737454fb.js"></script>
     <!-- 世帯分離シミュレーター(試作)→lifeplanへのデータ引き継ぎ(model.jsのcheckSetaiHandoff、docs/setai/decisions/0001) -->
     <script src="shared/setai-bridge.1018a06eb6.js"></script>
     <script src="shared/chart-age-cursor.c469c782db.js"></script>
     <script src="shared/age-stepper.4675826299.js"></script>
-    <script src="shared/parameter-catalog.854b2a05c0.js"></script>
+    <script src="shared/parameter-catalog.21646c64a9.js"></script>
     <script src="shared/revisit.434ba99c64.js"></script>
     <script src="shared/rebalance-reader.2b61e63780.js"></script>
     <script src="shared/kakeibo-reader.01c3ecbfa5.js"></script>
@@ -1066,16 +1068,16 @@
     <script src="resize-notifier.51ac947f9e.js"></script>
     <script src="vendor/chart.5440909714.js"></script>
     <script src="shared/busy-indicator.04b69a90fa.js"></script>
-    <script src="ui-helpers.5c1b5993b0.js"></script>
+    <script src="ui-helpers.d72b977350.js"></script>
     <script src="ui-records.f2b02004dd.js"></script>
     <script src="ui-person-form.0f6e1d6f62.js"></script>
     <script src="ui-asset-expense-form.2a857984e6.js"></script>
-    <script src="ui-results.96e1ec3cdd.js"></script>
+    <script src="ui-results.d0a6c61687.js"></script>
     <script src="ui-inheritance.df19196b83.js"></script>
     <script src="ui-compare.dc0c2b7ee8.js"></script>
     <script src="ui-revisit.81520f44ea.js"></script>
     <script src="ui-documents.1486a9f16f.js"></script>
-    <script src="ui.f186869aea.js"></script>
+    <script src="ui.80afed4100.js"></script>
     <script>
         CarryOver.init();
         CarryOver.moveFromOldEmbed();
