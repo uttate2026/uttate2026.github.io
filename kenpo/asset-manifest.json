@@ -1,34 +1,6 @@
 {
   "deploys": [
     {
-      "deployedAt": "2026-12-29T00:19:53.652Z",
-      "files": [
-        "auth.cfd77754c1.js",
-        "consent.22426c859b.js",
-        "model.4748e0e377.js",
-        "resize-notifier.0a5a838dca.js",
-        "shared/analytics.294f5adc23.js",
-        "shared/busy-indicator.688f03bda4.js",
-        "shared/busy-indicator.6fbf9e1ca8.css",
-        "shared/calculator.6a57786f35.js",
-        "shared/carry-over.b8022607f7.js",
-        "shared/dialog-enter.8e181cd8dc.js",
-        "shared/embed-overlay.df1d07f602.js",
-        "shared/help-popover.2aeadf6d37.js",
-        "shared/kenpo-bridge.637a6c475f.js",
-        "shared/lifeplan-constants.a8418c1e90.js",
-        "shared/lifeplan-link.a87044082d.js",
-        "shared/numeric-input-select.5deba8c169.js",
-        "shared/parameter-catalog.df9735de62.js",
-        "shared/pattern-builders.69e8d86930.js",
-        "shared/plan-share-link.555a254680.js",
-        "shared/step-history.83510827ba.js",
-        "storage.fc4ac3bac1.js",
-        "style.e53c363dfb.css",
-        "ui.89cc79164b.js"
-      ]
-    },
-    {
       "deployedAt": "2026-12-29T01:01:02.283Z",
       "files": [
         "auth.cfd77754c1.js",
@@ -132,6 +104,34 @@
         "shared/lifeplan-link.a87044082d.js",
         "shared/numeric-input-select.5deba8c169.js",
         "shared/parameter-catalog.854b2a05c0.js",
+        "shared/pattern-builders.69e8d86930.js",
+        "shared/plan-share-link.555a254680.js",
+        "shared/step-history.83510827ba.js",
+        "storage.fc4ac3bac1.js",
+        "style.e53c363dfb.css",
+        "ui.89cc79164b.js"
+      ]
+    },
+    {
+      "deployedAt": "2027-01-02T02:00:46.068Z",
+      "files": [
+        "auth.cfd77754c1.js",
+        "consent.22426c859b.js",
+        "model.4748e0e377.js",
+        "resize-notifier.0a5a838dca.js",
+        "shared/analytics.294f5adc23.js",
+        "shared/busy-indicator.688f03bda4.js",
+        "shared/busy-indicator.6fbf9e1ca8.css",
+        "shared/calculator.a3b34ba932.js",
+        "shared/carry-over.b8022607f7.js",
+        "shared/dialog-enter.8e181cd8dc.js",
+        "shared/embed-overlay.df1d07f602.js",
+        "shared/help-popover.2aeadf6d37.js",
+        "shared/kenpo-bridge.637a6c475f.js",
+        "shared/lifeplan-constants.83da803760.js",
+        "shared/lifeplan-link.a87044082d.js",
+        "shared/numeric-input-select.5deba8c169.js",
+        "shared/parameter-catalog.21646c64a9.js",
         "shared/pattern-builders.69e8d86930.js",
         "shared/plan-share-link.555a254680.js",
         "shared/step-history.83510827ba.js",
